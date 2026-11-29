@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081226">
+<title>VOXORA 2.0 — National Civic Voice DPI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   VOXORA 2.0 — design tokens
+===================================================================== */
+:root{
+  --midnight:#081226; --hero-1:#09152B; --hero-2:#12284C;
+  --canvas:#F1F5F9; --surface:#FFFFFF; --border:#E2E8F0; --border-2:#CBD5E1;
+  --ink:#0F172A; --text-2:#334155; --muted:#64748B; --faint:#94A3B8;
+  --indigo:#4F46E5; --indigo-2:#6366F1; --indigo-soft:#EEF2FF; --cyan:#22D3EE;
+  --crimson:#DC2626; --crimson-d:#B91C1C; --crimson-soft:#FEE2E2;
+  --amber:#B45309; --amber-soft:#FEF3C7;
+  --emerald:#047857; --emerald-b:#059669; --emerald-soft:#D1FAE5;
+  --navy:#3730A3; --paper:#F8FAFC; --paper-2:#E2E8F0;   /* aliases used by the script's inline styles */
+  --r-card:20px; --r-ctl:12px; --r-pill:999px;
+  --shadow:0 12px 32px rgba(9,21,43,.06);
+  --shadow-2:0 18px 48px rgba(9,21,43,.10);
+  --f-script:"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Bengali";
+  --f-ui:"Plus Jakarta Sans",var(--f-script),system-ui,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --focus:0 0 0 3px rgba(99,102,241,.45);
+}
+html[data-contrast="high"]{
+  --canvas:#FFFFFF; --border:#0F172A; --border-2:#0F172A; --ink:#000; --text-2:#000; --muted:#1E293B; --faint:#334155;
+  --indigo:#1D1AB2; --navy:#1D1AB2; --crimson:#B00020; --emerald:#035E46; --amber:#7A3E00;
+  --shadow:none; --shadow-2:none; --focus:0 0 0 3px #000;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f-ui);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;letter-spacing:-.015em;line-height:1.2}
+img,svg,canvas{max-width:100%}
+.mono{font-family:var(--f-mono)}
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:380px){.container{padding:0 16px}}
+.i{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.i.sm{width:.9rem;height:.9rem}
+.i.lg{width:1.4rem;height:1.4rem}
+.i.xl{width:2.6rem;height:2.6rem;stroke-width:1.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+:focus-visible{outline:none;box-shadow:var(--focus)}
+
+/* =====================================================================
+   FLOATING COMMAND BAR
+===================================================================== */
+.cmd-wrap{position:sticky;top:0;z-index:40;padding-top:12px}
+.cmdbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 12px 10px 14px;
+  background:rgba(8,18,38,.9);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 14px 40px rgba(8,18,38,.28);color:#E2E8F0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.emblem{position:relative;width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#C7D2FE,#6366F1 45%,#312E81 85%);box-shadow:0 0 0 4px rgba(99,102,241,.18),0 0 22px rgba(99,102,241,.75),0 0 46px rgba(34,211,238,.25);color:#fff}
+.emblem::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(165,180,252,.45);animation:breathe 4.8s ease-in-out infinite}
+.brand h1{font-size:1.15rem;font-weight:800;letter-spacing:.06em;color:#fff}
+.brand h1 span{color:#A5B4FC;letter-spacing:0;font-weight:700}
+.brand .kick{display:block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{justify-self:center;display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-pill);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:#CBD5E1;padding:9px 18px;border-radius:var(--r-pill);font-weight:700;font-size:.875rem;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab[aria-selected="true"]{background:#fff;color:var(--midnight);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tab .n{font-family:var(--f-mono);font-size:.68rem;opacity:.55;font-weight:500}
+.cmd-right{display:flex;align-items:center;gap:10px}
+.netsw{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;border-radius:var(--r-pill);padding:6px 6px 6px 12px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.netsw .led{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
+.netsw .state{min-width:56px;text-align:left}
+.netsw .track{width:38px;height:22px;border-radius:var(--r-pill);background:#059669;position:relative;transition:background .2s;box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.netsw .knob{position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:left .2s}
+.netsw[aria-checked="false"] .track{background:#475569}
+.netsw[aria-checked="false"] .knob{left:3px}
+.netsw[aria-checked="false"] .led{background:#F59E0B;box-shadow:0 0 10px #F59E0B}
+.netsw[aria-checked="false"]{border-color:rgba(245,158,11,.55)}
+.a11y{display:flex;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:var(--r-pill);overflow:hidden}
+.a11y button{border:0;background:transparent;color:#E2E8F0;font-weight:800;font-size:.78rem;padding:8px 10px;min-width:36px;display:grid;place-items:center}
+.a11y button+button{border-left:1px solid rgba(255,255,255,.1)}
+.a11y button:hover{background:rgba(255,255,255,.08);color:#fff}
+.a11y button[aria-pressed="true"]{background:#FDE68A;color:#000}
+@media (max-width:1020px){
+  .cmdbar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand right" "tabs tabs";row-gap:10px}
+  .brand{grid-area:brand}.cmd-right{grid-area:right}.tabs{grid-area:tabs;justify-self:stretch;justify-content:space-between}
+  .tab{flex:1;justify-content:center;padding:9px 10px}
+}
+@media (max-width:560px){
+  .brand .kick{display:none}
+  .emblem{width:36px;height:36px}
+  .netsw .state{display:none}
+  .netsw{padding:6px}
+  .tab .n{display:none}
+  .tab{font-size:.8rem;padding:8px 6px}
+}
+
+/* =====================================================================
+   PAGE / VIEWS
+===================================================================== */
+main{padding-top:24px;padding-bottom:56px}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 0 20px}
+.view-head h2{font-size:1.6rem;font-weight:800}
+.view-head p{margin:4px 0 0;color:var(--muted);font-size:.95rem;max-width:640px}
+
+/* =====================================================================
+   HERO · VOICE STUDIO
+===================================================================== */
+.hero{position:relative;overflow:hidden;border-radius:24px;color:#E2E8F0;padding:28px 28px 24px;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(99,102,241,.22) 0%,rgba(99,102,241,0) 60%),linear-gradient(160deg,var(--hero-1) 0%,var(--hero-2) 100%);
+  box-shadow:0 24px 60px rgba(9,21,43,.22);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:radial-gradient(rgba(148,163,184,.16) 1px,transparent 1px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 0%,transparent 100%);mask-image:radial-gradient(70% 60% at 50% 45%,#000 0%,transparent 100%)}
+html[data-contrast="high"] .hero{background:#000;box-shadow:none}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A5B4FC}
+.hero-eyebrow .mono{letter-spacing:.04em;color:#CBD5E1;font-weight:500}
+.rec-led{width:8px;height:8px;border-radius:50%;background:#64748B}
+.live .rec-led{background:#F43F5E;box-shadow:0 0 10px #F43F5E;animation:blink 1s steps(2,start) infinite}
+.live .rec-lbl{color:#FDA4AF}
+@keyframes blink{to{visibility:hidden}}
+.hero h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.15rem);font-weight:800;color:#fff;margin-top:6px}
+.hero-sub{margin:6px 0 0;color:#B6C2D9;font-size:.98rem;max-width:560px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip-dark{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;color:#C7D2FE;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-pill);padding:5px 10px;white-space:nowrap}
+
+.langs-wrap{display:flex;justify-content:center;margin-top:22px}
+.lang-seg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);max-width:100%}
+.lang{border:1px solid transparent;background:transparent;color:#CBD5E1;padding:8px 16px;border-radius:var(--r-pill);font-weight:700;font-size:.95rem;white-space:nowrap;transition:background .15s,color .15s}
+.lang small{display:none}
+.lang:hover{background:rgba(255,255,255,.08);color:#fff}
+.lang[aria-pressed="true"]{background:linear-gradient(135deg,#6366F1,#4F46E5);color:#fff;border-color:rgba(165,180,252,.6);box-shadow:0 6px 20px rgba(79,70,229,.45)}
+html[data-contrast="high"] .lang[aria-pressed="true"]{background:#FDE68A;color:#000}
+
+.orb-stage{position:relative;width:min(340px,78vw);aspect-ratio:1/1;margin:14px auto 0;display:grid;place-items:center}
+#wave{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb-ring{position:absolute;border-radius:50%;border:1px solid rgba(129,140,248,.32);pointer-events:none;animation:breathe 4.8s ease-in-out infinite}
+.orb-ring.r1{inset:24%}.orb-ring.r2{inset:17%;animation-delay:.5s}.orb-ring.r3{inset:10%;animation-delay:1s}
+@keyframes breathe{0%,100%{transform:scale(.97);opacity:.35}50%{transform:scale(1.04);opacity:.85}}
+.live .orb-ring{border-color:rgba(34,211,238,.65);animation:ripple 1.8s ease-out infinite}
+.live .orb-ring.r2{animation-delay:.6s}.live .orb-ring.r3{animation-delay:1.2s}
+@keyframes ripple{0%{transform:scale(.82);opacity:.95}100%{transform:scale(1.32);opacity:0}}
+.orb{position:relative;width:42%;aspect-ratio:1/1;border-radius:50%;border:0;color:#fff;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#E0E7FF 0%,#818CF8 22%,#4F46E5 52%,#312E81 82%,#1E1B4B 100%);
+  box-shadow:0 0 0 8px rgba(99,102,241,.14),0 0 46px rgba(99,102,241,.6),0 0 110px rgba(34,211,238,.2),inset 0 -14px 26px rgba(15,23,42,.45),inset 0 10px 22px rgba(255,255,255,.35);
+  animation:orbBreath 4.8s ease-in-out infinite;transition:transform .15s ease}
+.orb:hover{transform:scale(1.035)}
+.orb:active{transform:scale(.965)}
+.orb:focus-visible{box-shadow:0 0 0 4px #FDE68A,0 0 46px rgba(99,102,241,.6)}
+.orb-core{display:grid;place-items:center;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+@keyframes orbBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+.live .orb{animation:orbLive 1.1s ease-in-out infinite;
+  background:radial-gradient(circle at 34% 28%,#ECFEFF 0%,#67E8F9 22%,#22D3EE 40%,#4F46E5 75%,#1E1B4B 100%);
+  box-shadow:0 0 0 10px rgba(34,211,238,.16),0 0 60px rgba(34,211,238,.65),0 0 130px rgba(99,102,241,.4),inset 0 -14px 26px rgba(15,23,42,.4),inset 0 10px 22px rgba(255,255,255,.4)}
+@keyframes orbLive{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.orb:disabled{filter:grayscale(.7);opacity:.6;cursor:not-allowed;animation:none}
+.mic-status{text-align:center;font-size:1.15rem;font-weight:800;color:#fff;margin-top:6px;min-height:1.6em}
+.live .mic-status{color:#67E8F9}
+.mic-hint{text-align:center;font-size:.8rem;color:#94A3B8;margin-top:2px}
+
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.sim-pill{display:flex;align-items:stretch;max-width:100%;border-radius:var(--r-pill);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.sim-pill select{min-width:0;max-width:300px;width:100%;border:0;background:transparent;color:#E2E8F0;padding:10px 34px 10px 16px;font-size:.86rem;font-weight:600;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#A5B4FC 50%),linear-gradient(135deg,#A5B4FC 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.sim-pill select option{color:#0F172A}
+.sim-pill button{border:0;background:#fff;color:var(--midnight);font-weight:800;font-size:.86rem;padding:10px 18px;display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:var(--r-pill);margin:3px}
+.sim-pill button:hover{background:#E0E7FF}
+.sos-pill{border:1px solid rgba(248,113,113,.55);background:linear-gradient(135deg,#B91C1C,#DC2626);color:#fff;border-radius:var(--r-pill);padding:12px 20px;font-weight:800;font-size:.88rem;display:flex;align-items:center;gap:8px;box-shadow:0 8px 26px rgba(220,38,38,.38);white-space:nowrap}
+.sos-pill:hover{filter:brightness(1.08)}
+.sim-pill button:disabled,.sos-pill:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:560px){.sim-pill{width:100%}.sim-pill select{max-width:none}.sos-pill{width:100%;justify-content:center}}
+
+.caption-strip{margin:22px auto 0;max-width:900px;border-radius:18px;background:rgba(2,6,23,.38);border:1px solid rgba(255,255,255,.1);padding:16px 20px}
+.cap-h{display:flex;justify-content:space-between;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
+.caption{margin:8px 0 0;font-size:clamp(1.2rem,1rem + 1vw,1.65rem);line-height:1.45;font-weight:600;color:#fff;min-height:2.9em;word-break:break-word;overflow-wrap:anywhere}
+.caption.is-empty::before{content:attr(data-ph);color:#64748B;font-weight:500}
+.cap-interim{color:#7DD3FC;font-style:italic}
+.cap-interim:not(:empty)::before{content:" "}
+.type-instead{margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.type-instead summary{cursor:pointer;font-size:.82rem;font-weight:700;color:#A5B4FC;list-style:none;display:flex;align-items:center;gap:6px}
+.type-instead summary::-webkit-details-marker{display:none}
+.type-instead summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid rgba(165,180,252,.5);font-size:.8rem}
+.type-instead[open] summary::before{content:"−"}
+.type-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:10px;align-items:end}
+@media (max-width:640px){.type-row{grid-template-columns:minmax(0,1fr)}}
+.inp.dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+.inp.dark::placeholder{color:#64748B}
+.inp.dark:focus{border-color:#818CF8}
+.hero .notice{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#CBD5E1;max-width:900px;margin:14px auto 0}
+
+/* assistant follow-up bubble */
+#followSlot:empty{display:none}
+#followSlot{margin-top:14px}
+.follow{position:relative;margin-left:52px;background:#fff;color:var(--ink);border-radius:18px 18px 18px 6px;box-shadow:0 14px 36px rgba(0,0,0,.28);animation:rise .3s ease}
+.follow::before{content:"";position:absolute;left:-52px;bottom:0;width:40px;height:40px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#C7D2FE,#6366F1 45%,#312E81 85%);box-shadow:0 0 18px rgba(99,102,241,.7)}
+.follow-h{display:flex;align-items:center;gap:8px;padding:12px 16px 0;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+.follow-h .led{width:8px;height:8px;border-radius:50%;background:var(--border-2);margin-left:auto;flex:none}
+.follow.listening .follow-h .led{background:#F43F5E;box-shadow:0 0 8px #F43F5E;animation:blink 1s steps(2,start) infinite}
+.follow-b{padding:6px 16px 16px}
+.follow-q{font-size:1.2rem;font-weight:800;line-height:1.35;color:var(--ink)}
+.follow-s{font-size:.82rem;color:var(--muted);margin:4px 0 10px;min-height:1.3em}
+.follow.listening .follow-s{color:var(--indigo);font-weight:700}
+.follow-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:480px){.follow{margin-left:0}.follow::before{display:none}}
+
+/* =====================================================================
+   SOS BANNER
+===================================================================== */
+.sos{border-radius:24px;margin-bottom:20px;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#450A0A 0%,#7F1D1D 45%,#B91C1C 100%);box-shadow:0 20px 50px rgba(185,28,28,.35);border:1px solid rgba(248,113,113,.4);animation:rise .3s ease}
+.sos .tape{height:6px;background:repeating-linear-gradient(135deg,#FCA5A5 0 12px,transparent 12px 24px);opacity:.8}
+.sos-body{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 24px}
+.sos-icon{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:0 0 0 8px rgba(255,255,255,.06);animation:sosPulse 1.4s ease-in-out infinite}
+.sos-icon .i{width:30px;height:30px}
+@keyframes sosPulse{0%,100%{box-shadow:0 0 0 6px rgba(254,202,202,.12)}50%{box-shadow:0 0 0 14px rgba(254,202,202,.04)}}
+.sos h3{font-size:1.35rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.sos .meta{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em;color:#FECACA;margin-top:6px;overflow-wrap:anywhere}
+.sos .msg{font-size:.95rem;margin-top:6px;color:#FFF1F2}
+.sos .clock{text-align:right;background:rgba(0,0,0,.25);border-radius:16px;padding:12px 16px}
+.sos .clock .lbl{font-size:.68rem;font-weight:800;letter-spacing:.14em;color:#FECACA;text-transform:uppercase}
+.sos .clock .t{font-family:var(--f-mono);font-size:2.6rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.sos .clock .t.crit,.sos .clock .t.over{color:#FDE68A}
+@media (max-width:700px){.sos-body{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}.sos-icon{display:none}.sos .clock{text-align:left}.sos .clock .t{font-size:2.2rem}}
+
+/* =====================================================================
+   BENTO GRID & CARDS
+===================================================================== */
+.bento{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.bento-col{display:grid;gap:24px;min-width:0}
+@media (max-width:980px){.bento{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow);padding:24px;min-width:0}
+html[data-contrast="high"] .card{border-width:2px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.card-kicker{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:4px}
+.card-h h2{font-size:1.2rem;font-weight:800}
+.pill-tag{font-size:.72rem;font-weight:700;color:var(--text-2);background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-pill);padding:4px 10px;white-space:nowrap}
+.sub{margin:-8px 0 16px;color:var(--muted);font-size:.9rem}
+.eyebrow{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+@media (max-width:480px){.card{padding:18px}}
+
+/* forms */
+label.f,.f{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.inp,select.inp,textarea.inp{width:100%;min-width:0;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-ctl);padding:11px 13px;font-size:.95rem;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea.inp{resize:vertical;min-height:96px;line-height:1.55}
+.inp:hover{border-color:#94A3B8}
+.inp:focus{border-color:var(--indigo-2);box-shadow:var(--focus)}
+.inp[readonly]{background:var(--paper)}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fgrid .full{grid-column:1/-1}
+@media (max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.hint{border:1.5px dashed var(--border-2);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-size:.92rem;margin-bottom:16px;background:var(--paper)}
+.filled{animation:filled 1.2s ease}
+@keyframes filled{0%{background:var(--indigo-soft);border-color:var(--indigo-2)}100%{}}
+.conf{font-family:var(--f-mono);font-size:.68rem;color:var(--faint);text-transform:none;letter-spacing:0;margin-left:6px;font-weight:500}
+.ticket-inp{font-family:var(--f-mono)!important;font-weight:700;letter-spacing:.06em;color:var(--navy)}
+
+/* governance bridge */
+.bridge{border:1px solid var(--border);border-radius:16px;background:var(--paper);padding:14px}
+.bridge-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seg2{display:inline-flex;padding:4px;background:#E9EEF5;border-radius:var(--r-pill);max-width:100%}
+.seg2 button{border:0;background:transparent;border-radius:var(--r-pill);padding:7px 14px;font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.seg2 button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(9,21,43,.1)}
+@media (max-width:480px){.seg2{display:flex;width:100%}.seg2 button{flex:1;white-space:normal;padding:7px 8px}}
+.bridge[data-show="official"] .pane-original,.bridge[data-show="original"] .pane-official{display:none}
+.orig{font-size:1.05rem;line-height:1.65;min-height:96px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--border);border-radius:var(--r-ctl);padding:12px 14px}
+.orig.empty{color:var(--faint);font-size:.9rem}
+.bridge textarea.inp{min-height:130px;font-size:.93rem}
+
+/* cluster */
+.cluster{border-radius:16px;margin-bottom:16px;background:linear-gradient(135deg,#EEF2FF,#E0F2FE);border:1px solid #C7D2FE;overflow:hidden}
+.cluster-h{display:flex;align-items:center;gap:8px;padding:12px 16px 0;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+.cluster-b{padding:8px 16px 14px;font-size:.9rem;color:var(--text-2)}
+.cluster .count{font-family:var(--f-mono);font-weight:700;font-size:1.25rem;color:var(--navy)}
+.chk{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:10px;color:var(--muted)}
+.chk input{width:16px;height:16px;accent-color:var(--indigo)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border-2);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);padding:10px 18px;font-weight:700;font-size:.9rem;line-height:1.2;transition:background .15s,transform .1s,box-shadow .15s;text-align:center}
+.btn:hover{background:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-navy{background:linear-gradient(135deg,#4F46E5,#4338CA);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+.btn-navy:hover{background:linear-gradient(135deg,#4338CA,#3730A3)}
+.btn-ink{background:var(--midnight);border-color:var(--midnight);color:#fff}
+.btn-ink:hover{background:#13213F}
+.btn-emerald{background:var(--emerald-b);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(5,150,105,.25)}
+.btn-emerald:hover{background:var(--emerald)}
+.btn-crimson{color:var(--crimson-d);border-color:#FCA5A5;background:#FFF5F5}
+.btn-crimson:hover{background:var(--crimson-soft)}
+.btn-sm{padding:7px 13px;font-size:.82rem}
+.btn-block{width:100%}
+.btn-lg{padding:14px 20px;font-size:1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1 1 200px;min-width:0}
+
+/* badges */
+.b{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:var(--r-pill);white-space:nowrap;line-height:1.25;border:1px solid transparent;background:var(--canvas);color:var(--text-2)}
+.b .i{width:.8rem;height:.8rem;stroke-width:2.4}
+.p-SOS{background:var(--crimson);color:#fff;box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.p-High{background:var(--crimson-soft);color:var(--crimson-d)}
+.p-Medium{background:var(--amber-soft);color:var(--amber)}
+.p-Low{background:#F1F5F9;color:var(--muted)}
+.s-Submitted{background:#F1F5F9;color:var(--text-2)}
+.s-Acknowledged{background:var(--indigo-soft);color:var(--navy)}
+.s-In-Progress{background:var(--indigo);color:#fff}
+.s-Resolved{background:var(--amber-soft);color:var(--amber)}
+.s-Verified{background:var(--emerald-soft);color:var(--emerald)}
+.s-Reopened{background:var(--crimson);color:#fff}
+.s-Rejected{background:#F1F5F9;color:var(--faint)}
+.b-cluster{background:var(--indigo-soft);color:var(--navy)}
+.b-disputed{background:var(--crimson-d);color:#fff}
+.b-over{background:#FFF1F2;color:var(--crimson-d);border-color:#FECDD3}
+.b-queued{background:#FEF3C7;color:#92400E}
+html[data-contrast="high"] .b{border-color:currentColor}
+
+/* lists */
+.list{display:grid}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--border)}
+.li:first-child{border-top:0;padding-top:0}
+.li:last-child{padding-bottom:0}
+.ico-box{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--indigo);background:var(--indigo-soft);flex:none}
+.li .ttl{font-weight:700;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
+.li .meta{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.li .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.count-big{font-family:var(--f-mono);font-weight:700;font-size:.78rem;letter-spacing:.04em;color:var(--navy)}
+.empty{padding:24px 14px;text-align:center;color:var(--muted);font-size:.9rem;border:1.5px dashed var(--border-2);border-radius:16px;background:var(--paper)}
+.notice{border:1px solid var(--border);border-left:4px solid var(--indigo);border-radius:12px;padding:10px 14px;font-size:.88rem;background:var(--paper)}
+.notice.warn{border-left-color:var(--crimson)}
+.timeline{list-style:none;margin:10px 0 0;padding:0 0 0 2px}
+.timeline li{position:relative;padding:0 0 12px 20px;font-size:.86rem;border-left:2px solid var(--border);margin-left:5px}
+.timeline li:last-child{border-left-color:transparent}
+.timeline li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--indigo-2)}
+.timeline li.by-citizen::before{background:var(--emerald-b);border-color:var(--emerald-b)}
+.timeline li.by-dispute::before{background:var(--crimson);border-color:var(--crimson)}
+.timeline time{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+
+/* receipt */
+.receipt{margin-top:20px;border-radius:20px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow-2);overflow:hidden;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff}
+.rc-h .t{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.rc-h .s{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;background:rgba(255,255,255,.12);border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap}
+.rc-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:20px}
+@media (max-width:520px){.rc-b{grid-template-columns:minmax(0,1fr)}.stamp{justify-self:start}}
+.rc-id{font-family:var(--f-mono);font-size:1.5rem;font-weight:700;letter-spacing:.05em;color:var(--navy);line-height:1.2;overflow-wrap:anywhere}
+.rc-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:14px 0 0;font-size:.88rem}
+.rc-dl dt{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.rc-dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.stamp{border:1px solid var(--border);border-radius:16px;padding:10px;text-align:center;align-self:start;background:#fff}
+.stamp svg{display:block;width:118px;height:118px;border-radius:6px}
+.stamp .h{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stamp .code{font-family:var(--f-mono);font-size:.78rem;font-weight:700;color:var(--navy);letter-spacing:.06em}
+.rc-f{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--border);background:var(--paper)}
+.rc-note{font-size:.86rem;padding:12px 20px;border-top:1px solid var(--border)}
+.rc-note.cl{background:var(--indigo-soft);color:var(--navy);font-weight:600}
+.rc-note.q{background:#FFFBEB;color:#92400E;font-weight:600}
+
+/* =====================================================================
+   OFFICER CONSOLE
+===================================================================== */
+.statbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:24px}
+@media (max-width:1020px){.statbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.statbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.stat{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;min-width:0}
+.stat .k{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--f-mono);font-size:1.9rem;font-weight:700;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat.sos{background:linear-gradient(135deg,#7F1D1D,#DC2626);border-color:transparent}
+.stat.sos .k{color:#FECACA}.stat.sos .v{color:#fff}
+.stat.bad .v{color:var(--crimson-d)}
+.stat.good .v{color:var(--emerald)}
+.toolbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar .search{grid-column:1/-1}}
+.toolbar2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.seg{display:inline-flex;padding:4px;background:#E9EEF5;border-radius:var(--r-pill);max-width:100%}
+.seg button{border:0;background:transparent;border-radius:var(--r-pill);padding:7px 14px;font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(9,21,43,.1)}
+#oList{display:grid;gap:16px;margin-top:20px}
+.tk{background:#fff;border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.tk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--border-2)}
+.tk.pr-SOS{border-color:#FCA5A5;box-shadow:0 14px 36px rgba(220,38,38,.14)}
+.tk.pr-SOS::before{background:var(--crimson)}
+.tk.pr-High::before{background:#F87171}
+.tk.pr-Medium::before{background:#F59E0B}
+.tk.pr-Low::before{background:var(--border-2)}
+.tk.closed{opacity:.82}
+.tk-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 20px 12px 24px}
+.tk-id{display:flex;gap:12px;align-items:center;min-width:0}
+.tk-id .id{font-family:var(--f-mono);font-weight:700;letter-spacing:.04em;color:var(--navy);font-size:.95rem;overflow-wrap:anywhere}
+.tk-id .w{font-size:.78rem;color:var(--muted)}
+.tk-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+.tk-b{padding:0 20px 16px 24px;display:grid;gap:12px}
+.tk-sla{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.tk-sla b{color:var(--ink);font-weight:700}
+.tk-sla .cd{font-family:var(--f-mono);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.tk-sla .cd.over{color:var(--crimson-d)}
+.tk-sla .cd.crit{color:var(--crimson)}
+.tk-text{font-size:.95rem;line-height:1.6;background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:12px 14px;overflow-wrap:anywhere}
+.tk-text.orig{font-size:1rem}
+.tk-text .lang-tag{font-family:var(--f-mono);font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--indigo-soft);color:var(--navy);padding:2px 7px;border-radius:var(--r-pill);margin-right:8px;vertical-align:2px}
+.tk-loc{display:flex;gap:8px;font-size:.86rem;color:var(--navy);font-weight:600;align-items:flex-start;overflow-wrap:anywhere}
+.tk-loc .i{color:var(--indigo);margin-top:2px;width:1rem;height:1rem}
+.tk-act{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:10px;padding:14px 20px 14px 24px;border-top:1px solid var(--border);background:var(--paper)}
+@media (max-width:640px){.tk-act{grid-template-columns:minmax(0,1fr)}}
+details.hx{padding:0 20px 14px 24px;background:var(--paper)}
+details.hx summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--indigo);padding-top:2px}
+.voices{margin:10px 0 0;padding:0;list-style:none;font-size:.88rem}
+.voices li{padding:8px 0;border-top:1px solid var(--border)}
+
+/* =====================================================================
+   PUBLIC AUDIT
+===================================================================== */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:24px}
+@media (max-width:1020px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow);padding:20px;min-width:0}
+.kpi:first-child{background:linear-gradient(150deg,var(--hero-1),var(--hero-2));border-color:transparent;color:#fff}
+.kpi:first-child .k,.kpi:first-child .d{color:#A5B4FC}
+.kpi .k{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-size:2.2rem;font-weight:800;line-height:1.05;margin-top:8px;letter-spacing:-.02em}
+.kpi .v small{font-size:1rem;font-weight:700;opacity:.6;margin-left:2px}
+.kpi .d{font-size:.8rem;color:var(--muted);margin-top:6px}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:24px}
+@media (max-width:1060px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart{min-height:120px;padding:0}
+.chart svg{display:block;overflow:visible}
+.chart .note{font-size:.8rem;color:var(--muted);margin-top:12px}
+.tbl-wrap{overflow-x:auto;margin:0 -24px;padding:0 24px}
+table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:760px}
+.tbl th{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tbl tbody tr:hover{background:var(--paper)}
+.tbl tr:last-child td{border-bottom:0}
+.score{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-weight:700}
+.score .bar{width:70px;height:8px;border-radius:var(--r-pill);background:#E9EEF5;position:relative;overflow:hidden}
+.score .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-pill);background:linear-gradient(90deg,#6366F1,#22D3EE)}
+.ledger{list-style:none;margin:0;padding:0}
+.ledger li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--border);font-size:.9rem}
+.ledger li:first-child{border-top:0;padding-top:0}
+.ledger time{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.ledger li{grid-template-columns:minmax(0,1fr)}}
+
+/* =====================================================================
+   MISC
+===================================================================== */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--midnight);color:#fff;padding:12px 18px;border-radius:14px;font-size:.92rem;font-weight:600;z-index:60;transition:transform .3s;max-width:calc(100% - 48px);text-align:center;box-shadow:0 16px 40px rgba(8,18,38,.35);border:1px solid rgba(255,255,255,.1)}
+.toast::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#34D399;margin-right:10px;vertical-align:1px}
+.toast.show{transform:translate(-50%,0)}
+.toast.alert::before{background:#F87171}
+.tip{position:fixed;z-index:70;pointer-events:none;background:var(--midnight);color:#fff;font-size:.78rem;padding:7px 10px;border-radius:10px;max-width:280px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+footer{padding:8px 0 36px;font-size:.8rem;color:var(--muted)}
+footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:20px}
+footer b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  .receipt,.receipt *{visibility:visible}
+  .receipt{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none}
+  .rc-f{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="cmd-wrap">
+  <div class="container">
+    <div class="cmdbar">
+      <a class="brand" href="#citizen" aria-label="VOXORA 2.0 home">
+        <span class="emblem"><i data-ic="mic"></i></span>
+        <span style="min-width:0">
+          <h1>VOXORA <span>2.0</span></h1>
+          <span class="kick">National Civic Voice DPI</span>
+        </span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" id="tab-citizen" data-view="citizen" aria-selected="true" aria-controls="v-citizen"><span class="n">01</span><span data-i18n="tabCitizen">Citizen Voice</span></button>
+        <button class="tab" role="tab" id="tab-officer" data-view="officer" aria-selected="false" aria-controls="v-officer"><span class="n">02</span><span data-i18n="tabOfficer">Officer Console</span></button>
+        <button class="tab" role="tab" id="tab-audit" data-view="audit" aria-selected="false" aria-controls="v-audit"><span class="n">03</span><span data-i18n="tabAudit">Public Audit</span></button>
+      </nav>
+      <div class="cmd-right">
+        <button class="netsw" id="netSwitch" role="switch" aria-checked="true" aria-label="Network connection (simulate offline)">
+          <span class="led"></span><span class="state" id="netState">Online</span><span class="track"><span class="knob"></span></span>
+        </button>
+        <div class="a11y" role="group" aria-label="Accessibility">
+          <button id="fsDown" aria-label="Decrease text size" title="Smaller text">A−</button>
+          <button id="fsUp" aria-label="Increase text size" title="Larger text">A+</button>
+          <button id="hcBtn" aria-label="High contrast" aria-pressed="false" title="High contrast"><i data-ic="contrast" data-cls="sm"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- =================== CITIZEN VOICE =================== -->
+<section id="v-citizen" role="tabpanel" aria-labelledby="tab-citizen">
+  <div id="sosSlot" aria-live="assertive"></div>
+
+  <section class="hero" id="console" aria-labelledby="h-capture">
+    <div class="hero-top">
+      <div>
+        <span class="hero-eyebrow"><span class="rec-led"></span><span class="rec-lbl">Voice Studio</span><span class="mono" id="recClock">00:00</span></span>
+        <h2 id="h-capture" data-i18n="captureTitle">Voice Capture</h2>
+        <p class="hero-sub" data-i18n="captureSub">Press the key and describe the problem and the nearest landmark.</p>
+      </div>
+      <div class="hero-meta"><span class="chip-dark" id="engineTag">Web Speech · EN-IN</span><span class="chip-dark" id="langTag">EN-IN</span></div>
+    </div>
+
+    <div class="langs-wrap"><div class="lang-seg" id="langSeg" role="group" aria-label="Language"></div></div>
+
+    <div class="orb-stage">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <span class="orb-ring r1"></span><span class="orb-ring r2"></span><span class="orb-ring r3"></span>
+      <button class="orb" id="micBtn" aria-label="Push to speak"><span class="orb-core"><i data-ic="mic" data-cls="xl"></i></span></button>
+    </div>
+    <div class="mic-status" id="micStatus" aria-live="polite" data-i18n="pushToSpeak">Push to speak</div>
+    <div class="mic-hint" id="micHint">Tap the orb · speech is processed by your browser's engine</div>
+
+    <div class="hero-actions">
+      <div class="sim-pill">
+        <select id="simSelect" aria-label="Choose a field voice sample"></select>
+        <button id="simBtn" type="button"><i data-ic="play" data-cls="sm"></i><span data-i18n="simulate">Simulate Field Voice</span></button>
+      </div>
+      <button class="sos-pill" id="sosBtn" type="button" title="Simulates a live electric wire emergency in the selected language"><i data-ic="bolt" data-cls="sm"></i><span data-i18n="sos">Trigger 15-Min Life-Safety SOS</span></button>
+    </div>
+
+    <div class="caption-strip">
+      <div class="cap-h"><span>Live caption</span><span id="capLang">EN-IN</span></div>
+      <p class="caption is-empty" id="caption" aria-live="polite" data-ph="Your words appear here as you speak"><span class="cap-final" id="capFinal"></span><span class="cap-interim" id="interim"></span></p>
+      <div id="followSlot" aria-live="polite"></div>
+      <details class="type-instead" id="typeBox">
+        <summary data-i18n="transcript">Your words — editable</summary>
+        <div class="type-row">
+          <textarea class="inp dark" id="transcript" rows="2" aria-label="Transcript"></textarea>
+          <button class="btn btn-navy" id="analyzeBtn" type="button"><i data-ic="spark" data-cls="sm"></i><span data-i18n="autofill">Structure complaint</span></button>
+        </div>
+      </details>
+    </div>
+    <div id="supportNote"></div>
+  </section>
+
+  <div class="bento">
+    <!-- Smart Grievance Ticket -->
+    <article class="card" aria-labelledby="h-form">
+      <header class="card-h">
+        <div><span class="card-kicker">Smart Grievance Ticket</span><h2 id="h-form" data-i18n="formTitle">Grievance Record</h2></div>
+        <span class="pill-tag" id="formTag">Draft</span>
+      </header>
+      <div class="hint" id="formHint" data-i18n="formHint">Speak or simulate a field voice. Every field below fills itself.</div>
+      <div id="clusterSlot"></div>
+      <form id="gForm" class="fgrid" autocomplete="off" novalidate>
+        <div>
+          <label class="f" for="fCat"><span data-i18n="category">Category</span><span class="conf" id="catConf"></span></label>
+          <select class="inp" id="fCat"></select>
+        </div>
+        <div>
+          <label class="f" for="fPri"><span data-i18n="priority">Priority</span><span class="conf" id="priConf"></span></label>
+          <select class="inp" id="fPri">
+            <option value="SOS">SOS · 15 min</option>
+            <option value="High">High · 24 h</option>
+            <option value="Medium" selected>Medium · 72 h</option>
+            <option value="Low">Low · 7 days</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="fWard" data-i18n="ward">Ward</label>
+          <select class="inp" id="fWard"></select>
+        </div>
+        <div>
+          <label class="f" for="fTicket" data-i18n="ticket">Ticket ID</label>
+          <input class="inp ticket-inp" id="fTicket" readonly placeholder="VOX-2026-······">
+        </div>
+        <div class="full">
+          <label class="f" for="fLandmark" data-i18n="landmark">Landmark / location</label>
+          <input class="inp" id="fLandmark">
+        </div>
+        <div class="full bridge" id="bridge" data-show="official" role="group" aria-label="Cross-language governance bridge">
+          <div class="bridge-top">
+            <div class="seg2" role="group" aria-label="Summary view">
+              <button type="button" data-pane="official" aria-pressed="true">Official English Summary</button>
+              <button type="button" data-pane="original" aria-pressed="false">Original Vernacular Transcript</button>
+            </div>
+            <span class="b" id="origLang">—</span>
+          </div>
+          <div class="pane-official">
+            <label class="f" for="fOfficial" data-i18n="official">Official administrative English summary</label>
+            <textarea class="inp" id="fOfficial" lang="en"></textarea>
+          </div>
+          <div class="pane-original">
+            <span class="f" data-i18n="original">Original vernacular transcript</span>
+            <div class="orig empty" id="origText">—</div>
+          </div>
+        </div>
+        <div>
+          <label class="f" for="fName" data-i18n="name">Name (optional)</label>
+          <input class="inp" id="fName">
+        </div>
+        <div>
+          <label class="f" for="fPhone" data-i18n="mobile">Mobile (optional)</label>
+          <input class="inp" id="fPhone" type="tel" inputmode="numeric" maxlength="10">
+        </div>
+        <div class="full">
+          <button class="btn btn-navy btn-block btn-lg" type="submit" id="submitBtn"><i data-ic="shield"></i><span id="submitLbl" data-i18n="submit">Submit grievance</span></button>
+        </div>
+      </form>
+      <div id="receiptSlot"></div>
+    </article>
+
+    <div class="bento-col">
+      <article class="card" aria-labelledby="h-near">
+        <header class="card-h">
+          <div><span class="card-kicker">Community Pulse</span><h2 id="h-near" data-i18n="nearbyTitle">Community Issues Near You</h2></div>
+          <span class="pill-tag" id="nearTag">All wards</span>
+        </header>
+        <div class="list" id="nearList"></div>
+      </article>
+      <article class="card" aria-labelledby="h-faudit">
+        <header class="card-h">
+          <div><span class="card-kicker">Anti-corruption</span><h2 id="h-faudit" data-i18n="auditTitle">Citizen Field Audit</h2></div>
+          <span class="pill-tag" id="auditTag">0 pending</span>
+        </header>
+        <p class="sub" data-i18n="auditSub">Officers marked these fixed. Is it really fixed?</p>
+        <div class="list" id="auditList"></div>
+      </article>
+    </div>
+
+    <article class="card" aria-labelledby="h-vault">
+      <header class="card-h">
+        <div><span class="card-kicker">Offline resilience</span><h2 id="h-vault" data-i18n="vault">Local Dead-Zone Vault</h2></div>
+        <span class="pill-tag" id="vaultTag">0 queued</span>
+      </header>
+      <div id="vaultBody"></div>
+    </article>
+    <article class="card" aria-labelledby="h-track">
+      <header class="card-h">
+        <div><span class="card-kicker">Status lookup</span><h2 id="h-track" data-i18n="trackTitle">Track a ticket</h2></div>
+      </header>
+      <div class="row">
+        <input class="inp grow mono" id="trackInput" placeholder="VOX-2026-K7QXTA" style="text-transform:uppercase" aria-label="Ticket ID">
+        <button class="btn btn-ink" id="trackBtn"><i data-ic="search" data-cls="sm"></i><span data-i18n="trackBtn">Check</span></button>
+      </div>
+      <div id="trackOut" style="margin-top:16px"></div>
+    </article>
+  </div>
+</section>
+
+<!-- =================== OFFICER CONSOLE =================== -->
+<section id="v-officer" role="tabpanel" aria-labelledby="tab-officer" hidden>
+  <div class="view-head">
+    <div><span class="card-kicker">Ward operations</span><h2>Officer Console</h2><p>Triage queue sorted by life-safety, disputes, SLA breaches and community volume.</p></div>
+  </div>
+  <div class="statbar" id="oStats"></div>
+  <div class="card">
+    <div class="toolbar">
+      <input class="inp search" id="oSearch" type="search" placeholder="Search ticket, landmark, summary, transcript" aria-label="Search">
+      <select class="inp" id="oPri" aria-label="Priority filter"><option value="">All priorities</option><option>SOS</option><option>High</option><option>Medium</option><option>Low</option></select>
+      <select class="inp" id="oStatus" aria-label="Status filter"><option value="">All statuses</option><option value="open">Open only</option></select>
+      <select class="inp" id="oWard" aria-label="Ward filter"><option value="">All wards</option></select>
+      <select class="inp" id="oSort" aria-label="Sort"><option value="priority">Sort · Triage</option><option value="newest">Sort · Newest</option><option value="citizens">Sort · Most citizens</option></select>
+    </div>
+    <div class="toolbar2">
+      <div class="row">
+        <span class="eyebrow" style="margin:0">Summary view</span>
+        <div class="seg" id="oView"><button data-v="official" aria-pressed="true">Official English</button><button data-v="original" aria-pressed="false">Original Voice</button></div>
+      </div>
+      <div class="row">
+        <span class="mono" id="oCount" style="font-size:.75rem;color:var(--muted)"></span>
+        <button class="btn btn-sm" id="exportBtn"><i data-ic="download" data-cls="sm"></i>Export CSV</button>
+        <button class="btn btn-sm" id="resetBtn"><i data-ic="refresh" data-cls="sm"></i>Reset demo</button>
+      </div>
+    </div>
+  </div>
+  <div id="oList"></div>
+</section>
+
+<!-- =================== PUBLIC AUDIT =================== -->
+<section id="v-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+  <div class="view-head">
+    <div><span class="card-kicker">Transparency</span><h2>Public Audit</h2><p>Every closure is checked by citizens. Ward speed, fake-closure rate and integrity — open to all.</p></div>
+  </div>
+  <div class="kpis" id="aKpis"></div>
+  <div class="charts">
+    <article class="card"><header class="card-h"><div><span class="card-kicker">A · Avg hours</span><h2>Resolution speed</h2></div></header><div class="chart" id="chSpeed"></div></article>
+    <article class="card"><header class="card-h"><div><span class="card-kicker">B · Disputed %</span><h2>Fake-closure rate</h2></div></header><div class="chart" id="chFake"></div></article>
+    <article class="card"><header class="card-h"><div><span class="card-kicker">C · 0–100</span><h2>Ward integrity score</h2></div></header><div class="chart" id="chInt"></div></article>
+  </div>
+  <article class="card" style="margin-bottom:24px">
+    <header class="card-h"><div><span class="card-kicker">D · Table view</span><h2>Ward transparency scoreboard</h2></div></header>
+    <div class="tbl-wrap" id="aTable"></div>
+  </article>
+  <article class="card">
+    <header class="card-h"><div><span class="card-kicker">E · Latest 10</span><h2>Citizen audit ledger</h2></div></header>
+    <div id="aLedger"></div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <span><b>VOXORA 2.0 — National Civic Voice DPI</b> · Prototype — not an official government service · Data stays in this browser</span>
+    <span>Life-threatening emergency: dial <b>112</b></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. CONSTANTS & DICTIONARIES
+===================================================================== */
+const LANGS = [
+  { k:'en', code:'en-IN', label:'English', name:'English' },
+  { k:'hi', code:'hi-IN', label:'हिन्दी',  name:'Hindi' },
+  { k:'kn', code:'kn-IN', label:'ಕನ್ನಡ',   name:'Kannada' },
+  { k:'ta', code:'ta-IN', label:'தமிழ்',   name:'Tamil' },
+  { k:'te', code:'te-IN', label:'తెలుగు',  name:'Telugu' },
+  { k:'mr', code:'mr-IN', label:'मराठी',   name:'Marathi' },
+  { k:'bn', code:'bn-IN', label:'বাংলা',   name:'Bengali' },
+];
+const LK = LANGS.map(l => l.k);
+const L = k => LANGS.find(l => l.k === k) || LANGS[0];
+
+// UI strings: [en, hi, kn, ta, te, mr, bn]
+const I18N = {
+  tabCitizen:['Citizen Voice','नागरिक आवाज़','ನಾಗರಿಕ ಧ್ವನಿ','குடிமக்கள் குரல்','పౌర స్వరం','नागरिक आवाज','নাগরিক কণ্ঠ'],
+  tabOfficer:['Officer Console','अधिकारी कंसोल','ಅಧಿಕಾರಿ ಕನ್ಸೋಲ್','அலுவலர் கன்சோல்','అధికారి కన్సోల్','अधिकारी कन्सोल','আধিকারিক কনসোল'],
+  tabAudit:['Public Audit','सार्वजनिक ऑडिट','ಸಾರ್ವಜನಿಕ ಆಡಿಟ್','பொது தணிக்கை','ప్రజా ఆడిట్','सार्वजनिक ऑडिट','জন-অডিট'],
+  captureTitle:['Voice Capture','आवाज़ दर्ज करें','ಧ್ವನಿ ದಾಖಲೆ','குரல் பதிவு','స్వర నమోదు','आवाज नोंदवा','কণ্ঠ রেকর্ড'],
+  captureSub:['Press the key and describe the problem and the nearest landmark.','बटन दबाएँ और समस्या व नज़दीकी पहचान स्थल बताएँ।','ಬಟನ್ ಒತ್ತಿ, ಸಮಸ್ಯೆ ಮತ್ತು ಹತ್ತಿರದ ಹೆಗ್ಗುರುತನ್ನು ತಿಳಿಸಿ.','பொத்தானை அழுத்தி, பிரச்சினையையும் அருகிலுள்ள அடையாளத்தையும் கூறுங்கள்.','బటన్ నొక్కి, సమస్యను మరియు దగ్గరి గుర్తును చెప్పండి.','बटण दाबा आणि समस्या व जवळची खूण सांगा.','বোতাম টিপুন এবং সমস্যা ও কাছের চিহ্নিত স্থান বলুন।'],
+  pushToSpeak:['Push to speak','बोलने के लिए दबाएँ','ಮಾತನಾಡಲು ಒತ್ತಿ','பேச அழுத்தவும்','మాట్లాడటానికి నొక్కండి','बोलण्यासाठी दाबा','বলতে টিপুন'],
+  listening:['Listening — press again to stop','सुन रहे हैं — रोकने के लिए फिर दबाएँ','ಕೇಳುತ್ತಿದೆ — ನಿಲ್ಲಿಸಲು ಮತ್ತೆ ಒತ್ತಿ','கேட்கிறது — நிறுத்த மீண்டும் அழுத்தவும்','వింటోంది — ఆపడానికి మళ్లీ నొక్కండి','ऐकत आहे — थांबवण्यासाठी पुन्हा दाबा','শুনছি — থামাতে আবার টিপুন'],
+  playing:['Playing field voice','फील्ड आवाज़ चल रही है','ಕ್ಷೇತ್ರ ಧ್ವನಿ ಪ್ಲೇ ಆಗುತ್ತಿದೆ','களக் குரல் இயங்குகிறது','ఫీల్డ్ వాయిస్ ప్లే అవుతోంది','फील्ड आवाज चालू आहे','ফিল্ড ভয়েস চলছে'],
+  processing:['Structuring your complaint','शिकायत तैयार हो रही है','ದೂರು ಸಿದ್ಧವಾಗುತ್ತಿದೆ','புகார் தயாராகிறது','ఫిర్యాదు సిద్ధమవుతోంది','तक्रार तयार होत आहे','অভিযোগ তৈরি হচ্ছে'],
+  transcript:['Your words — editable','आपके शब्द — बदल सकते हैं','ನಿಮ್ಮ ಮಾತುಗಳು — ತಿದ್ದಬಹುದು','உங்கள் வார்த்தைகள் — திருத்தலாம்','మీ మాటలు — సవరించవచ్చు','तुमचे शब्द — बदलू शकता','আপনার কথা — বদলানো যায়'],
+  autofill:['Structure complaint','शिकायत भरें','ದೂರು ತುಂಬಿಸಿ','புகாரை நிரப்பு','ఫిర్యాదు నింపండి','तक्रार भरा','অভিযোগ পূরণ করুন'],
+  simulate:['Simulate Field Voice (7 Languages)','फील्ड आवाज़ चलाएँ (7 भाषाएँ)','ಕ್ಷೇತ್ರ ಧ್ವನಿ ಅನುಕರಣೆ (7 ಭಾಷೆ)','களக் குரல் மாதிரி (7 மொழிகள்)','ఫీల్డ్ వాయిస్ నమూనా (7 భాషలు)','फील्ड आवाज चालवा (7 भाषा)','ফিল্ড ভয়েস চালান (৭টি ভাষা)'],
+  play:['Play','चलाएँ','ಪ್ಲೇ','இயக்கு','ప్లే','चालवा','চালান'],
+  sos:['Trigger 15-Min Life-Safety SOS','15-मिनट जीवन-सुरक्षा SOS','15-ನಿಮಿಷ ಜೀವ ಸುರಕ್ಷತೆ SOS','15-நிமிட உயிர் பாதுகாப்பு SOS','15-నిమిషాల ప్రాణ రక్షణ SOS','15-मिनिट जीवरक्षक SOS','১৫-মিনিট জীবন-সুরক্ষা SOS'],
+  formTitle:['Grievance Record','शिकायत विवरण','ದೂರಿನ ವಿವರ','புகார் விவரம்','ఫిర్యాదు వివరాలు','तक्रार तपशील','অভিযোগের বিবরণ'],
+  formHint:['Speak or simulate a field voice. Every field below fills itself.','बोलें या फील्ड आवाज़ चलाएँ — नीचे के सभी खाने अपने-आप भरेंगे।','ಮಾತನಾಡಿ ಅಥವಾ ಕ್ಷೇತ್ರ ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಿ — ಕೆಳಗಿನ ಎಲ್ಲಾ ಕ್ಷೇತ್ರಗಳು ತಾನಾಗಿ ತುಂಬುತ್ತವೆ.','பேசுங்கள் அல்லது மாதிரியை இயக்குங்கள் — கீழே உள்ள அனைத்தும் தானாக நிரம்பும்.','మాట్లాడండి లేదా నమూనా ప్లే చేయండి — కింది అన్నీ వాటంతట అవే నిండుతాయి.','बोला किंवा फील्ड आवाज चालवा — खालील सर्व रकाने आपोआप भरतील.','কথা বলুন বা নমুনা চালান — নিচের সব ঘর নিজে থেকেই পূরণ হবে।'],
+  category:['Category','श्रेणी','ವರ್ಗ','வகை','విభాగం','वर्ग','বিভাগ'],
+  priority:['Priority','प्राथमिकता','ಆದ್ಯತೆ','முன்னுரிமை','ప్రాధాన్యత','प्राधान्य','অগ্রাধিকার'],
+  ward:['Ward','वार्ड','ವಾರ್ಡ್','வார்டு','వార్డు','प्रभाग','ওয়ার্ড'],
+  ticket:['Ticket ID','टिकट आईडी','ಟಿಕೆಟ್ ಐಡಿ','டிக்கெட் எண்','టికెట్ ఐడి','तिकीट आयडी','টিকিট আইডি'],
+  landmark:['Landmark / location','पहचान स्थल / जगह','ಹೆಗ್ಗುರುತು / ಸ್ಥಳ','அடையாளம் / இடம்','గుర్తు / ప్రదేశం','खूण / ठिकाण','চিহ্নিত স্থান / জায়গা'],
+  original:['Original vernacular transcript','मूल आवाज़ प्रतिलेख','ಮೂಲ ಧ್ವನಿ ಪ್ರತಿಲಿಪಿ','அசல் குரல் எழுத்துப்படி','అసలు స్వర లిఖితం','मूळ आवाज प्रतिलेख','মূল কণ্ঠ প্রতিলিপি'],
+  official:['Official administrative English summary','आधिकारिक अंग्रेज़ी सारांश','ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ','அதிகாரப்பூர்வ ஆங்கிலச் சுருக்கம்','అధికారిక ఆంగ్ల సారాంశం','अधिकृत इंग्रजी सारांश','সরকারি ইংরেজি সারাংশ'],
+  name:['Name (optional)','नाम (वैकल्पिक)','ಹೆಸರು (ಐಚ್ಛಿಕ)','பெயர் (விருப்பம்)','పేరు (ఐచ్ఛికం)','नाव (ऐच्छिक)','নাম (ঐচ্ছিক)'],
+  mobile:['Mobile (optional)','मोबाइल (वैकल्पिक)','ಮೊಬೈಲ್ (ಐಚ್ಛಿಕ)','கைபேசி (விருப்பம்)','మొబైల్ (ఐచ్ఛికం)','मोबाईल (ऐच्छिक)','মোবাইল (ঐচ্ছিক)'],
+  submit:['Submit grievance','शिकायत दर्ज करें','ದೂರು ಸಲ್ಲಿಸಿ','புகாரைச் சமர்ப்பி','ఫిర్యాదు సమర్పించండి','तक्रार नोंदवा','অভিযোগ জমা দিন'],
+  submitOffline:['Save to Dead-Zone Vault','ऑफ़लाइन सुरक्षित करें','ಆಫ್‌ಲೈನ್ ಉಳಿಸಿ','ஆஃப்லைனில் சேமி','ఆఫ్‌లైన్‌లో సేవ్ చేయండి','ऑफलाइन जतन करा','অফলাইনে সংরক্ষণ করুন'],
+  nearbyTitle:['Community Issues Near You','आपके आसपास की समस्याएँ','ನಿಮ್ಮ ಸುತ್ತಲಿನ ಸಮಸ್ಯೆಗಳು','உங்கள் அருகிலுள்ள பிரச்சினைகள்','మీ దగ్గరి సమస్యలు','तुमच्या जवळच्या समस्या','আপনার আশেপাশের সমস্যা'],
+  faceToo:['Confirm: I Face This Too','मुझे भी यही समस्या है','ನನಗೂ ಈ ಸಮಸ್ಯೆ ಇದೆ','எனக்கும் இதே பிரச்சினை','నాకూ ఇదే సమస్య','मलाही हीच समस्या आहे','আমারও এই সমস্যা'],
+  auditTitle:['Citizen Field Audit','नागरिक सत्यापन','ನಾಗರಿಕ ಪರಿಶೀಲನೆ','குடிமக்கள் சரிபார்ப்பு','పౌర తనిఖీ','नागरिक पडताळणी','নাগরিক যাচাই'],
+  auditSub:['Officers marked these fixed. Is it really fixed?','अधिकारियों ने इन्हें ठीक बताया है। क्या सच में ठीक हुआ?','ಅಧಿಕಾರಿಗಳು ಇವು ಸರಿಯಾಗಿದೆ ಎಂದಿದ್ದಾರೆ. ನಿಜವಾಗಿಯೂ ಸರಿಯಾಗಿದೆಯೇ?','அலுவலர்கள் இவை சரிசெய்யப்பட்டதாகக் குறித்துள்ளனர். உண்மையில் சரியானதா?','అధికారులు ఇవి పరిష్కరించినట్లు గుర్తించారు. నిజంగా పరిష్కారమైందా?','अधिकाऱ्यांनी या दुरुस्त झाल्याचे नोंदवले आहे. खरोखर दुरुस्त झाले का?','আধিকারিকরা এগুলি ঠিক হয়েছে বলে চিহ্নিত করেছেন। সত্যিই ঠিক হয়েছে?'],
+  verify:['Verify Fixed','सही, ठीक हुआ','ಸರಿಯಾಗಿದೆ','சரிசெய்யப்பட்டது','పరిష్కారమైంది','दुरुस्त झाले','ঠিক হয়েছে'],
+  dispute:['Dispute: Fake Closure','विवाद: झूठा समाधान','ಆಕ್ಷೇಪ: ಸುಳ್ಳು ಮುಕ್ತಾಯ','மறுப்பு: போலி முடிப்பு','అభ్యంతరం: నకిలీ ముగింపు','आक्षेप: खोटे निवारण','আপত্তি: ভুয়া সমাধান'],
+  speakVerdict:['Speak verdict','बोलकर बताएँ','ಮಾತಿನಲ್ಲಿ ತಿಳಿಸಿ','பேசிச் சொல்லுங்கள்','మాట్లాడి చెప్పండి','बोलून सांगा','বলে জানান'],
+  vault:['Local Dead-Zone Vault','लोकल डेड-ज़ोन वॉल्ट','ಸ್ಥಳೀಯ ಆಫ್‌ಲೈನ್ ವಾಲ್ಟ್','உள்ளூர் ஆஃப்லைன் பெட்டகம்','లోకల్ ఆఫ్‌లైన్ వాల్ట్','लोकल ऑफलाइन तिजोरी','লোকাল অফলাইন ভল্ট'],
+  trackTitle:['Track a ticket','टिकट की स्थिति','ಟಿಕೆಟ್ ಸ್ಥಿತಿ','டிக்கெட் நிலை','టికెట్ స్థితి','तिकिटाची स्थिती','টিকিটের অবস্থা'],
+  trackBtn:['Check','देखें','ನೋಡಿ','பார்','చూడండి','पहा','দেখুন'],
+  receipt:['Official Citizen Receipt','आधिकारिक नागरिक रसीद','ಅಧಿಕೃತ ನಾಗರಿಕ ರಶೀದಿ','அதிகாரப்பூர்வ குடிமக்கள் ரசீது','అధికారిక పౌర రసీదు','अधिकृत नागरिक पावती','সরকারি নাগরিক রসিদ'],
+  readAloud:['Read aloud','सुनें','ಕೇಳಿ','கேளுங்கள்','వినండి','ऐका','শুনুন'],
+  followTitle:['Voice follow-up · location needed','आवाज़ से पुष्टि · जगह चाहिए','ಧ್ವನಿ ಮರುಪ್ರಶ್ನೆ · ಸ್ಥಳ ಬೇಕು','குரல் கேள்வி · இடம் தேவை','స్వర ప్రశ్న · ప్రదేశం అవసరం','आवाज पुष्टी · ठिकाण हवे','কণ্ঠ প্রশ্ন · জায়গা প্রয়োজন'],
+  followQ:['Which landmark or road is this near?','यह किस पहचान स्थल या सड़क के पास है?','ಇದು ಯಾವ ಹೆಗ್ಗುರುತು ಅಥವಾ ರಸ್ತೆಯ ಹತ್ತಿರ ಇದೆ?','இது எந்த அடையாளம் அல்லது சாலைக்கு அருகில் உள்ளது?','ఇది ఏ గుర్తు లేదా రోడ్డు దగ్గర ఉంది?','हे कोणत्या खुणेजवळ किंवा रस्त्याजवळ आहे?','এটি কোন চিহ্নিত স্থান বা রাস্তার কাছে?'],
+  followAsking:['Asking aloud…','पूछ रहे हैं…','ಕೇಳುತ್ತಿದೆ…','கேட்கிறது…','అడుగుతోంది…','विचारत आहे…','জিজ্ঞাসা করছি…'],
+  followListen:['Listening for your answer…','आपका जवाब सुन रहे हैं…','ನಿಮ್ಮ ಉತ್ತರ ಕೇಳುತ್ತಿದೆ…','உங்கள் பதிலைக் கேட்கிறது…','మీ సమాధానం వింటోంది…','तुमचे उत्तर ऐकत आहे…','আপনার উত্তর শুনছি…'],
+  followType:['Or type the landmark / road','या पहचान स्थल / सड़क लिखें','ಅಥವಾ ಹೆಗ್ಗುರುತು / ರಸ್ತೆ ಟೈಪ್ ಮಾಡಿ','அல்லது அடையாளம் / சாலையைத் தட்டச்சு செய்யுங்கள்','లేదా గుర్తు / రోడ్డు టైప్ చేయండి','किंवा खूण / रस्ता लिहा','অথবা চিহ্নিত স্থান / রাস্তা লিখুন'],
+  followUse:['Submit with this landmark','इस स्थान के साथ दर्ज करें','ಈ ಸ್ಥಳದೊಂದಿಗೆ ಸಲ್ಲಿಸಿ','இந்த இடத்துடன் சமர்ப்பி','ఈ ప్రదేశంతో సమర్పించండి','या ठिकाणासह नोंदवा','এই স্থান সহ জমা দিন'],
+  followAgain:['Ask again','फिर पूछें','ಮತ್ತೆ ಕೇಳಿ','மீண்டும் கேள்','మళ్లీ అడగండి','पुन्हा विचारा','আবার জিজ্ঞাসা করুন'],
+  followMissed:["Didn't catch that — type it below or ask again.",'समझ नहीं आया — नीचे लिखें या फिर पूछें।','ಅರ್ಥವಾಗಲಿಲ್ಲ — ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮತ್ತೆ ಕೇಳಿ.','புரியவில்லை — கீழே தட்டச்சு செய்யுங்கள் அல்லது மீண்டும் கேளுங்கள்.','అర్థం కాలేదు — కింద టైప్ చేయండి లేదా మళ్లీ అడగండి.','समजले नाही — खाली लिहा किंवा पुन्हा विचारा.','বোঝা গেল না — নিচে লিখুন বা আবার জিজ্ঞাসা করুন।'],
+  cancel:['Cancel','रद्द करें','ರದ್ದುಮಾಡಿ','ரத்து','రద్దు','रद्द करा','বাতিল'],
+  captionPh:['Your words appear here as you speak','आप जो बोलेंगे, वह यहाँ दिखेगा','ನೀವು ಹೇಳುವುದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ','நீங்கள் பேசுவது இங்கே தோன்றும்','మీరు మాట్లాడేది ఇక్కడ కనిపిస్తుంది','तुम्ही जे बोलाल ते इथे दिसेल','আপনি যা বলবেন তা এখানে দেখা যাবে'],
+};
+const PRI_LOCAL = {
+  SOS:['Life-safety SOS','जीवन-सुरक्षा आपातकाल','ಜೀವ ಸುರಕ್ಷತೆ ತುರ್ತು','உயிர் பாதுகாப்பு அவசரம்','ప్రాణ రక్షణ అత్యవసరం','जीवरक्षक आणीबाणी','জীবন-সুরক্ষা জরুরি'],
+  High:['High','उच्च','ಹೆಚ್ಚು','அதிக','అధిక','उच्च','উচ্চ'],
+  Medium:['Medium','मध्यम','ಮಧ್ಯಮ','நடுத்தர','మధ్యస్థ','मध्यम','মাঝারি'],
+  Low:['Low','सामान्य','ಕಡಿಮೆ','குறைந்த','తక్కువ','कमी','কম'],
+};
+const TIME_UNITS = { en:['minutes','hours','days'], hi:['मिनट','घंटे','दिन'], kn:['ನಿಮಿಷ','ಗಂಟೆ','ದಿನ'], ta:['நிமிடங்கள்','மணி நேரம்','நாட்கள்'], te:['నిమిషాలు','గంటలు','రోజులు'], mr:['मिनिटे','तास','दिवस'], bn:['মিনিট','ঘণ্টা','দিন'] };
+
+const CATS = {
+  roads:{ code:'RD', en:'Roads & Potholes', dept:'Roads & Infrastructure', issue:'Damaged carriageway / pothole', action:'Inspect, barricade and patch the carriageway.',
+    loc:['Roads & Potholes','सड़क और गड्ढे','ರಸ್ತೆ ಮತ್ತು ಗುಂಡಿಗಳು','சாலை மற்றும் பள்ளங்கள்','రోడ్లు మరియు గుంతలు','रस्ते आणि खड्डे','রাস্তা ও গর্ত'],
+    strong:['pothole','crater','gaddha','speed breaker','footpath','गड्ढा','गड्ढे','गड्डा','खड्डा','खड्डे','ಗುಂಡಿ','ಹೊಂಡ','பள்ளம்','குழி','గుంత','গর্ত'],
+    weak:['road','street','sadak','सड़क','सडक','रोड','रस्ता','रस्त्या','ರಸ್ತೆ','ರೋಡ್','சாலை','ரோடு','రోడ్డు','రహదారి','রাস্তা'] },
+  garbage:{ code:'SW', en:'Solid Waste & Sanitation', dept:'Solid Waste Management', issue:'Uncollected solid waste', action:'Clear the waste point and restore daily door-to-door collection.',
+    loc:['Solid Waste & Sanitation','कचरा और स्वच्छता','ಕಸ ಮತ್ತು ನೈರ್ಮಲ್ಯ','குப்பை மற்றும் சுகாதாரம்','చెత్త మరియు పారిశుధ్యం','कचरा आणि स्वच्छता','আবর্জনা ও পরিচ্ছন্নতা'],
+    strong:['garbage','trash','waste','litter','dustbin','kachra','कचरा','कूड़ा','कूडा','कूड़े','कचऱ्या','ಕಸ','ತ್ಯಾಜ್ಯ','குப்பை','చెత్త','আবর্জনা','ময়লা','জঞ্জাল'],
+    weak:['dirty','गंदगी','घाण','ಗಲೀಜು','அசுத்தம்','మురికి','নোংরা'] },
+  light:{ code:'SL', en:'Streetlights & Electrical', dept:'Electrical & Street Lighting', issue:'Non-functional streetlight', action:'Repair or replace the luminaire and check the feeder.',
+    loc:['Streetlights & Electrical','स्ट्रीट लाइट और बिजली','ಬೀದಿ ದೀಪ ಮತ್ತು ವಿದ್ಯುತ್','தெருவிளக்கு மற்றும் மின்சாரம்','వీధి దీపాలు మరియు విద్యుత్','पथदिवे आणि वीज','রাস্তার আলো ও বিদ্যুৎ'],
+    strong:['street light','streetlight','street lamp','lamp post','स्ट्रीट लाइट','बत्ती','पथदिवा','पथदिवे','ಬೀದಿ ದೀಪ','தெருவிளக்கு','தெரு விளக்கு','వీధి దీప','রাস্তার আলো','স্ট্রিট লাইট'],
+    weak:['light','dark','power','electric','बिजली','लाइट','लाईट','अंधेरा','अंधार','वीज','ದೀಪ','ಕತ್ತಲೆ','ವಿದ್ಯುತ್','விளக்கு','இருட்டு','மின்','లైట్','చీకటి','కరెంటు','আলো','অন্ধকার','বিদ্যুৎ'] },
+  water:{ code:'WS', en:'Water Supply', dept:'Water Supply & Sewerage Board', issue:'Disruption in drinking-water supply', action:'Restore supply, inspect valves and arrange tanker relief meanwhile.',
+    loc:['Water Supply','जल आपूर्ति','ನೀರು ಸರಬರಾಜು','குடிநீர் விநியோகம்','నీటి సరఫరా','पाणीपुरवठा','জল সরবরাহ'],
+    strong:['water supply','no water','drinking water','tanker','tap','pipeline','पानी नहीं','नल','पाइपलाइन','पाणीपुरवठा','नळ','ಕುಡಿಯುವ ನೀರು','ನೀರು ಬರುತ್ತಿಲ್ಲ','குடிநீர்','தண்ணீர் வரவில்லை','குழாய்','మంచినీ','నీళ్లు రావడం లేదు','పైపు','পানীয় জল','জল আসছে না','=কল'],
+    weak:['water','pipe','leak','पानी','पाणी','ನೀರು','ತಣ್ಣೀರು','தண்ணீர்','నీరు','నీళ్లు','জল'] },
+  drain:{ code:'DR', en:'Drainage & Flooding', dept:'Storm Water Drains & Sewerage', issue:'Drain overflow / sewage discharge', action:'De-silt and clear the drain; disinfect the affected stretch.',
+    loc:['Drainage & Flooding','नाली और जलभराव','ಚರಂಡಿ ಮತ್ತು ಪ್ರವಾಹ','வடிகால் மற்றும் வெள்ளம்','డ్రైనేజీ మరియు వరద','गटार आणि पूर','নিকাশি ও জলাবদ্ধতা'],
+    strong:['drain','drainage','sewage','sewer','gutter','manhole','nala','नाली','नाला','सीवर','गटर','मैनहोल','गटार','सांडपाणी','मॅनहोल','ಚರಂಡಿ','ಒಳಚರಂಡಿ','ಮ್ಯಾನ್ಹೋಲ್','சாக்கடை','கழிவுநீர்','வடிகால்','மேன்ஹோல்','డ్రైనేజీ','మురుగు','మ్యాన్హోల్','নর্দমা','ড্রেন','ম্যানহোল','নিকাশি'],
+    weak:['overflow','stagnant','mosquito','मच्छर','डास','ಸೊಳ್ಳೆ','கொசு','దోమ','মশা'] },
+  animal:{ code:'AN', en:'Stray Animals', dept:'Veterinary & Animal Control', issue:'Stray animal nuisance', action:'Dispatch the animal-control unit and schedule sterilisation drive.',
+    loc:['Stray Animals','आवारा पशु','ಬೀದಿ ಪ್ರಾಣಿಗಳು','தெரு விலங்குகள்','వీధి జంతువులు','भटकी जनावरे','পথের পশু'],
+    strong:['stray dog','stray cattle','dog bite','monkey','आवारा कुत्ते','भटकी कुत्री','ಬೀದಿ ನಾಯಿ','தெரு நாய்','వీధి కుక్క','রাস্তার কুকুর','পথ কুকুর'],
+    weak:['dog','cow','cattle','कुत्ते','गाय','कुत्री','ನಾಯಿ','ಹಸು','நாய்','மாடு','కుక్క','ఆవు','কুকুর','গরু'] },
+  other:{ code:'GN', en:'General Civic', dept:'Ward Office · General Administration', issue:'Civic issue', action:'Ward officer to inspect and route to the competent department.',
+    loc:['General Civic','सामान्य नागरिक समस्या','ಸಾಮಾನ್ಯ ನಾಗರಿಕ ಸಮಸ್ಯೆ','பொது குடிமைப் பிரச்சினை','సాధారణ పౌర సమస్య','सामान्य नागरी समस्या','সাধারণ নাগরিক সমস্যা'],
+    strong:[], weak:[] },
+};
+const CAT_ORDER = ['roads','garbage','light','water','drain','animal','other'];
+
+const SOS_TYPES = [
+  { type:'Live electric wire', cat:'light', action:'Isolate the feeder immediately, cordon off the spot and send a lineman crew.',
+    terms:['live wire','electric wire','fallen wire','hanging wire','naked wire','sparking','नंगा तार','खुला तार','बिजली का तार','करंट','उघडी तार','विजेची तार','ವಿದ್ಯುತ್ ತಂತಿ','ಕರೆಂಟ್ ತಂತಿ','மின்கம்பி','மின்சார கம்பி','కరెంటు తీగ','విద్యుత్ తీగ','খোলা তার','বিদ্যুতের তার'] },
+  { type:'Open manhole', cat:'drain', action:'Cordon off and cover the manhole immediately; deploy the sewerage emergency team.',
+    terms:['open manhole','manhole open','manhole is open','manhole cover missing','खुला मैनहोल','मैनहोल खुला','उघडे मॅनहोल','मॅनहोल उघडे','ತೆರೆದ ಮ್ಯಾನ್ಹೋಲ್','ಮ್ಯಾನ್ಹೋಲ್ ತೆರೆದ','திறந்த மேன்ஹோல்','மேன்ஹோல் திறந்து','తెరిచి ఉన్న మ్యాన్హోల్','మ్యాన్హోల్ తెరిచి','খোলা ম্যানহোল','ম্যানহোল খোলা'] },
+  { type:'Flooding / waterlogging', cat:'drain', action:'Deploy dewatering pumps and traffic diversion; check for stranded persons.',
+    terms:['flood','flooded','flooding','waterlogging','waterlogged','water logging','knee deep water','बाढ़','जलभराव','पानी भर गया','पानी भरा','=पूर','पाणी साचले','पाणी तुंबले','ಪ್ರವಾಹ','ನೀರು ನಿಂತಿದೆ','ನೀರು ತುಂಬಿದೆ','வெள்ளம்','தண்ணீர் தேங்கி','నీరు నిలిచి','వరద','জল জমে','বন্যা','জলমগ্ন'] },
+  { type:'Fire', cat:null, action:'Alert fire services (101) and cordon off the area.',
+    terms:['fire','caught fire','=आग','आग लग','आग लागली','ಬೆಂಕಿ','தீப்பிடி','தீ விபத்து','మంటలు','అగ్ని ప్రమాదం','আগুন লেগেছে','আগুন লেগে'] },
+  { type:'Road accident', cat:null, action:'Alert traffic police and emergency medical response (108); barricade the site.',
+    terms:['accident','collapsed','collapse','दुर्घटना','हादसा','अपघात','ಅಪಘಾತ','விபத்து','ప్రమాదం','দুর্ঘটনা'] },
+];
+const RISKS = [
+  { label:'children / school route', w:'high', terms:['child','children','kids','school','students','बच्चे','बच्चों','स्कूल','विद्यार्थी','मुले','शाळे','शाळा','ಮಕ್ಕಳು','ಶಾಲೆ','ವಿದ್ಯಾರ್ಥಿ','குழந்தைகள்','பள்ளி','மாணவர்','పిల్లలు','పాఠశాల','స్కూల్','విద్యార్థు','শিশু','বাচ্চা','স্কুল','ছাত্র'] },
+  { label:"women's safety", w:'high', terms:['women','ladies','girls','महिला','महिलाओं','औरतों','ಮಹಿಳೆಯರು','பெண்கள்','మహిళలు','মহিলা','মেয়েদের'] },
+  { label:'senior citizens', w:'high', terms:['elderly','old people','senior citizens','बुजुर्ग','वृद्ध','ज्येष्ठ','ವೃದ್ಧರು','ಹಿರಿಯ','முதியவர்','వృద్ధులు','বয়স্ক'] },
+  { label:'hospital / ambulance access', w:'high', terms:['hospital','ambulance','अस्पताल','रुग्णालय','ಆಸ್ಪತ್ರೆ','மருத்துவமனை','ఆసుపత్రి','হাসপাতাল'] },
+  { label:'injury risk', w:'high', terms:['dangerous','danger','injured','injury','fell','skidded','unsafe','खतरनाक','खतरा','चोट','=गिर','धोकादायक','ಅಪಾಯ','ಬಿದ್ದ','ಗಾಯ','ஆபத்து','காயம்','ప్రమాదకర','గాయ','বিপজ্জনক','বিপদ','আহত'] },
+  { label:'high-footfall / pilgrim area', w:'med', terms:['pilgrims','devotees','crowd','भक्त','श्रद्धालु','भाविक','ಭಕ್ತರು','பக்தர்கள்','భక్తులు','ভক্ত'] },
+];
+const MED_TERMS = ['smell','stink','mosquito','overflow','blocked','बदबू','मच्छर','दुर्गंधी','डास','ವಾಸನೆ','ಸೊಳ್ಳೆ','துர்நாற்றம்','கொசு','దుర్వాసన','దోమ','দুর্গন্ধ','মশা','কষ্ট'];
+
+const NUMW = { a:1, one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+  'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,
+  'दोन':2,'पाच':5,'सहा':6,'नऊ':9,'दहा':10,
+  'ಒಂದು':1,'ಎರಡು':2,'ಮೂರು':3,'ನಾಲ್ಕು':4,'ಐದು':5,'ಆರು':6,'ಏಳು':7,'ಎಂಟು':8,'ಒಂಬತ್ತು':9,'ಹತ್ತು':10,
+  'ஒரு':1,'ஒன்று':1,'இரண்டு':2,'மூன்று':3,'நான்கு':4,'ஐந்து':5,'ஆறு':6,'ஏழு':7,'எட்டு':8,'ஒன்பது':9,'பத்து':10,
+  'ఒక':1,'ఒకటి':1,'రెండు':2,'మూడు':3,'నాలుగు':4,'ఐదు':5,'ఆరు':6,'ఏడు':7,'ఎనిమిది':8,'తొమ్మిది':9,'పది':10,
+  'এক':1,'দুই':2,'তিন':3,'চার':4,'পাঁচ':5,'ছয়':6,'সাত':7,'আট':8,'নয়':9,'দশ':10 };
+const DAY_STEMS = ['day','दिन','दिवस','ದಿನ','நாள்','நாட்க','రోజు','రోజుల','দিন'];
+const WEEK_STEMS = ['week','हफ्त','हफ़्त','सप्ताह','आठवड','ವಾರ','வார','వార','সপ্তাহ'];
+
+const FILLERS = {
+  hi:['अरे','मतलब','यानी','सर','सर,','जी','भाई','उम्म','हां','हाँ'],
+  mr:['अहो','म्हणजे','सर','सर,','साहेब','हो'],
+  kn:['ಸರ್','ಸರ್,','ಅಂದ್ರೆ','ಮೇಡಂ'],
+  ta:['சார்','சார்,','அதாவது','அண்ணா'],
+  te:['సార్','సార్,','అంటే','అన్నా'],
+  bn:['মানে','স্যার','স্যার,','দাদা'],
+};
+const FILLERS_EN = /\b(um+|uh+|hmm+|erm|you know|actually|basically|i mean|okay so|ok so|sir|madam|ma'am|kindly|please|hello|hi|namaste|namaskar)\b[,!]?\s*/gi;
+
+const MARKERS = {
+  hi:['के पास','के सामने','के पीछे','के बगल में','के नज़दीक','के नजदीक','के बाहर','के आगे'],
+  mr:['जवळ','समोर','मागे','शेजारी','बाहेर'],
+  kn:['ಹತ್ತಿರ','ಬಳಿ','ಎದುರು','ಹಿಂದೆ','ಪಕ್ಕ','ಮುಂದೆ','ಸಮೀಪ'],
+  ta:['அருகே','அருகில்','எதிரே','எதிரில்','பின்னால்','பக்கத்தில்'],
+  te:['దగ్గర','ఎదురుగా','వెనుక','పక్కన','సమీపంలో'],
+  bn:['কাছে','সামনে','পিছনে','পাশে'],
+};
+const SUFFIX_MARKERS = { mr:true };
+const STOPS = {
+  hi:new Set(['पर','की','का','के','से','है','और','को','बाद','सर','जी','बहुत','यहाँ','यहां','इमरजेंसी!']),
+  mr:new Set(['आणि','आहे','सर','खूप','इथे']),
+  kn:new Set(['ನಂತರ','ಸರ್','ತುಂಬಾ','ಇಲ್ಲಿ']),
+  ta:new Set(['பிறகு','சார்','மிகவும்','இங்கே']),
+  te:new Set(['తర్వాత','సార్','చాలా','ఇక్కడ']),
+  bn:new Set(['পর','পরে','স্যার','খুব','এখানে']),
+};
+const LOC_WORDS = { hi:new Set(['में']), mr:new Set(['येथे','मध्ये']) };
+const LOC_SUFFIX = { kn:/(ನಲ್ಲಿ|ದಲ್ಲಿ|ಯಲ್ಲಿ|ಲ್ಲಿ)$/, te:/(లో)$/ };
+const STOP_SUFFIX = { mr:/नंतर$/ };
+
+const WARDS = {
+  UDP07:{ name:'Udupi · Ward 07 (Car Street)', body:'Udupi City Municipal Council' },
+  UDP21:{ name:'Manipal · Ward 21', body:'Udupi City Municipal Council' },
+  MUMKE:{ name:'Mumbai · K/East (Andheri E)', body:'Brihanmumbai Municipal Corporation' },
+  MUMGN:{ name:'Mumbai · G/North (Dadar)', body:'Brihanmumbai Municipal Corporation' },
+  DELCZ:{ name:'Delhi · Central Zone (Lajpat Nagar)', body:'Municipal Corporation of Delhi' },
+  CHN10:{ name:'Chennai · Zone 10 (T. Nagar)', body:'Greater Chennai Corporation' },
+  CHN09:{ name:'Chennai · Zone 9 (Marina)', body:'Greater Chennai Corporation' },
+  HYDCH:{ name:'Hyderabad · Charminar Circle', body:'GHMC' },
+  HYDKH:{ name:'Hyderabad · Khairatabad (Ameerpet)', body:'GHMC' },
+  KOL85:{ name:'Kolkata · Ward 85 (Gariahat)', body:'Kolkata Municipal Corporation' },
+  HWH16:{ name:'Howrah · Ward 16 (Station)', body:'Howrah Municipal Corporation' },
+  UNMAP:{ name:'Unmapped · City Control Room', body:'Routed for manual geo-tagging' },
+};
+// [English name, ward, specificity, variants]
+const GAZ = [
+  ['Sri Krishna Matha','UDP07',2,['krishna matha','krishna mutt','krishna math','ಕೃಷ್ಣ ಮಠ','कृष्ण मठ']],
+  ['Car Street','UDP07',1,['car street','rathabeedhi','ರಥಬೀದಿ','ರಥ ಬೀದಿ']],
+  ['Udupi Bus Stand','UDP07',2,['udupi bus stand','service bus stand','ಉಡುಪಿ ಬಸ್ ನಿಲ್ದಾಣ']],
+  ['Udupi','UDP07',0,['udupi','ಉಡುಪಿ','उडुपी','उडुपि','உடுப்பி','ఉడుపి','উডুপি']],
+  ['Tiger Circle','UDP21',2,['tiger circle','ಟೈಗರ್ ಸರ್ಕಲ್']],
+  ['Manipal','UDP21',1,['manipal','ಮಣಿಪಾಲ']],
+  ['Andheri Subway','MUMKE',2,['andheri subway','अंधेरी सबवे']],
+  ['Andheri East','MUMKE',1,['andheri east','andheri','अंधेरी पूर्व','अंधेरी']],
+  ['Dadar Station','MUMGN',2,['dadar station','दादर स्टेशन']],
+  ['Dadar','MUMGN',1,['dadar','दादर']],
+  ['Lajpat Nagar Central Market','DELCZ',2,['central market','सेंट्रल मार्केट']],
+  ['Lajpat Nagar Metro Station','DELCZ',2,['lajpat nagar metro','लाजपत नगर मेट्रो']],
+  ['Lajpat Nagar','DELCZ',1,['lajpat nagar','लाजपत नगर']],
+  ['Pondy Bazaar','CHN10',2,['pondy bazaar','பாண்டி பஜார்']],
+  ['T. Nagar','CHN10',1,['t. nagar','t nagar','t.nagar','thyagaraya nagar','தி.நகர்','தி. நகர்']],
+  ['Marina Beach Road','CHN09',2,['marina','மெரினா']],
+  ['Laad Bazaar','HYDCH',2,['laad bazaar','లాడ్ బజార్']],
+  ['Charminar','HYDCH',2,['charminar','చార్మినార్','चारमीनार']],
+  ['Ameerpet Metro Station','HYDKH',2,['ameerpet','అమీర్పేట్']],
+  ['Gariahat Crossing','KOL85',2,['gariahat','গড়িয়াহাট']],
+  ['Howrah Station','HWH16',2,['howrah','হাওড়া']],
+];
+const GAZ_LEVEL = Object.fromEntries(GAZ.map(g => [g[0], g[2]]));
+
+const SAMPLES = [
+  { id:'udp-garbage', lang:'kn', city:'Udupi', title:'Garbage near Sri Krishna Matha',
+    text:'ಉಡುಪಿ ರಥಬೀದಿಯಲ್ಲಿ ಶ್ರೀ ಕೃಷ್ಣ ಮಠದ ಹತ್ತಿರ ಐದು ದಿನಗಳಿಂದ ಕಸ ತೆಗೆದಿಲ್ಲ. ಭಕ್ತರು ಓಡಾಡುವ ಜಾಗದಲ್ಲಿ ತುಂಬಾ ವಾಸನೆ ಬರುತ್ತಿದೆ.',
+    official:'Solid waste has not been collected for five days near Sri Krishna Matha, Car Street, Udupi, causing a persistent odour in a high-footfall pilgrim zone.' },
+  { id:'udp-pothole', lang:'en', city:'Manipal, Udupi', title:'Pothole near Tiger Circle',
+    text:'Hello, um, there is a huge pothole on Udupi–Manipal Road near Tiger Circle in Manipal. Two scooters skidded last night, it is dangerous for students.',
+    official:'Large pothole on Udupi–Manipal Road near Tiger Circle, Manipal. Two-wheelers skidded overnight; hazard to student commuters.' },
+  { id:'mum-flood', lang:'mr', city:'Mumbai', title:'Waterlogged Andheri Subway',
+    text:'अंधेरी पूर्व येथे अंधेरी सबवे जवळ गुडघाभर पाणी साचले आहे. दोन गाड्या अडकल्या आहेत आणि शाळेची बस आत आहे, कृपया लगेच मदत पाठवा.',
+    official:'Knee-deep waterlogging at Andheri Subway, Andheri East. Vehicles are stranded, including a school bus.' },
+  { id:'del-sewer', lang:'hi', city:'Delhi', title:'Sewage overflow, Lajpat Nagar',
+    text:'लाजपत नगर सेंट्रल मार्केट के पीछे सीवर का पानी सड़क पर बह रहा है। तीन दिन से कोई नहीं आया, बहुत बदबू है और मच्छर बढ़ गए हैं।',
+    official:'Sewage overflowing onto the road behind Lajpat Nagar Central Market for three days, causing foul odour and mosquito breeding.' },
+  { id:'chn-light', lang:'ta', city:'Chennai', title:'Dark bus stop, Pondy Bazaar',
+    text:'தி.நகர் பாண்டி பஜார் பேருந்து நிறுத்தம் அருகே தெருவிளக்கு பத்து நாட்களாக எரியவில்லை. இரவில் மிகவும் இருட்டாக உள்ளது, பெண்கள் நடக்க பயப்படுகிறார்கள்.',
+    official:'Streetlight at the Pondy Bazaar bus stop, T. Nagar, non-functional for ten days. The stretch is unlit at night and women report feeling unsafe.' },
+  { id:'hyd-drain', lang:'te', city:'Hyderabad', title:'Drain overflow near Charminar',
+    text:'చార్మినార్ దగ్గర లాడ్ బజార్ రోడ్డులో డ్రైనేజీ పొంగి మురుగు నీరు రోడ్డు మీద పారుతోంది. నాలుగు రోజులుగా ఎవరూ పట్టించుకోవడం లేదు.',
+    official:'Drain overflow near Charminar on the Laad Bazaar road; sewage has been flowing on the carriageway for four days with no response.' },
+  { id:'kol-water', lang:'bn', city:'Kolkata', title:'No water near Gariahat',
+    text:'গড়িয়াহাট মোড়ের কাছে তিন দিন ধরে পানীয় জল আসছে না। বয়স্ক মানুষদের খুব কষ্ট হচ্ছে, দয়া করে দ্রুত ব্যবস্থা নিন।',
+    official:'No drinking-water supply for three days near Gariahat Crossing, Kolkata. Elderly residents are severely affected.' },
+];
+const SOS_SAMPLES = {
+  en:{ text:'Emergency! A live electric wire has fallen on the road near Udupi Bus Stand after the rain. Sparks are coming and people are walking right next to it.',
+       official:'Live electric wire has fallen across the road near Udupi Bus Stand after rain; sparking observed with pedestrians in close proximity.' },
+  hi:{ text:'इमरजेंसी! बारिश के बाद लाजपत नगर मेट्रो स्टेशन के पास बिजली का नंगा तार सड़क पर गिरा हुआ है। चिंगारियाँ निकल रही हैं, लोग पास से गुजर रहे हैं।',
+       official:'Live electric wire lying on the road near Lajpat Nagar Metro Station, Delhi, after rain; sparking observed while pedestrians pass close by.' },
+  kn:{ text:'ತುರ್ತು! ಮಳೆಯ ನಂತರ ಉಡುಪಿ ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ ವಿದ್ಯುತ್ ತಂತಿ ರಸ್ತೆಗೆ ಬಿದ್ದಿದೆ. ಕಿಡಿಗಳು ಬರುತ್ತಿವೆ, ಜನರು ಪಕ್ಕದಲ್ಲೇ ಓಡಾಡುತ್ತಿದ್ದಾರೆ.',
+       official:'Live electric wire has fallen onto the road near Udupi Bus Stand after rain; sparking observed with pedestrians walking alongside.' },
+  ta:{ text:'அவசரம்! மழைக்குப் பிறகு மெரினா கடற்கரை சாலை அருகே மின்கம்பி அறுந்து சாலையில் விழுந்துள்ளது. தீப்பொறி வருகிறது, மக்கள் அருகிலேயே நடக்கிறார்கள்.',
+       official:'Snapped live electric wire lying on the road at Marina Beach Road, Chennai, after rain; sparking observed with pedestrians nearby.' },
+  te:{ text:'అత్యవసరం! వర్షం తర్వాత అమీర్‌పేట్ మెట్రో స్టేషన్ దగ్గర కరెంటు తీగ తెగి రోడ్డు మీద పడింది. నిప్పురవ్వలు వస్తున్నాయి, జనం పక్కనే నడుస్తున్నారు.',
+       official:'Snapped live electric wire fallen on the road near Ameerpet Metro Station, Hyderabad, after rain; sparking with pedestrians alongside.' },
+  mr:{ text:'तातडीचे! पावसानंतर दादर स्टेशनजवळ विजेची उघडी तार रस्त्यावर पडली आहे. ठिणग्या उडत आहेत आणि लोक जवळून जात आहेत.',
+       official:'Exposed live electric wire lying on the road near Dadar Station, Mumbai, after rain; sparking with pedestrians passing close by.' },
+  bn:{ text:'জরুরি! বৃষ্টির পর হাওড়া স্টেশনের কাছে বিদ্যুতের তার ছিঁড়ে রাস্তায় পড়ে আছে। আগুনের ফুলকি বেরোচ্ছে, লোকজন পাশ দিয়ে হাঁটছে।',
+       official:'Snapped live electric wire lying on the road near Howrah Station after rain; sparking observed with pedestrians walking past.' },
+};
+const VERDICT = {
+  dispute:['fake','not fixed','not done','no','dispute','false','wrong','नहीं','झूठ','फर्जी','नाही','खोटे','खोटं','ಇಲ್ಲ','ಸುಳ್ಳು','இல்லை','பொய்','లేదు','అబద్ధం','=না','মিথ্যা','ভুয়া'],
+  verify:['fixed','done','yes','verified','correct','ठीक','हो गया','हाँ','हां','झाले','दुरुस्त','ಸರಿ','ಹೌದು','ಆಗಿದೆ','சரி','ஆம்','முடிந்தது','సరి','అవును','అయింది','ঠিক','হ্যাঁ','হয়েছে'],
+};
+
+const PRI = ['Low','Medium','High','SOS'];
+const SLA_MIN = { SOS:15, High:1440, Medium:4320, Low:10080 };
+const OPEN = new Set(['Submitted','Acknowledged','In Progress','Reopened']);
+const CLOSED = new Set(['Resolved','Verified','Rejected']);
+const OFFICER_STATUSES = ['Submitted','Acknowledged','In Progress','Resolved','Rejected'];
+
+const ICON = {
+  contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+  check:'<path d="M4 12.5l5 5L20 6.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-6 6.5-6s6 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.3 3 3.5 6"/>',
+  copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+  print:'<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3"/><rect x="7" y="14" width="10" height="7"/>',
+  speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  play:'<path d="M7 4l13 8-13 8z"/>',
+  stop:'<rect x="6" y="6" width="12" height="12"/>',
+  pin:'<path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  vault:'<rect x="3" y="4" width="18" height="16"/><circle cx="12" cy="12" r="4"/><path d="M12 8v1.5M12 14.5V16M8 12h1.5M14.5 12H16"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
+  flag:'<path d="M5 21V4h12l-2.5 4.5L17 13H5"/>',
+  qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18h2"/>',
+  roads:'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 10v3"/><path d="M9 18.5h6l-1 2h-4z"/>',
+  garbage:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  light:'<path d="M7 21h6M10 21V5h7v3"/><path d="M14.5 8h5l-1 3h-3z"/><path d="M17 13.5v1.5"/>',
+  water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+  drain:'<circle cx="12" cy="12" r="8.5"/><path d="M7.5 9h9M6 12h12M7.5 15h9"/>',
+  animal:'<path d="M5 9.5h2.5v2.5H5zM9.5 5h2.5v2.5H9.5zM14 5h2.5v2.5H14zM18 9.5h2.5V12H18z"/><path d="M8 19l2-6h4l2 6z"/>',
+  other:'<rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/>',
+};
+const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ''}</svg>`;
+
+/* =====================================================================
+   2. UTILITIES & STORAGE
+===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const norm = s => String(s || '').normalize('NFC').replace(/[\u200c\u200d]/g, '');
+const isLatin = s => /^[\x00-\x7F–—’‘“”]+$/.test(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pad = n => String(n).padStart(2, '0');
+const nowISO = () => new Date().toISOString();
+const MIN = 60000, HOUR = 3600000;
+
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } },
+};
+const K = { data:'voxora.complaints', vault:'voxora.vault', net:'voxora.net', lang:'voxora.lang', confirmed:'voxora.confirmed', view:'voxora.view' };
+
+const S = {
+  complaints: store.get(K.data, null),
+  vault: store.get(K.vault, []),
+  net: store.get(K.net, true),
+  lang: store.get(K.lang, 'en'),
+  confirmed: new Set(store.get(K.confirmed, [])),
+  defaultView: store.get(K.view, 'official'),
+  viewOverride: {},
+  draft: null,
+  listening: false,
+  playing: false,
+};
+if (!LK.includes(S.lang)) S.lang = 'en';
+const save = () => store.set(K.data, S.complaints);
+const saveVault = () => store.set(K.vault, S.vault);
+
+const t = key => { const row = I18N[key]; if (!row) return key; return row[LK.indexOf(S.lang)] || row[0]; };
+const loc = (arr, k = S.lang) => arr[LK.indexOf(k)] || arr[0];
+
+let toastTimer;
+function toast(msg, kind = '', ms = 2800){
+  const el = $('#toast'); el.textContent = msg; el.className = 'toast show ' + kind;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+function fmtTime(iso){ return new Date(iso).toLocaleString('en-IN', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }); }
+function ago(iso){
+  const m = Math.round((Date.now() - new Date(iso)) / MIN);
+  if (m < 1) return 'just now'; if (m < 60) return m + 'm ago';
+  const h = Math.round(m / 60); if (h < 48) return h + 'h ago';
+  return Math.round(h / 24) + 'd ago';
+}
+function fmtCountdown(ms){
+  const neg = ms < 0; let s = Math.abs(Math.round(ms / 1000));
+  const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); const sec = s % 60;
+  const out = d ? `${d}d ${pad(h)}h ${pad(m)}m` : h ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+  return neg ? `OVERDUE +${out}` : out;
+}
+function hash(str){
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+}
+
+/* =====================================================================
+   3. LANGUAGE ENGINE (keyword triage, landmark & duration extraction)
+===================================================================== */
+const SEPC = "\\s,.!?।;:'\"()\\[\\]\\-–—";
+const reCache = new Map();
+function termRe(term){
+  let re = reCache.get(term);
+  if (re) return re;
+  const exact = term[0] === '=';
+  const tt = norm(exact ? term.slice(1) : term).toLowerCase();
+  const e = escRe(tt);
+  if (/^[\x00-\x7F]+$/.test(tt)) re = new RegExp('\\b' + e + (exact ? '\\b' : '(?:s|es)?\\b'), 'i');
+  else re = new RegExp('(?:^|[' + SEPC + '])' + e + (exact ? '(?=$|[' + SEPC + '])' : ''), 'i');
+  reCache.set(term, re);
+  return re;
+}
+const has = (low, term) => termRe(term).test(low);
+
+function nativeDigits(s){
+  const sets = ['०१२३४५६७८९','০১২৩৪৫৬৭৮৯','೦೧೨೩೪೫೬೭೮೯','௦௧௨௩௪௫௬௭௮௯','౦౧౨౩౪౫౬౭౮౯'];
+  return s.replace(/[०-९০-৯೦-೯௦-௯౦-౯]/g, ch => { for (const set of sets){ const i = set.indexOf(ch); if (i >= 0) return String(i); } return ch; });
+}
+const NUMW_N = Object.fromEntries(Object.entries(NUMW).map(([k, v]) => [norm(k), v]));
+const DAY_N = DAY_STEMS.map(norm), WEEK_N = WEEK_STEMS.map(norm);
+function duration(text){
+  const toks = nativeDigits(norm(text)).toLowerCase().split(/\s+/).map(w => w.replace(/[,.!?।;:]+$/, ''));
+  let best = 0;
+  for (let i = 1; i < toks.length; i++){
+    const w = toks[i];
+    const mult = DAY_N.some(s => w.startsWith(s)) ? 1 : WEEK_N.some(s => w.startsWith(s)) ? 7 : 0;
+    if (!mult) continue;
+    const p = toks[i - 1];
+    const n = /^\d+$/.test(p) ? parseInt(p, 10) : NUMW_N[p];
+    if (n) best = Math.max(best, n * mult);
+  }
+  return best;
+}
+
+function gazMatch(low){
+  const hits = GAZ.filter(g => g[3].some(v => has(low, v))).map(g => ({ name:g[0], ward:g[1], level:g[2] }));
+  return hits.sort((a, b) => b.level - a.level);
+}
+function cleanPlaces(hits){
+  const names = hits.map(h => h.name);
+  return names.filter((n, i) => names.indexOf(n) === i && !names.some(o => o !== n && o.includes(n)));
+}
+
+const EN_STOP = new Set(['in','on','at','for','is','are','was','were','has','have','had','and','since','from','which','it','there','where','that','not','but','so','because','with','to','of','its',"it's",'very','after','before','during','when','while','since','last','yesterday','today']);
+function landmarkEN(text){
+  const m = text.match(/\b(near|nearby|opposite|opp\.?|behind|beside|next to|in front of|close to|adjacent to|outside)\s+(.+)/i);
+  let main = '';
+  if (m){
+    const words = m[2].split(/\s+/); const out = []; let rest = words.length;
+    for (let i = 0; i < words.length && out.length < 7; i++){
+      const w = words[i], c = w.replace(/[.,!?;:]+$/, '');
+      if (EN_STOP.has(c.toLowerCase()) && out.length){ rest = i; break; }
+      if (/^(the|a|an)$/i.test(c) && !out.length) continue;
+      out.push(c);
+      if (/[.,!?;:]$/.test(w)){ rest = i + 1; break; }
+    }
+    main = out.join(' ');
+    const tail = words.slice(rest);
+    if (tail[0] && /^in$/i.test(tail[0])){
+      const area = [];
+      for (let i = 1; i < tail.length && area.length < 4; i++){
+        const w = tail[i], c = w.replace(/[.,!?;:]+$/, '');
+        if (!/^[A-Z0-9]/.test(c)) break;
+        area.push(c); if (/[.,!?;:]$/.test(w)) break;
+      }
+      if (area.length) main += ', ' + area.join(' ');
+    }
+  }
+  const road = text.match(/\b(?:on|at|along)\s+((?:[A-Z0-9][^\s,.]*\s){0,3}(?:Road|Rd|Street|Main|Cross|Circle|Layout|Nagar|Marg|Highway|Junction|Bazaar|Market))\b/);
+  if (road && !main.includes(road[1])) main = main ? `${main} (${road[1]})` : road[1];
+  if (!main){ const a = text.match(/\b(?:in|at)\s+((?:[A-Z][\w'.]*\s?){1,4})/); if (a) main = a[1].trim(); }
+  return main.trim();
+}
+function landmarkIndic(text, k){
+  const marks = MARKERS[k]; if (!marks) return '';
+  const toks = text.split(/\s+/).filter(Boolean);
+  const bare = w => w.replace(/[,.!?।;:]+$/, '');
+  let at = -1, stem = '';
+  outer:
+  for (let i = 0; i < toks.length; i++){
+    for (const mk of marks){
+      const mw = mk.split(' ');
+      if (mw.every((x, j) => toks[i + j] && bare(toks[i + j]) === x)){ at = i; break outer; }
+      if (SUFFIX_MARKERS[k] && mw.length === 1){
+        const b = bare(toks[i]);
+        if (b.length > mk.length + 1 && b.endsWith(mk)){ at = i; stem = b.slice(0, -mk.length); break outer; }
+      }
+    }
+  }
+  if (at < 0) return '';
+  const picked = stem ? [stem] : [];
+  let area = '';
+  const stops = STOPS[k] || new Set(), locw = LOC_WORDS[k], locs = LOC_SUFFIX[k], stopSfx = STOP_SUFFIX[k];
+  for (let j = at - 1; j >= 0 && picked.length < 5; j--){
+    const w = toks[j];
+    if (/[,.!?।;:]$/.test(w)) break;
+    if (locw && locw.has(w)){
+      const a = [];
+      for (let q = j - 1; q >= 0 && a.length < 3; q--){ if (/[,.!?।;:]$/.test(toks[q]) || stops.has(toks[q])) break; a.unshift(toks[q]); }
+      area = a.join(' '); break;
+    }
+    if (stops.has(w) || (stopSfx && stopSfx.test(w))) break;
+    if (locs && locs.test(w) && picked.length){
+      const a = [w.replace(locs, '')];
+      for (let q = j - 1; q >= 0 && a.length < 3; q--){ if (/[,.!?।;:]$/.test(toks[q]) || stops.has(toks[q])) break; a.unshift(toks[q]); }
+      area = a.join(' '); break;
+    }
+    picked.unshift(w);
+  }
+  let out = picked.join(' ');
+  if (area) out = out ? `${out}, ${area}` : area;
+  return out;
+}
+function cleanText(text, k){
+  let s = ' ' + text + ' ';
+  s = s.replace(FILLERS_EN, '');
+  if (FILLERS[k]){
+    const set = new Set(FILLERS[k].map(norm));
+    s = s.split(/\s+/).filter(w => !set.has(w)).join(' ');
+  }
+  s = s.replace(/\b(\w+)(\s+\1\b)+/gi, '$1').replace(/\s+([,.!?।])/g, '$1').replace(/,{2,}/g, ',').replace(/\s{2,}/g, ' ').trim().replace(/^[,.\s]+/, '');
+  if (k === 'en'){
+    s = s.replace(/(^|[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bi\b/g, 'I');
+  }
+  if (s && !/[.!?।]$/.test(s)) s += (k === 'hi' || k === 'bn') ? '।' : '.';
+  return s;
+}
+function englishLoc(places, landmark){
+  if (landmark && isLatin(landmark)) return landmark;
+  if (places.length) return places.join(', ');
+  if (landmark) return `"${landmark}" (vernacular landmark; see transcript)`;
+  return '';
+}
+function buildOfficial(a, sample){
+  const C = CATS[a.category];
+  const where = englishLoc(a.places, a.landmark);
+  let s = sample && sample.official ? sample.official
+    : `${a.sos ? a.sos.type + ' hazard' : C.issue} reported ${where ? 'at ' + where : '(location to be confirmed with citizen)'}${a.dur ? `, persisting for ${a.dur} day${a.dur > 1 ? 's' : ''}` : ''}.`;
+  if (a.sos) s = 'LIFE-SAFETY SOS. ' + s;
+  if (a.risks.length) s += ` Risk factors: ${a.risks.map(r => r.label).join(', ')}.`;
+  s += ` Requested action: ${a.sos ? a.sos.action : C.action}`;
+  s += (a.lang === 'en' && !sample) ? ` Citizen statement: "${a.cleaned}"` : ` Source: voice grievance in ${L(a.lang).name}; original transcript attached.`;
+  return s;
+}
+
+function analyze(raw, k, sample){
+  const text = norm(raw).trim(), low = text.toLowerCase();
+  // category scoring
+  let best = 'other', bestScore = 0, total = 0;
+  for (const id of CAT_ORDER){
+    const c = CATS[id]; let sc = 0;
+    c.strong.forEach(w => { if (has(low, w)) sc += 3; });
+    c.weak.forEach(w => { if (has(low, w)) sc += 1; });
+    total += sc; if (sc > bestScore){ bestScore = sc; best = id; }
+  }
+  const sos = SOS_TYPES.find(st => st.terms.some(w => has(low, w))) || null;
+  let category = best;
+  if (sos && sos.cat) category = sos.cat;
+  const conf = bestScore ? Math.min(98, Math.round(55 + 43 * bestScore / Math.max(total, 1))) : 0;
+  const risks = RISKS.filter(r => r.terms.some(w => has(low, w)));
+  const dur = duration(text);
+  const med = MED_TERMS.some(w => has(low, w)) || dur >= 2 || risks.some(r => r.w === 'med');
+  const base = sos ? 'SOS' : risks.some(r => r.w === 'high') ? 'High' : med ? 'Medium' : 'Low';
+  const hits = gazMatch(low);
+  const places = cleanPlaces(hits);
+  const ward = hits.length ? hits[0].ward : 'UNMAP';
+  let landmark = k === 'en' ? landmarkEN(text) : landmarkIndic(text, k);
+  if (!landmark) landmark = landmarkEN(text);
+  if (!landmark && places.length) landmark = places[0];
+  const cleaned = cleanText(text, k);
+  const a = { transcript:text, cleaned, category, conf, sos, risks, dur, base, places, ward, landmark, lang:k, detectedAt:Date.now(), sampleId: sample ? sample.id : null };
+  a.official = buildOfficial(a, sample);
+  return a;
+}
+
+/* =====================================================================
+   4. DOMAIN: priority, SLA, clustering, ids
+===================================================================== */
+function priority(c){
+  let i = PRI.indexOf(c.base);
+  if (i < 0) i = 1;
+  if (i < 3){ if (c.citizens >= 15) i += 2; else if (c.citizens >= 5) i += 1; i = Math.min(i, 2); }
+  return PRI[i];
+}
+const deadline = c => new Date(c.slaStart || c.createdAt).getTime() + SLA_MIN[priority(c)] * MIN;
+const isOverdue = c => OPEN.has(c.status) && Date.now() > deadline(c);
+const escalated = c => priority(c) !== c.base && c.base !== 'SOS';
+
+function allIds(){
+  const s = new Set();
+  (S.complaints || []).forEach(c => { s.add(c.id); (c.linked || []).forEach(l => l.id && s.add(l.id)); });
+  S.vault.forEach(v => v.rec && s.add(v.rec.id));
+  return s;
+}
+// VOX-<year>-XXXXXX · 6 characters from an alphabet without the look-alikes O, 0, I, 1
+const ID_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function makeId(){
+  const used = allIds(), year = new Date().getFullYear(); let id;
+  const pick = () => {
+    const buf = new Uint32Array(6);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf); else for (let i = 0; i < 6; i++) buf[i] = Math.floor(Math.random() * 2 ** 32);
+    return Array.from(buf, n => ID_ALPHABET[n % ID_ALPHABET.length]).join('');
+  };
+  do { id = `VOX-${year}-${pick()}`; } while (used.has(id));
+  return id;
+}
+function tokens(s){ return new Set(norm(s).toLowerCase().split(/[\s,.()]+/).filter(w => w.length > 2)); }
+function jaccard(a, b){ const A = tokens(a), B = tokens(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(x => B.has(x) && n++); return n / (A.size + B.size - n); }
+function findCluster(d){
+  if (!d) return null;
+  let best = null, bestScore = 0;
+  for (const c of S.complaints){
+    if (!OPEN.has(c.status) || c.category !== d.category || c.id === d.id) continue;
+    if (d.ward !== 'UNMAP' && c.ward !== d.ward) continue;
+    const sharedPlace = (c.places || []).some(p => (d.places || []).includes(p) && (GAZ_LEVEL[p] || 0) >= 1);
+    const sim = jaccard(c.landmark, d.landmark);
+    const score = (sharedPlace ? 1 : 0) + sim;
+    const ok = d.ward === 'UNMAP' ? sim >= 0.5 : (sharedPlace || sim >= 0.34);
+    if (ok && score > bestScore){ best = c; bestScore = score; }
+  }
+  return best;
+}
+function commit(rec, separate){
+  const target = separate ? null : findCluster(rec);
+  if (!target){ S.complaints.unshift(rec); save(); return { record:rec, merged:false }; }
+  const before = priority(target);
+  target.citizens = (target.citizens || 1) + 1;
+  target.linked = target.linked || [];
+  target.linked.push({ id:rec.id, at:rec.createdAt, lang:rec.lang, transcript:rec.transcript, official:rec.official, kind:'voice' });
+  if (PRI.indexOf(rec.base) > PRI.indexOf(target.base)){ target.base = rec.base; if (rec.base === 'SOS') target.slaStart = rec.slaStart; }
+  target.history.push({ status:target.status, at:rec.createdAt, by:'system', note:`Voice ticket ${rec.id} merged into Verified Community Cluster (${target.citizens} citizens affected)` });
+  const after = priority(target);
+  if (after !== before) target.history.push({ status:target.status, at:rec.createdAt, by:'system', note:`Priority escalated ${before} → ${after} by community volume` });
+  save();
+  return { record:target, merged:true };
+}
+
+/* =====================================================================
+   5. LANGUAGE SWITCHING
+===================================================================== */
+function renderLangBar(){
+  $('#langSeg').innerHTML = LANGS.map(l => `<button class="lang" lang="${l.k}" data-k="${l.k}" aria-pressed="${l.k === S.lang}">${l.label}<small>${l.code.toUpperCase()}</small></button>`).join('');
+}
+function applyLang(){
+  document.documentElement.lang = S.lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('.lang').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === S.lang)));
+  const code = L(S.lang).code.toUpperCase();
+  $('#langTag').textContent = code;
+  $('#engineTag').textContent = `Web Speech · ${code}`;
+  $('#capLang').textContent = code;
+  $('#caption').dataset.ph = t('captionPh');
+  if (!S.listening && !S.playing) $('#micStatus').textContent = t('pushToSpeak');
+  if (rec) rec.lang = L(S.lang).code;
+  updateSubmitLabel();
+  renderCatOptions();
+  renderNearby(); renderAuditList();
+}
+function setLang(k, quiet){
+  if (!LK.includes(k)) return;
+  if (S.listening) stopListening();
+  S.lang = k; store.set(K.lang, k); applyLang();
+  if (!quiet) toast(`${L(k).label} · ${L(k).code}`);
+}
+$('#langSeg').addEventListener('click', e => { const b = e.target.closest('.lang'); if (b) setLang(b.dataset.k); });
+
+function renderCatOptions(){
+  const sel = $('#fCat'), cur = sel.value;
+  sel.innerHTML = CAT_ORDER.map(id => `<option value="${id}">${esc(loc(CATS[id].loc))}${S.lang !== 'en' ? ' · ' + esc(CATS[id].en) : ''}</option>`).join('');
+  sel.value = cur || 'other';
+}
+function renderWardOptions(){
+  const opts = Object.entries(WARDS).map(([k, w]) => `<option value="${k}">${esc(w.name)}</option>`).join('');
+  $('#fWard').innerHTML = opts; $('#fWard').value = 'UNMAP';
+  $('#oWard').innerHTML = '<option value="">All wards</option>' + opts;
+}
+
+/* =====================================================================
+   6. WAVEFORM VISUALISER (Canvas)
+===================================================================== */
+const cv = $('#wave'), cx = cv.getContext('2d');
+const W = { mode:'idle', level:0, target:0, t:0, analyser:null, buf:null, stream:null, src:null };
+let AC = null;
+function audioCtx(){
+  if (!AC){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function sizeCanvas(){
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+  cx.setTransform(d, 0, 0, d, 0, 0);
+}
+function pulse(v){ W.target = Math.max(W.target, v); }
+// Radial bar spectrum around the voice orb
+const SPEC_N = 96;
+const specVals = new Float32Array(SPEC_N);
+function drawWave(){
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (w && h){
+    W.t += 1;
+    cx.clearRect(0, 0, w, h);
+    const live = W.mode !== 'idle';
+    const hc = document.documentElement.dataset.contrast === 'high';
+    const R = Math.min(w, h) / 2, ox = w / 2, oy = h / 2;
+    const r0 = R * 0.5, maxL = R * 0.44;
+    // target values per bar
+    if (W.mode === 'mic' && W.analyser){
+      W.analyser.getByteFrequencyData(W.freq);
+      const half = SPEC_N / 2, bins = W.freq.length;
+      for (let i = 0; i < half; i++){
+        const bin = 2 + Math.floor(Math.pow(i / half, 1.5) * Math.min(150, bins - 3));
+        const v = Math.min(1, (W.freq[bin] / 255) * 1.25);
+        specVals[i] += (v - specVals[i]) * 0.35;
+        specVals[SPEC_N - 1 - i] = specVals[i];
+      }
+    } else {
+      if (live){ W.target *= 0.965; if (W.target < 0.12) W.target = 0.12; } else W.target = 0;
+      W.level += (W.target - W.level) * 0.12;
+      for (let i = 0; i < SPEC_N; i++){
+        const a = i / SPEC_N * Math.PI * 2, tt = W.t;
+        const n = 0.55 + 0.45 * Math.sin(a * 3 + tt * 0.07) * Math.sin(a * 5 - tt * 0.045) + 0.22 * Math.sin(a * 11 + tt * 0.13);
+        const v = W.level * Math.max(0, Math.min(1, n));
+        specVals[i] += (v - specVals[i]) * 0.3;
+      }
+    }
+    // soft halo
+    const g = cx.createRadialGradient(ox, oy, r0 * 0.7, ox, oy, R);
+    g.addColorStop(0, hc ? 'rgba(255,255,255,0.10)' : `rgba(99,102,241,${live ? 0.30 : 0.14})`);
+    g.addColorStop(1, 'rgba(99,102,241,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(ox, oy, R, 0, Math.PI * 2); cx.fill();
+    // bars
+    cx.lineCap = 'round';
+    cx.lineWidth = Math.max(2, R * 0.022);
+    for (let i = 0; i < SPEC_N; i++){
+      const a = i / SPEC_N * Math.PI * 2 - Math.PI / 2;
+      const idle = 0.035 + 0.025 * Math.sin(W.t * 0.035 + i * 0.45);
+      const L = maxL * (live ? Math.max(0.05, specVals[i]) : idle);
+      const mix = (Math.sin(a) + 1) / 2;
+      if (hc) cx.strokeStyle = live ? '#FDE68A' : 'rgba(255,255,255,0.6)';
+      else cx.strokeStyle = `rgba(${Math.round(129 - 95 * mix)},${Math.round(140 + 71 * mix)},${Math.round(248 - 10 * mix)},${live ? 0.95 : 0.4})`;
+      cx.beginPath();
+      cx.moveTo(ox + Math.cos(a) * r0, oy + Math.sin(a) * r0);
+      cx.lineTo(ox + Math.cos(a) * (r0 + L), oy + Math.sin(a) * (r0 + L));
+      cx.stroke();
+    }
+  }
+  requestAnimationFrame(drawWave);
+}
+function syncCaption(){
+  const f = $('#transcript').value.trim();
+  $('#capFinal').textContent = f;
+  $('#caption').classList.toggle('is-empty', !f && !$('#interim').textContent);
+}
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function startMicViz(){
+  W.mode = 'synthetic'; pulse(0.25);
+  if (isMobile || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    if (!S.listening){ stream.getTracks().forEach(tr => tr.stop()); return; }
+    const ac = audioCtx(); if (!ac) return;
+    W.stream = stream; W.src = ac.createMediaStreamSource(stream);
+    W.analyser = ac.createAnalyser(); W.analyser.fftSize = 512; W.analyser.smoothingTimeConstant = 0.7;
+    W.freq = new Uint8Array(W.analyser.frequencyBinCount);
+    W.src.connect(W.analyser); W.mode = 'mic';
+  } catch { /* fall back to synthetic */ }
+}
+function stopViz(){
+  if (W.stream){ W.stream.getTracks().forEach(tr => tr.stop()); W.stream = null; }
+  if (W.src){ try { W.src.disconnect(); } catch {} W.src = null; }
+  W.analyser = null; W.mode = 'idle';
+}
+
+/* =====================================================================
+   7. SPEECH RECOGNITION
+===================================================================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, finalText = '', baseText = '', clockTimer = null, clockStart = 0;
+function startClock(){ clockStart = Date.now(); clearInterval(clockTimer); clockTimer = setInterval(() => { const s = Math.floor((Date.now() - clockStart) / 1000); $('#recClock').textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }, 250); }
+function stopClock(){ clearInterval(clockTimer); }
+function setLive(on, label){
+  $('#console').classList.toggle('live', on);
+  $('#micBtn').setAttribute('aria-pressed', String(on));
+  $('#micStatus').textContent = label || (on ? t('listening') : t('pushToSpeak'));
+  if (on) startClock(); else stopClock();
+}
+
+if (SR){
+  rec = new SR();
+  rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1; rec.lang = L(S.lang).code;
+  rec.onstart = () => { S.listening = true; setLive(true); startMicViz(); };
+  rec.onsoundstart = () => pulse(0.5);
+  rec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++){
+      const r = e.results[i];
+      if (r.isFinal) finalText += r[0].transcript.trim() + ' '; else interim += r[0].transcript;
+    }
+    pulse(0.85);
+    $('#transcript').value = (baseText + ' ' + finalText).trim();
+    $('#interim').textContent = interim;
+    syncCaption();
+  };
+  rec.onerror = e => {
+    const msg = {
+      'not-allowed':'Microphone permission denied. Allow mic access in the address bar, or use Simulate Field Voice.',
+      'service-not-allowed':'Microphone permission denied. Allow mic access in the address bar, or use Simulate Field Voice.',
+      'no-speech':'No speech detected. Try again closer to the microphone.',
+      'audio-capture':'No microphone was found on this device.',
+      'network':'The browser speech engine needs internet. Type your complaint or use Simulate Field Voice.',
+      'language-not-supported':`${L(S.lang).name} recognition is not supported by this browser.`,
+    }[e.error];
+    if (e.error !== 'aborted') toast(msg || ('Speech error: ' + e.error), 'alert', 4500);
+  };
+  rec.onend = () => {
+    const was = S.listening; S.listening = false; setLive(false); stopViz(); $('#interim').textContent = '';
+    if (was && $('#transcript').value.trim().length > 8) runAnalysis();
+  };
+} else {
+  $('#micBtn').disabled = true;
+  $('#typeBox').open = true;
+  $('#supportNote').innerHTML = '<div class="notice warn">Live voice input is not available in this browser. Use Chrome or Edge — or type below and press <b>Structure complaint</b>. Every feature also works through <b>Simulate Field Voice</b>.</div>';
+}
+if (SR && location.protocol === 'file:'){
+  $('#supportNote').innerHTML = '<div class="notice">Opened as a local file: the browser may ask for microphone permission on every press. Serving the folder on <span class="mono">localhost</span> avoids this.</div>';
+}
+function startListening(){
+  if (!rec || S.playing) return;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  audioCtx();
+  baseText = $('#transcript').value.trim(); finalText = '';
+  rec.lang = L(S.lang).code;
+  try { rec.start(); } catch { /* already running */ }
+}
+function stopListening(){ if (rec && S.listening) rec.stop(); }
+$('#micBtn').addEventListener('click', () => S.listening ? stopListening() : startListening());
+
+/* =====================================================================
+   8. FIELD VOICE SIMULATOR
+===================================================================== */
+function renderSimOptions(){
+  $('#simSelect').innerHTML = SAMPLES.map(s => `<option value="${s.id}">${esc(s.city)} · ${esc(L(s.lang).label)} — ${esc(s.title)}</option>`).join('');
+}
+async function playText(text, k, sample){
+  if (S.playing) return;
+  if (S.listening) stopListening();
+  if (k !== S.lang) setLang(k, true);
+  S.playing = true;
+  $('#simBtn').disabled = $('#sosBtn').disabled = true;
+  const ta = $('#transcript'); ta.value = '';
+  W.mode = 'synthetic'; setLive(true, t('playing'));
+  const words = text.split(' ');
+  for (let i = 0; i < words.length; i++){
+    ta.value += (i ? ' ' : '') + words[i];
+    syncCaption();
+    pulse(0.55 + Math.random() * 0.45);
+    await sleep(60 + Math.random() * 70);
+    if (/[.!?।,]$/.test(words[i])) await sleep(160);
+  }
+  W.mode = 'idle'; setLive(false);
+  S.playing = false;
+  $('#simBtn').disabled = $('#sosBtn').disabled = false;
+  await runAnalysis(sample);
+}
+$('#simBtn').addEventListener('click', () => { const s = SAMPLES.find(x => x.id === $('#simSelect').value); if (s) playText(s.text, s.lang, s); });
+$('#sosBtn').addEventListener('click', () => { const s = SOS_SAMPLES[S.lang] || SOS_SAMPLES.en; playText(s.text, S.lang, { id:'sos-' + S.lang, official:s.official }); });
+
+/* =====================================================================
+   9. FORM FILL, CLUSTER DETECTION, SOS BANNER
+===================================================================== */
+async function runAnalysis(sample){
+  const raw = $('#transcript').value.trim();
+  if (raw.length < 6){ toast('Speak, type, or simulate a complaint first', 'alert'); return; }
+  $('#micStatus').textContent = t('processing');
+  await sleep(350);
+  const a = analyze(raw, S.lang, sample || null);
+  a.id = makeId();
+  S.draft = a;
+  fillForm(a);
+  $('#micStatus').textContent = t('pushToSpeak');
+  if (a.sos){ renderSOS(a); toast('WARD LIFE-SAFETY SOS — rapid response clock started', 'alert', 4000); }
+  else { $('#sosSlot').innerHTML = ''; toast(a.landmark ? 'Record structured — review and submit' : 'Location not found — please type the landmark'); }
+  if (!a.landmark) $('#fLandmark').focus();
+  if (matchMedia('(max-width:900px)').matches) $('#h-form').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+$('#analyzeBtn').addEventListener('click', () => runAnalysis());
+
+function flash(el){ el.classList.remove('filled'); void el.offsetWidth; el.classList.add('filled'); }
+function fillForm(a){
+  $('#formHint').hidden = true;
+  $('#receiptSlot').innerHTML = '';
+  $('#fCat').value = a.category; flash($('#fCat'));
+  $('#fPri').value = a.base; flash($('#fPri'));
+  $('#fWard').value = a.ward; flash($('#fWard'));
+  $('#fLandmark').value = a.landmark || ''; flash($('#fLandmark'));
+  $('#fOfficial').value = a.official; flash($('#fOfficial'));
+  $('#fTicket').value = a.id; flash($('#fTicket'));
+  const o = $('#origText'); o.textContent = a.transcript; o.classList.remove('empty'); o.lang = a.lang;
+  $('#origLang').textContent = L(a.lang).code.toUpperCase();
+  $('#catConf').textContent = a.conf ? `${a.conf}% match` : 'choose';
+  $('#priConf').textContent = a.sos ? a.sos.type : a.risks.length ? a.risks[0].label : a.dur ? `${a.dur} days` : '';
+  $('#formTag').textContent = a.sos ? 'SOS draft' : 'Draft';
+  renderCluster(); renderNearby();
+}
+function syncDraft(){
+  const d = S.draft; if (!d) return;
+  d.category = $('#fCat').value; d.ward = $('#fWard').value; d.landmark = $('#fLandmark').value.trim(); d.base = $('#fPri').value;
+  renderCluster(); renderNearby();
+}
+['#fCat','#fWard','#fPri'].forEach(s => $(s).addEventListener('change', syncDraft));
+let lmTimer; $('#fLandmark').addEventListener('input', () => { clearTimeout(lmTimer); lmTimer = setTimeout(syncDraft, 300); });
+$('#transcript').addEventListener('input', () => { syncCaption(); if (S.draft && $('#transcript').value.trim() !== S.draft.transcript) $('#formTag').textContent = 'Edited · restructure'; });
+
+function renderCluster(){
+  const slot = $('#clusterSlot'), d = S.draft;
+  const c = d && findCluster(d);
+  if (!c){ slot.innerHTML = ''; return; }
+  const next = c.citizens + 1;
+  const after = priority({ ...c, citizens:next });
+  slot.innerHTML = `
+    <div class="cluster">
+      <div class="cluster-h">${ic('users','sm')} Verified Community Cluster found</div>
+      <div class="cluster-b">
+        <div class="row" style="justify-content:space-between">
+          <span class="mono" style="font-weight:700;color:var(--navy)">${esc(c.id)}</span>
+          <span class="count">${next} CITIZENS AFFECTED</span>
+        </div>
+        <div style="margin-top:4px">${esc(c.landmark || c.places.join(', '))} · ${esc(CATS[c.category].en)} · status <b>${esc(c.status)}</b></div>
+        <div style="margin-top:4px;font-size:13px">Your voice will be merged as citizen #${next}. Cluster priority: <b>${priority(c)}</b>${after !== priority(c) ? ` → <b>${after}</b>` : ''}.</div>
+        <label class="chk"><input type="checkbox" id="fSeparate"> File as a separate ticket instead</label>
+      </div>
+    </div>`;
+}
+
+let sosTimerTarget = null;
+function renderSOS(a, ticket){
+  const dl = (ticket ? deadline(ticket) : a.detectedAt + SLA_MIN.SOS * MIN);
+  sosTimerTarget = dl;
+  $('#sosSlot').innerHTML = `
+    <section class="sos" role="alert">
+      <div class="tape"></div>
+      <div class="sos-body">
+        <div class="sos-icon">${ic('alert')}</div>
+        <div>
+          <h3>Ward Life-Safety SOS</h3>
+          <div class="meta">${esc(a.sos ? a.sos.type : 'Hazard')} · ${esc(WARDS[(ticket || a).ward].name)}${ticket ? ' · Ticket ' + esc(ticket.id) : ''}</div>
+          <div class="msg">${ticket ? 'Dispatched to ward rapid-response. Response clock is running.' : 'Submitting dispatches ward rapid-response immediately.'} If anyone is in immediate danger, call <b class="mono">112</b> now.</div>
+        </div>
+        <div class="clock">
+          <div class="lbl">Response SLA</div>
+          <div class="t" data-deadline="${dl}" data-crit="1">15:00</div>
+        </div>
+      </div>
+    </section>`;
+  tick();
+}
+
+/* =====================================================================
+   10. SUBMIT, OFFLINE VAULT, RECEIPT, TTS
+===================================================================== */
+function updateSubmitLabel(){ $('#submitLbl').textContent = S.net ? t('submit') : t('submitOffline'); }
+
+$('#gForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = S.draft;
+  if (!d){
+    if ($('#transcript').value.trim().length >= 6) runAnalysis(); else toast('Speak, type, or simulate a complaint first', 'alert');
+    return;
+  }
+  const phone = $('#fPhone').value.trim();
+  if (phone && !/^[6-9]\d{9}$/.test(phone)){ toast('Enter a valid 10-digit Indian mobile number', 'alert'); $('#fPhone').focus(); return; }
+  const official = $('#fOfficial').value.trim();
+  if (!official){ toast('Official summary cannot be empty', 'alert'); $('#fOfficial').focus(); return; }
+  if (FU.active) return;
+  const separate = !!($('#fSeparate') && $('#fSeparate').checked);
+  // No landmark detected: ask the citizen aloud before filing
+  if (!$('#fLandmark').value.trim()){ startFollowUp(separate); return; }
+  finalizeSubmit(separate);
+});
+
+function finalizeSubmit(separate){
+  const d = S.draft; if (!d) return;
+  const phone = $('#fPhone').value.trim();
+  const official = $('#fOfficial').value.trim();
+  syncDraft();
+  const now = nowISO();
+  const r = {
+    id:d.id, createdAt:now, slaStart: d.base === 'SOS' ? new Date(d.detectedAt).toISOString() : now,
+    lang:d.lang, transcript:d.transcript, official, category:d.category, ward:d.ward, landmark:d.landmark, places:d.places,
+    base:d.base, sosType: d.sos ? d.sos.type : (d.base === 'SOS' ? 'Life-safety hazard' : ''), risks:d.risks.map(x => x.label),
+    citizens:1, linked:[], status:'Submitted', disputed:false, disputes:0,
+    name:$('#fName').value.trim(), phone, channel:'voice',
+    history:[{ status:'Submitted', at:now, by:'system', note: d.base === 'SOS' ? 'Life-safety SOS auto-dispatched to ward rapid response' : 'Grievance registered via voice channel' }],
+  };
+  let result;
+  if (!S.net){
+    r.history[0].note += ' (captured offline)';
+    S.vault.push({ type:'grievance', rec:r, separate, queuedAt:now }); saveVault();
+    result = { record:r, merged:false, queued:true };
+    if (r.base === 'SOS') toast('SOS saved offline. Call 112 if life is at risk.', 'alert', 5000);
+  } else {
+    result = commit(r, separate);
+  }
+  showReceipt(r, result);
+  speakReceipt(r, result);
+  if (r.base === 'SOS' && !result.queued) renderSOS(d, result.record);
+  // reset draft
+  S.draft = null;
+  $('#transcript').value = ''; $('#fTicket').value = ''; $('#fOfficial').value = ''; $('#fLandmark').value = ''; $('#interim').textContent = ''; syncCaption();
+  $('#origText').textContent = '—'; $('#origText').classList.add('empty'); $('#origLang').textContent = '—';
+  $('#catConf').textContent = ''; $('#priConf').textContent = ''; $('#clusterSlot').innerHTML = ''; $('#formTag').textContent = 'Filed';
+  renderAll();
+}
+
+/* ---------- Conversational voice follow-up (missing landmark) ---------- */
+const FU = { active:false, rec:null, separate:false, answered:false };
+function renderFollowUp(state, msg){
+  const status = msg || (state === 'asking' ? t('followAsking') : state === 'listening' ? t('followListen') : '');
+  const box = $('#followSlot').querySelector('.follow');
+  if (box){ // update in place so a half-typed answer survives
+    box.classList.toggle('listening', state === 'listening');
+    box.querySelector('.follow-s').textContent = status;
+    $('#fuAgain').disabled = state !== 'type' || !SR;
+    return;
+  }
+  $('#followSlot').innerHTML = `
+    <div class="follow ${state === 'listening' ? 'listening' : ''}" role="group" aria-labelledby="fuQ">
+      <div class="follow-h">${ic('mic','sm')}<span>${esc(t('followTitle'))}</span><span class="led"></span></div>
+      <div class="follow-b">
+        <div class="follow-q" id="fuQ" lang="${S.lang}">${esc(t('followQ'))}</div>
+        <div class="follow-s">${esc(status)}</div>
+        <label class="sr" for="fuInput">${esc(t('followType'))}</label>
+        <input class="inp" id="fuInput" placeholder="${esc(t('followType'))}" lang="${S.lang}" autocomplete="off">
+        <div class="follow-acts">
+          <button type="button" class="btn btn-navy btn-sm" id="fuUse">${ic('check','sm')}${esc(t('followUse'))}</button>
+          <button type="button" class="btn btn-sm" id="fuAgain" ${state !== 'type' || !SR ? 'disabled' : ''}>${ic('refresh','sm')}${esc(t('followAgain'))}</button>
+          <button type="button" class="btn btn-sm" id="fuCancel">${ic('x','sm')}${esc(t('cancel'))}</button>
+        </div>
+      </div>
+    </div>`;
+  $('#fuUse').onclick = () => { const v = $('#fuInput').value.trim(); if (v) applyFollowAnswer(v, 'typed'); else { toast(t('followType'), 'alert'); $('#fuInput').focus(); } };
+  $('#fuInput').onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); $('#fuUse').click(); } };
+  $('#fuInput').oninput = () => { if (FU.rec){ try { FU.rec.abort(); } catch {} } };
+  $('#fuAgain').onclick = () => askThenListen();
+  $('#fuCancel').onclick = () => endFollowUp(true);
+}
+function startFollowUp(separate){
+  if (S.listening) stopListening();
+  FU.active = true; FU.separate = separate; FU.answered = false;
+  $('#submitBtn').disabled = true;
+  renderFollowUp('asking');
+  $('#followSlot').scrollIntoView({ behavior:'smooth', block:'center' });
+  askThenListen();
+}
+function askAloud(text, done){
+  let finished = false;
+  const finish = () => { if (finished) return; finished = true; clearTimeout(guard); done(); };
+  const guard = setTimeout(finish, 1500 + text.length * 90); // some engines never fire onend
+  if (!('speechSynthesis' in window)){ finish(); return; }
+  speechSynthesis.cancel(); loadVoices();
+  let code = L(S.lang).code, say = text, voice = pickVoice(code);
+  if (!voice && voices.length && S.lang !== 'en'){ code = 'en-IN'; say = I18N.followQ[0]; voice = pickVoice('en-IN') || voices.find(v => /^en/i.test(v.lang)); }
+  const u = new SpeechSynthesisUtterance(say);
+  u.lang = code; if (voice) u.voice = voice; u.rate = 0.95;
+  u.onend = finish; u.onerror = finish;
+  speechSynthesis.speak(u);
+}
+function askThenListen(){
+  if (!FU.active) return;
+  FU.answered = false;
+  renderFollowUp('asking');
+  askAloud(t('followQ'), listenFollowUp);
+}
+function listenFollowUp(){
+  if (!FU.active) return;
+  if (!SR){ renderFollowUp('type', 'Voice input is not available here — please type the landmark.'); $('#fuInput').focus(); return; }
+  const r = new SR(); FU.rec = r;
+  r.lang = L(S.lang).code; r.continuous = false; r.interimResults = false; r.maxAlternatives = 1;
+  r.onstart = () => { renderFollowUp('listening'); W.mode = 'synthetic'; setLive(true, t('followListen')); };
+  r.onresult = e => { const said = (e.results[0] && e.results[0][0].transcript || '').trim(); if (said){ FU.answered = true; pulse(0.8); applyFollowAnswer(said, 'voice'); } };
+  r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Microphone blocked — please type the landmark', 'alert'); };
+  r.onend = () => {
+    FU.rec = null; W.mode = 'idle'; setLive(false);
+    if (FU.active && !FU.answered){ renderFollowUp('type', t('followMissed')); const i = $('#fuInput'); if (i) i.focus(); }
+  };
+  try { r.start(); } catch { renderFollowUp('type', t('followMissed')); }
+}
+function applyFollowAnswer(answer, via){
+  if (!FU.active || !S.draft) return;
+  const clean = norm(answer).trim().replace(/[.!?।]+$/, '');
+  if (!clean) return;
+  // Pull the landmark out of phrases like "near the bus stand" / "बस स्टैंड के पास"
+  let lm = S.lang === 'en' ? landmarkEN(clean) : landmarkIndic(clean, S.lang);
+  if (!lm) lm = landmarkEN(clean);
+  if (!lm) lm = clean;
+  const d = S.draft;
+  const hits = gazMatch(clean.toLowerCase());
+  const newPlaces = cleanPlaces(hits);
+  if (hits.length){
+    d.places = [...new Set([...(d.places || []), ...newPlaces])];
+    if (d.ward === 'UNMAP'){ d.ward = hits[0].ward; $('#fWard').value = d.ward; flash($('#fWard')); }
+  }
+  $('#fLandmark').value = lm; flash($('#fLandmark'));
+  const off = $('#fOfficial');
+  off.value = off.value.replace('(location to be confirmed with citizen)', 'at ' + englishLoc(newPlaces, lm));
+  off.value += ` Location supplied by citizen on ${via === 'voice' ? 'voice' : 'typed'} follow-up.`;
+  toast(`${t('landmark')}: ${lm}`);
+  endFollowUp(false);
+  finalizeSubmit(FU.separate);
+}
+function endFollowUp(cancelled){
+  FU.active = false;
+  if (FU.rec){ try { FU.rec.abort(); } catch {} FU.rec = null; }
+  if ('speechSynthesis' in window && cancelled) speechSynthesis.cancel();
+  if (S.listening === false){ W.mode = 'idle'; setLive(false); }
+  $('#followSlot').innerHTML = '';
+  $('#submitBtn').disabled = false;
+  if (cancelled) $('#fLandmark').focus();
+}
+
+function qrSVG(seedHex){
+  const N = 21, cell = 4, q = 2, size = (N + q * 2) * cell;
+  let s = parseInt(seedHex, 16) || 1;
+  const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  const grid = Array.from({ length:N }, () => Array(N).fill(0));
+  const reserved = Array.from({ length:N }, () => Array(N).fill(false));
+  const finder = (r0, c0) => {
+    for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++){
+      const rr = r0 + r, cc = c0 + c; if (rr < 0 || cc < 0 || rr >= N || cc >= N) continue;
+      reserved[rr][cc] = true;
+      const on = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+      grid[rr][cc] = on ? 1 : 0;
+    }
+  };
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+  for (let i = 8; i < N - 8; i++){ grid[6][i] = grid[i][6] = i % 2 === 0 ? 1 : 0; reserved[6][i] = reserved[i][6] = true; }
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!reserved[r][c]) grid[r][c] = rnd() < 0.5 ? 1 : 0;
+  let d = '';
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (grid[r][c]) d += `M${(c + q) * cell} ${(r + q) * cell}h${cell}v${cell}h-${cell}z`;
+  return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Verification stamp ${seedHex}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#09152B"/></svg>`;
+}
+function proofText(r, res){
+  const c = res.record, dl = new Date(res.merged ? deadline(c) : deadline(r));
+  return [
+    'VOXORA 2.0 — NATIONAL CIVIC VOICE DPI',
+    'OFFICIAL CITIZEN RECEIPT',
+    `Ticket ID   : ${r.id}`,
+    res.merged ? `Cluster     : ${c.id} (${c.citizens} citizens affected)` : null,
+    `Filed       : ${fmtTime(r.createdAt)}`,
+    `Ward        : ${WARDS[r.ward].name}`,
+    `Category    : ${CATS[r.category].en}`,
+    `Priority    : ${priority(res.merged ? c : r)}`,
+    `SLA due     : ${dl.toLocaleString('en-IN')}`,
+    `Location    : ${r.landmark || '—'}`,
+    `Status      : ${res.queued ? 'QUEUED OFFLINE — syncs on reconnect' : 'REGISTERED'}`,
+    `Verify hash : ${hash(r.id + r.createdAt + r.official).replace(/(.{4})/, '$1-')}`,
+  ].filter(Boolean).join('\n');
+}
+function showReceipt(r, res){
+  const c = res.record;
+  const pr = priority(res.merged ? c : r);
+  const dl = res.merged ? deadline(c) : deadline(r);
+  const h = hash(r.id + r.createdAt + r.official);
+  $('#receiptSlot').innerHTML = `
+    <article class="receipt" id="receipt" aria-label="Official Citizen Receipt">
+      <div class="rc-h"><span class="t">VOXORA 2.0 · ${esc(t('receipt'))}</span><span class="s">${res.queued ? 'OFFLINE · QUEUED' : 'REGISTERED'}</span></div>
+      <div class="rc-b">
+        <div>
+          <span class="eyebrow">${esc(t('ticket'))}</span>
+          <div class="rc-id">${esc(r.id)}</div>
+          <dl class="rc-dl">
+            <dt>Filed</dt><dd class="mono">${fmtTime(r.createdAt)}</dd>
+            <dt>Ward</dt><dd>${esc(WARDS[r.ward].name)}</dd>
+            <dt>Category</dt><dd>${esc(CATS[r.category].en)}</dd>
+            <dt>Priority</dt><dd><span class="b p-${pr}">${pr === 'SOS' ? ic('alert') : ''}${pr}</span></dd>
+            <dt>SLA due</dt><dd class="mono">${new Date(dl).toLocaleString('en-IN', { weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })} · <span data-deadline="${dl}">—</span></dd>
+            <dt>Location</dt><dd>${esc(r.landmark || '—')}</dd>
+          </dl>
+        </div>
+        <div class="stamp">
+          ${qrSVG(h)}
+          <div class="h">Verification stamp</div>
+          <div class="code">${h.slice(0,4)}-${h.slice(4)}</div>
+        </div>
+      </div>
+      ${res.merged ? `<div class="rc-note cl">${ic('users','sm')} Merged into Verified Community Cluster <span class="mono">${esc(c.id)}</span> — <span class="mono">${c.citizens} CITIZENS AFFECTED</span>. Priority now ${priority(c)}.</div>` : ''}
+      ${res.queued ? `<div class="rc-note q">Network unavailable. Held in the Local Dead-Zone Vault on this device; it will sync automatically when the network returns.</div>` : ''}
+      <div class="rc-f">
+        <button class="btn btn-sm btn-navy" id="rcRead">${ic('speaker','sm')}${esc(t('readAloud'))}</button>
+        <button class="btn btn-sm" id="rcStop">${ic('stop','sm')}Stop</button>
+        <button class="btn btn-sm" id="rcCopy">${ic('copy','sm')}Copy Proof</button>
+        <button class="btn btn-sm" id="rcPrint">${ic('print','sm')}Print</button>
+      </div>
+    </article>`;
+  $('#rcRead').onclick = () => speakReceipt(r, res);
+  $('#rcStop').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+  $('#rcCopy').onclick = () => {
+    const txt = proofText(r, res);
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Proof copied to clipboard'), () => {
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Proof copied to clipboard'); } catch { toast('Copy failed — select the receipt manually', 'alert'); }
+      ta.remove();
+    });
+  };
+  $('#rcPrint').onclick = () => window.print();
+  tick();
+  $('#receipt').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+let voices = [];
+function loadVoices(){ voices = ('speechSynthesis' in window) ? speechSynthesis.getVoices() : []; }
+if ('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(code){
+  const n = v => v.lang.replace('_', '-').toLowerCase();
+  const exact = voices.filter(v => n(v) === code.toLowerCase());
+  return exact.find(v => /google|natural|online/i.test(v.name)) || exact[0] || voices.find(v => n(v).startsWith(code.slice(0, 2)));
+}
+function spell(id){ return id.split('-').map(seg => /^\d+$/.test(seg) ? seg : seg.split('').join(' ')).join(', '); }
+// Brand name written in each script so every TTS engine pronounces it as a word
+const BRAND_SPOKEN = { en:'Voxora', hi:'वॉक्सोरा', kn:'ವಾಕ್ಸೋರಾ', ta:'வாக்ஸோரா', te:'వాక్సోరా', mr:'वॉक्सोरा', bn:'ভক্সোরা' };
+function receiptSpeech(r, res, k){
+  const pr = priority(res.merged ? res.record : r);
+  const u = TIME_UNITS[k];
+  const time = pr === 'SOS' ? `15 ${u[0]}` : pr === 'High' ? `24 ${u[1]}` : pr === 'Medium' ? `72 ${u[1]}` : `7 ${u[2]}`;
+  const o = { id:spell(r.id), cat:loc(CATS[r.category].loc, k), pri:loc(PRI_LOCAL[pr], k), time };
+  const queued = { en:' It is stored offline and will sync automatically when the network returns.', hi:' नेटवर्क आने पर यह अपने-आप भेजी जाएगी।', kn:' ನೆಟ್‌ವರ್ಕ್ ಬಂದಾಗ ಇದು ತಾನಾಗಿ ಕಳುಹಿಸಲ್ಪಡುತ್ತದೆ.', ta:' இணையம் வந்ததும் இது தானாக அனுப்பப்படும்.', te:' నెట్‌వర్క్ వచ్చాక ఇది ఆటోమేటిక్‌గా పంపబడుతుంది.', mr:' नेटवर्क आल्यावर ही आपोआप पाठवली जाईल.', bn:' নেটওয়ার্ক এলে এটি নিজে থেকেই পাঠানো হবে।' }[k];
+  const extra = (res.queued ? queued : '') + (res.merged && k === 'en' ? ` Your voice joined a community cluster of ${res.record.citizens} citizens.` : '');
+  const T = {
+    en:`${BRAND_SPOKEN.en}. Your grievance has been registered. Ticket I D: ${o.id}. Category: ${o.cat}. Priority: ${o.pri}. Action is due within ${o.time}.${extra} Thank you for using ${BRAND_SPOKEN.en}.`,
+    hi:`${BRAND_SPOKEN.hi}। आपकी शिकायत दर्ज हो गई है। टिकट नंबर: ${o.id}। श्रेणी: ${o.cat}। प्राथमिकता: ${o.pri}। ${o.time} के भीतर कार्रवाई होगी।${extra} ${BRAND_SPOKEN.hi} का उपयोग करने के लिए धन्यवाद।`,
+    kn:`${BRAND_SPOKEN.kn}. ನಿಮ್ಮ ದೂರು ದಾಖಲಾಗಿದೆ. ಟಿಕೆಟ್ ಸಂಖ್ಯೆ: ${o.id}. ವರ್ಗ: ${o.cat}. ಆದ್ಯತೆ: ${o.pri}. ${o.time} ಒಳಗೆ ಕ್ರಮ ಕೈಗೊಳ್ಳಲಾಗುವುದು.${extra} ${BRAND_SPOKEN.kn} ಬಳಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.`,
+    ta:`${BRAND_SPOKEN.ta}. உங்கள் புகார் பதிவு செய்யப்பட்டது. டிக்கெட் எண்: ${o.id}. வகை: ${o.cat}. முன்னுரிமை: ${o.pri}. ${o.time} உள்ளாக நடவடிக்கை எடுக்கப்படும்.${extra} ${BRAND_SPOKEN.ta}வைப் பயன்படுத்தியதற்கு நன்றி.`,
+    te:`${BRAND_SPOKEN.te}. మీ ఫిర్యాదు నమోదైంది. టికెట్ సంఖ్య: ${o.id}. విభాగం: ${o.cat}. ప్రాధాన్యత: ${o.pri}. ${o.time} లోపు చర్య తీసుకుంటారు.${extra} ${BRAND_SPOKEN.te} ఉపయోగించినందుకు ధన్యవాదాలు.`,
+    mr:`${BRAND_SPOKEN.mr}. तुमची तक्रार नोंदवली गेली आहे. तिकीट क्रमांक: ${o.id}. वर्ग: ${o.cat}. प्राधान्य: ${o.pri}. ${o.time} आत कारवाई केली जाईल.${extra} ${BRAND_SPOKEN.mr} वापरल्याबद्दल धन्यवाद.`,
+    bn:`${BRAND_SPOKEN.bn}। আপনার অভিযোগ নথিভুক্ত হয়েছে। টিকিট নম্বর: ${o.id}। বিভাগ: ${o.cat}। অগ্রাধিকার: ${o.pri}। ${o.time}-এর মধ্যে ব্যবস্থা নেওয়া হবে।${extra} ${BRAND_SPOKEN.bn} ব্যবহারের জন্য ধন্যবাদ।`,
+  };
+  return T[k];
+}
+function speakReceipt(r, res){
+  if (!('speechSynthesis' in window)){ toast('Text-to-speech is not available in this browser', 'alert'); return; }
+  speechSynthesis.cancel(); loadVoices();
+  let k = r.lang, code = L(k).code, voice = pickVoice(code);
+  if (!voice && voices.length && k !== 'en'){
+    toast(`${L(k).name} voice is not installed on this device — reading the receipt in English`, '', 4200);
+    k = 'en'; code = 'en-IN'; voice = pickVoice('en-IN') || voices.find(v => /^en/i.test(v.lang));
+  }
+  const u = new SpeechSynthesisUtterance(receiptSpeech(r, res, k));
+  u.lang = code; if (voice) u.voice = voice; u.rate = k === 'en' ? 0.95 : 0.9;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- Network switch & Dead-Zone flush ---------- */
+function chime(){
+  const ac = audioCtx(); if (!ac) return;
+  const t0 = ac.currentTime + 0.02;
+  [784, 1046.5, 1318.5].forEach((f, i) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0 + i * 0.12);
+    g.gain.exponentialRampToValueAtTime(0.2, t0 + i * 0.12 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.12 + 0.5);
+    o.connect(g).connect(ac.destination); o.start(t0 + i * 0.12); o.stop(t0 + i * 0.12 + 0.55);
+  });
+}
+function renderNet(){
+  $('#netSwitch').setAttribute('aria-checked', String(S.net));
+  $('#netState').textContent = S.net ? 'Online' : 'Offline';
+  updateSubmitLabel();
+}
+function setNet(on, why){
+  if (S.net === on) return;
+  S.net = on; store.set(K.net, on); renderNet();
+  if (on) flushVault(); else toast(why || 'OFFLINE — new grievances will be held in the Dead-Zone Vault', '', 3500);
+  renderVault();
+}
+function flushVault(){
+  if (!S.vault.length){ toast('Back ONLINE'); return; }
+  const items = S.vault.splice(0); saveVault();
+  let n = 0, merged = 0;
+  for (const it of items){
+    if (it.type === 'grievance'){
+      it.rec.history.push({ status:it.rec.status, at:nowISO(), by:'system', note:`Synced from Local Dead-Zone Vault (captured ${fmtTime(it.queuedAt)})` });
+      const res = commit(it.rec, it.separate); n++; if (res.merged) merged++;
+    } else if (it.type === 'confirm'){
+      const c = S.complaints.find(x => x.id === it.target);
+      if (c){ applyConfirm(c, it.at, it.lang, true); n++; }
+    }
+  }
+  save(); chime();
+  toast(`Back ONLINE — ${n} queued item${n === 1 ? '' : 's'} synced${merged ? `, ${merged} merged into clusters` : ''}`, '', 4200);
+  renderAll();
+}
+$('#netSwitch').addEventListener('click', () => { audioCtx(); setNet(!S.net); });
+window.addEventListener('offline', () => setNet(false, 'Device lost network — switched to Dead-Zone mode'));
+window.addEventListener('online', () => setNet(true));
+
+function renderVault(){
+  $('#vaultTag').textContent = `${S.vault.length} queued`;
+  const body = $('#vaultBody');
+  if (!S.vault.length){
+    body.innerHTML = `<div class="empty">${S.net ? 'Vault empty. Flip <b>NETWORK</b> to OFFLINE to capture grievances in a dead zone.' : 'OFFLINE. Grievances you submit now are held here and auto-sync when the network returns.'}</div>`;
+    return;
+  }
+  body.innerHTML = `<div class="list">${S.vault.map(v => v.type === 'grievance' ? `
+      <div class="li"><div class="ico-box">${ic(v.rec.category)}</div><div>
+        <div class="ttl mono" style="color:var(--navy)">${esc(v.rec.id)}</div>
+        <div class="meta">${esc(CATS[v.rec.category].en)} · ${esc(WARDS[v.rec.ward].name)} · queued ${ago(v.queuedAt)}</div>
+        <div class="acts"><span class="b b-queued">${ic('vault')}Queued</span>${v.rec.base === 'SOS' ? `<span class="b p-SOS">${ic('alert')}SOS</span>` : ''}</div>
+      </div></div>` : `
+      <div class="li"><div class="ico-box">${ic('users')}</div><div>
+        <div class="ttl">Confirmation for <span class="mono">${esc(v.target)}</span></div>
+        <div class="meta">queued ${ago(v.at)}</div>
+        <div class="acts"><span class="b b-queued">${ic('vault')}Queued</span></div>
+      </div></div>`).join('')}</div>
+    ${S.net ? '<button class="btn btn-sm btn-navy" id="flushBtn" style="margin-top:10px">Sync now</button>' : ''}`;
+  const fb = $('#flushBtn'); if (fb) fb.onclick = flushVault;
+}
+
+/* =====================================================================
+   11. COMMUNITY CLUSTERS & CITIZEN FIELD AUDIT
+===================================================================== */
+function placeLabel(c){ return (c.places && c.places.length) ? c.places.join(', ') : (c.landmark || 'Location pending'); }
+function renderNearby(){
+  const d = S.draft;
+  let rows = S.complaints.filter(c => OPEN.has(c.status));
+  const wardFilter = d && d.ward !== 'UNMAP' ? d.ward : null;
+  if (wardFilter){ const w = rows.filter(c => c.ward === wardFilter); if (w.length) rows = w; }
+  $('#nearTag').textContent = wardFilter && rows.every(c => c.ward === wardFilter) ? WARDS[wardFilter].name.split('·')[0].trim() : 'All wards';
+  rows.sort((a, b) => b.citizens - a.citizens || PRI.indexOf(priority(b)) - PRI.indexOf(priority(a)));
+  rows = rows.slice(0, 5);
+  if (!rows.length){ $('#nearList').innerHTML = '<div class="empty">No open community issues.</div>'; return; }
+  $('#nearList').innerHTML = rows.map(c => {
+    const done = S.confirmed.has(c.id), pr = priority(c);
+    return `<div class="li">
+      <div class="ico-box">${ic(c.category)}</div>
+      <div>
+        <div class="ttl">${esc(CATS[c.category].en)} · ${esc(placeLabel(c))}</div>
+        <div class="meta">${esc(c.id)} · ${esc(WARDS[c.ward].name)}</div>
+        <div class="acts">
+          <span class="count-big">${c.citizens} ${c.citizens === 1 ? 'CITIZEN' : 'CITIZENS'} AFFECTED</span>
+          <span class="b p-${pr}">${pr}</span>
+          ${escalated(c) ? '<span class="b b-cluster">Escalated</span>' : ''}
+        </div>
+        <div class="acts"><button class="btn btn-sm ${done ? '' : 'btn-navy'}" data-confirm="${esc(c.id)}" ${done ? 'disabled' : ''}>${ic(done ? 'check' : 'users','sm')}${done ? 'Confirmed' : esc(t('faceToo'))}</button></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function applyConfirm(c, at, k, fromVault){
+  const before = priority(c);
+  c.citizens = (c.citizens || 1) + 1;
+  c.linked = c.linked || [];
+  c.linked.push({ id:null, at, lang:k, kind:'confirm' });
+  c.history.push({ status:c.status, at, by:'citizen', note:`Citizen confirmed "I face this too"${fromVault ? ' (synced from vault)' : ''} — ${c.citizens} citizens affected` });
+  const after = priority(c);
+  if (after !== before) c.history.push({ status:c.status, at, by:'system', note:`Priority escalated ${before} → ${after} by community volume` });
+  return after !== before ? after : null;
+}
+$('#nearList').addEventListener('click', e => {
+  const b = e.target.closest('[data-confirm]'); if (!b) return;
+  const id = b.dataset.confirm, c = S.complaints.find(x => x.id === id); if (!c) return;
+  S.confirmed.add(id); store.set(K.confirmed, [...S.confirmed]);
+  if (!S.net){
+    S.vault.push({ type:'confirm', target:id, at:nowISO(), lang:S.lang }); saveVault();
+    toast('Confirmation saved in the Dead-Zone Vault'); renderAll(); return;
+  }
+  const esc2 = applyConfirm(c, nowISO(), S.lang, false); save();
+  toast(`${c.citizens} CITIZENS AFFECTED${esc2 ? ` — escalated to ${esc2}` : ''}`);
+  renderAll();
+});
+
+function renderAuditList(){
+  const rows = S.complaints.filter(c => c.status === 'Resolved').sort((a, b) => lastEvent(b, 'Resolved') - lastEvent(a, 'Resolved'));
+  $('#auditTag').textContent = `${rows.length} pending`;
+  if (!rows.length){ $('#auditList').innerHTML = '<div class="empty">No closures awaiting citizen verification.</div>'; return; }
+  $('#auditList').innerHTML = rows.map(c => {
+    const res = [...c.history].reverse().find(h => h.status === 'Resolved');
+    return `<div class="li">
+      <div class="ico-box">${ic(c.category)}</div>
+      <div>
+        <div class="ttl">${esc(CATS[c.category].en)} · ${esc(placeLabel(c))}</div>
+        <div class="meta">${esc(c.id)} · closed ${res ? ago(res.at) : ''}${c.disputes ? ` · ${c.disputes} prior dispute${c.disputes > 1 ? 's' : ''}` : ''}</div>
+        ${res && res.note ? `<div style="font-size:13px;margin-top:6px"><span class="eyebrow" style="display:inline;margin-right:6px">Officer note</span>${esc(res.note)}</div>` : ''}
+        <div class="acts">
+          <button class="btn btn-sm btn-emerald" data-verify="${esc(c.id)}">${ic('check','sm')}${esc(t('verify'))}</button>
+          <button class="btn btn-sm btn-crimson" data-dispute="${esc(c.id)}">${ic('flag','sm')}${esc(t('dispute'))}</button>
+          ${SR ? `<button class="btn btn-sm" data-voice="${esc(c.id)}" aria-label="${esc(t('speakVerdict'))}">${ic('mic','sm')}${esc(t('speakVerdict'))}</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function lastEvent(c, status){ const h = [...c.history].reverse().find(x => x.status === status); return h ? new Date(h.at).getTime() : 0; }
+function verifyFix(id){
+  const c = S.complaints.find(x => x.id === id); if (!c || c.status !== 'Resolved') return;
+  c.status = 'Verified'; c.disputed = false;
+  c.history.push({ status:'Verified', at:nowISO(), by:'citizen', note:'Citizen field audit: fix verified on the ground' });
+  save(); toast('Fix verified — thank you for auditing your ward'); renderAll();
+}
+function disputeFix(id){
+  const c = S.complaints.find(x => x.id === id); if (!c || c.status !== 'Resolved') return;
+  c.status = 'Reopened'; c.disputed = true; c.disputes = (c.disputes || 0) + 1; c.slaStart = nowISO();
+  c.history.push({ status:'Reopened', at:nowISO(), by:'citizen', note:'DISPUTED CLOSURE — citizen reports the issue is not fixed; ticket re-opened and ward integrity penalised' });
+  save(); toast('Disputed — ticket re-opened and flagged to the ward', 'alert', 3500); renderAll();
+}
+function verdictOf(said){
+  const low = norm(said).toLowerCase();
+  if (VERDICT.dispute.some(w => has(low, w))) return 'dispute';
+  if (VERDICT.verify.some(w => has(low, w))) return 'verify';
+  return null;
+}
+function listenVerdict(id, btn){
+  if (!SR){ toast('Voice is not available in this browser', 'alert'); return; }
+  if (S.listening) stopListening();
+  const r = new SR(); r.lang = L(S.lang).code; r.continuous = false; r.interimResults = false;
+  const label = btn.innerHTML; btn.innerHTML = `${ic('mic','sm')}Listening…`; btn.disabled = true;
+  r.onresult = e => {
+    const said = e.results[0][0].transcript, v = verdictOf(said);
+    if (v === 'dispute') disputeFix(id);
+    else if (v === 'verify') verifyFix(id);
+    else toast(`Heard "${said}". Say "fixed" or "fake".`, 'alert', 4000);
+  };
+  r.onerror = e => { if (e.error !== 'aborted' && e.error !== 'no-speech') toast('Voice verdict failed: ' + e.error, 'alert'); };
+  r.onend = () => { if (document.body.contains(btn)){ btn.innerHTML = label; btn.disabled = false; } };
+  try { r.start(); } catch { btn.innerHTML = label; btn.disabled = false; }
+}
+$('#auditList').addEventListener('click', e => {
+  const v = e.target.closest('[data-verify]'), d = e.target.closest('[data-dispute]'), s = e.target.closest('[data-voice]');
+  if (v) verifyFix(v.dataset.verify);
+  else if (d) disputeFix(d.dataset.dispute);
+  else if (s) listenVerdict(s.dataset.voice, s);
+});
+
+/* ---------- Tracking ---------- */
+function track(){
+  const id = $('#trackInput').value.trim().toUpperCase(), out = $('#trackOut');
+  if (!id){ out.innerHTML = ''; return; }
+  let c = S.complaints.find(x => x.id === id), via = null;
+  if (!c){ c = S.complaints.find(x => (x.linked || []).some(l => l.id === id)); if (c) via = id; }
+  const queued = S.vault.find(v => v.rec && v.rec.id === id);
+  if (queued){ out.innerHTML = `<div class="notice">Ticket <b class="mono">${esc(id)}</b> is in the Local Dead-Zone Vault on this device and will sync when the network returns.</div>`; return; }
+  if (!c){ out.innerHTML = `<div class="notice warn">No ticket found with ID <b class="mono">${esc(id)}</b>.</div>`; return; }
+  const pr = priority(c);
+  out.innerHTML = `
+    ${via ? `<div class="notice" style="margin:0 0 10px">Your ticket was merged into community cluster <b class="mono">${esc(c.id)}</b> — <b class="mono">${c.citizens} citizens affected</b>.</div>` : ''}
+    <div class="row"><span class="mono" style="font-weight:700;color:var(--navy)">${esc(c.id)}</span>${statusBadge(c)}<span class="b p-${pr}">${pr}</span>${c.disputed && c.status !== 'Verified' ? `<span class="b b-disputed">${ic('flag')}Disputed closure</span>` : ''}</div>
+    <div class="meta mono" style="font-size:11px;color:var(--muted);margin-top:4px">${esc(CATS[c.category].en)} · ${esc(WARDS[c.ward].name)} · SLA <span data-deadline="${deadline(c)}" data-open="${OPEN.has(c.status) ? 1 : 0}">—</span></div>
+    ${timeline(c)}`;
+  tick();
+}
+$('#trackBtn').addEventListener('click', track);
+$('#trackInput').addEventListener('keydown', e => { if (e.key === 'Enter') track(); });
+
+function statusBadge(c){
+  const icn = { Submitted:'clock', Acknowledged:'check', 'In Progress':'refresh', Resolved:'clock', Verified:'shield', Reopened:'flag', Rejected:'x' }[c.status] || 'clock';
+  const label = c.status === 'Resolved' ? 'Resolved · awaiting audit' : c.status;
+  return `<span class="b s-${c.status.replace(/\s/g, '-')}">${ic(icn)}${esc(label)}</span>`;
+}
+function timeline(c){
+  return `<ul class="timeline">${[...c.history].reverse().map(h => `<li class="${h.by === 'citizen' ? (h.status === 'Reopened' ? 'by-dispute' : 'by-citizen') : ''}"><b>${esc(h.status)}</b>${h.note ? ' — ' + esc(h.note) : ''}<time>${fmtTime(h.at)} · ${esc(h.by || 'officer')}</time></li>`).join('')}</ul>`;
+}
+
+/* =====================================================================
+   12. OFFICER CONSOLE
+===================================================================== */
+function renderOfficer(){
+  const all = S.complaints;
+  const open = all.filter(c => OPEN.has(c.status));
+  const stats = [
+    ['Open tickets', open.length, ''],
+    ['SOS active', open.filter(c => priority(c) === 'SOS').length, 'sos'],
+    ['Overdue SLA', all.filter(isOverdue).length, 'bad'],
+    ['Disputed closures', all.filter(c => c.disputed && c.status !== 'Verified').length, 'bad'],
+    ['Awaiting audit', all.filter(c => c.status === 'Resolved').length, ''],
+    ['Citizens heard', all.reduce((s, c) => s + (c.citizens || 1), 0), 'good'],
+  ];
+  $('#oStats').innerHTML = stats.map(([k, v, cls]) => `<div class="stat ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  const q = norm($('#oSearch').value.trim()).toLowerCase(), fp = $('#oPri').value, fs = $('#oStatus').value, fw = $('#oWard').value, sort = $('#oSort').value;
+  let rows = all.filter(c =>
+    (!fp || priority(c) === fp) &&
+    (!fs || (fs === 'open' ? OPEN.has(c.status) : c.status === fs)) &&
+    (!fw || c.ward === fw) &&
+    (!q || norm([c.id, c.landmark, c.official, c.transcript, (c.places || []).join(' '), WARDS[c.ward].name, CATS[c.category].en, c.name].join(' ')).toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    if (sort === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
+    if (sort === 'citizens') return b.citizens - a.citizens;
+    const ca = CLOSED.has(a.status), cb = CLOSED.has(b.status);
+    if (ca !== cb) return ca - cb;
+    const pa = PRI.indexOf(priority(a)), pb = PRI.indexOf(priority(b));
+    if (pa === 3 || pb === 3) if (pa !== pb) return pb - pa;
+    if (a.disputed !== b.disputed) return b.disputed - a.disputed;
+    if (isOverdue(a) !== isOverdue(b)) return isOverdue(b) - isOverdue(a);
+    return pb - pa || b.citizens - a.citizens || deadline(a) - deadline(b);
+  });
+  $('#oCount').textContent = `${rows.length} of ${all.length} tickets`;
+  if (!rows.length){ $('#oList').innerHTML = '<div class="empty">No tickets match these filters.</div>'; return; }
+  $('#oList').innerHTML = rows.map(officerCard).join('');
+  tick();
+}
+function officerCard(c){
+  const pr = priority(c), view = S.viewOverride[c.id] || S.defaultView, open = OPEN.has(c.status);
+  const opts = OFFICER_STATUSES.includes(c.status) ? OFFICER_STATUSES : [c.status, ...OFFICER_STATUSES];
+  const voices = (c.linked || []).filter(l => l.kind === 'voice');
+  const confirms = (c.linked || []).filter(l => l.kind === 'confirm').length;
+  return `<article class="tk pr-${pr} ${CLOSED.has(c.status) ? 'closed' : ''}" data-id="${esc(c.id)}">
+    <div class="tk-h">
+      <div class="tk-id"><span class="ico-box">${ic(c.category)}</span><div style="min-width:0"><div class="id">${esc(c.id)}</div><div class="w">${esc(WARDS[c.ward].name)} · ${esc(WARDS[c.ward].body)}</div></div></div>
+      <div class="tk-badges">
+        ${pr === 'SOS' ? `<span class="b p-SOS">${ic('alert')}SOS${c.sosType ? ' · ' + esc(c.sosType) : ''}</span>` : `<span class="b p-${pr}">${pr}</span>`}
+        ${statusBadge(c)}
+        ${c.citizens > 1 ? `<span class="b b-cluster">${ic('users')}${c.citizens} citizens affected</span>` : ''}
+        ${c.disputed && c.status !== 'Verified' ? `<span class="b b-disputed">${ic('flag')}Disputed closure</span>` : ''}
+        ${isOverdue(c) ? `<span class="b b-over">${ic('clock')}Overdue</span>` : ''}
+      </div>
+    </div>
+    <div class="tk-b">
+      <div class="tk-sla">
+        <span>${esc(CATS[c.category].en)} · ${esc(CATS[c.category].dept)}</span>
+        <span>Filed <b>${ago(c.createdAt)}</b></span>
+        <span>Voice <b>${esc(L(c.lang).name)}</b></span>
+        ${open ? `<span>SLA <span class="cd" data-deadline="${deadline(c)}" data-crit="${pr === 'SOS' ? 1 : 0}">—</span></span>` : ''}
+        ${escalated(c) ? `<span>Base ${esc(c.base)} → <b>${pr}</b> by community</span>` : ''}
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <div class="seg" role="group" aria-label="Summary language">
+          <button data-vw="official" aria-pressed="${view === 'official'}">Official English</button>
+          <button data-vw="original" aria-pressed="${view === 'original'}">Original Voice</button>
+        </div>
+      </div>
+      ${view === 'official'
+        ? `<div class="tk-text" lang="en">${esc(c.official)}</div>`
+        : `<div class="tk-text orig" lang="${esc(c.lang)}"><span class="lang-tag">${esc(L(c.lang).code.toUpperCase())}</span>${esc(c.transcript)}</div>`}
+      <div class="tk-loc">${ic('pin')}<span>${esc(c.landmark || 'Location pending')}${c.places && c.places.length ? ` <span class="mono" style="color:var(--muted);font-weight:500;font-size:11px">· ${esc(c.places.join(', '))}</span>` : ''}</span></div>
+      ${c.name || c.phone ? `<div class="mono" style="font-size:11px;color:var(--muted)">Citizen: ${esc(c.name || '—')}${c.phone ? ' · ' + esc(c.phone) : ''}</div>` : ''}
+    </div>
+    <div class="tk-act">
+      <select class="inp st" aria-label="Status for ${esc(c.id)}">${opts.map(s => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <input class="inp nt" placeholder="Administrative note (crew, ETA, evidence)" aria-label="Administrative note">
+      <button class="btn btn-navy up">Update</button>
+    </div>
+    <details class="hx">
+      <summary>History (${c.history.length})${voices.length ? ` · ${voices.length} merged voice${voices.length > 1 ? 's' : ''}` : ''}${confirms ? ` · ${confirms} confirmation${confirms > 1 ? 's' : ''}` : ''}</summary>
+      ${voices.length ? `<ul class="voices">${voices.map(v => `<li><span class="mono" style="font-size:11px;color:var(--navy)">${esc(v.id)} · ${esc(L(v.lang).code.toUpperCase())} · ${ago(v.at)}</span><div lang="${esc(v.lang)}">${esc(v.transcript)}</div></li>`).join('')}</ul>` : ''}
+      ${timeline(c)}
+    </details>
+  </article>`;
+}
+$('#oList').addEventListener('click', e => {
+  const card = e.target.closest('.tk'); if (!card) return;
+  const id = card.dataset.id, c = S.complaints.find(x => x.id === id); if (!c) return;
+  const vw = e.target.closest('[data-vw]');
+  if (vw){ S.viewOverride[id] = vw.dataset.vw; renderOfficer(); return; }
+  if (e.target.closest('.up')){
+    const st = card.querySelector('.st').value, note = card.querySelector('.nt').value.trim();
+    if (st === c.status && !note){ toast('Change the status or add a note', 'alert'); return; }
+    if (st === 'Resolved' && !note){ toast('Add a resolution note — citizens will audit it', 'alert'); card.querySelector('.nt').focus(); return; }
+    const prev = c.status; c.status = st;
+    c.history.push({ status:st, at:nowISO(), by:'officer', note: note || `Status changed from ${prev} to ${st}` });
+    save(); toast(`${c.id} → ${st}${st === 'Resolved' ? ' · sent to citizen field audit' : ''}`);
+    renderAll();
+  }
+});
+['#oSearch','#oPri','#oStatus','#oWard','#oSort'].forEach(s => $(s).addEventListener('input', renderOfficer));
+$('#oStatus').innerHTML += ['Submitted','Acknowledged','In Progress','Reopened','Resolved','Verified','Rejected'].map(s => `<option>${s}</option>`).join('');
+$('#oView').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.defaultView = b.dataset.v; S.viewOverride = {}; store.set(K.view, S.defaultView);
+  $$('#oView button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderOfficer();
+});
+$('#exportBtn').addEventListener('click', () => {
+  const cols = ['id','createdAt','ward','wardName','category','priority','base','status','citizens','disputes','sosType','landmark','places','official','transcript','lang'];
+  const val = (c, k) => ({ wardName:WARDS[c.ward].name, priority:priority(c), category:CATS[c.category].en, places:(c.places || []).join('; ') })[k] ?? c[k];
+  const csv = [cols.join(',')].concat(S.complaints.map(c => cols.map(k => `"${String(val(c, k) ?? '').replace(/"/g, '""')}"`).join(','))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type:'text/csv;charset=utf-8' }));
+  a.download = `voxora-tickets-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+});
+$('#resetBtn').addEventListener('click', () => {
+  if (!confirm('Replace all tickets, the vault and confirmations in this browser with fresh demo data?')) return;
+  seed(); S.vault = []; saveVault(); S.confirmed = new Set(); store.set(K.confirmed, []);
+  renderAll(); toast('Demo data restored');
+});
+
+/* =====================================================================
+   13. PUBLIC AUDIT
+===================================================================== */
+function wardStats(){
+  const by = {};
+  for (const c of S.complaints){
+    const w = by[c.ward] || (by[c.ward] = { ward:c.ward, tickets:0, open:0, citizens:0, claims:0, disputes:0, verified:0, overdue:0, hrs:[] });
+    w.tickets++; w.citizens += c.citizens || 1;
+    if (OPEN.has(c.status)) w.open++;
+    if (isOverdue(c)) w.overdue++;
+    if (c.status === 'Verified') w.verified++;
+    w.disputes += c.disputes || 0;
+    const res = c.history.filter(h => h.status === 'Resolved');
+    w.claims += res.length;
+    if (res.length) w.hrs.push((new Date(res[0].at) - new Date(c.createdAt)) / HOUR);
+  }
+  return Object.values(by).map(w => ({
+    ...w,
+    avgH: w.hrs.length ? w.hrs.reduce((a, b) => a + b, 0) / w.hrs.length : null,
+    fake: w.claims ? w.disputes / w.claims : 0,
+    integrity: Math.max(0, Math.min(100, 100 - 15 * w.disputes - 5 * w.overdue + 2 * w.verified)),
+  }));
+}
+function barChart(el, rows, opt){
+  const w = Math.max(240, el.clientWidth || 300);
+  const rowH = 40, h = rows.length * rowH;
+  if (!rows.length){ el.innerHTML = '<div class="empty">No data yet.</div>'; return; }
+  const max = opt.max || Math.max(...rows.map(r => r.v), 1);
+  const bars = rows.map((r, i) => {
+    const y = i * rowH, bw = Math.max(r.v > 0 ? 3 : 0, (r.v / max) * w), by = y + 22, bh = 10, rad = Math.min(3, bw / 2);
+    const path = bw > 0 ? `M0 ${by}H${bw - rad}Q${bw} ${by} ${bw} ${by + rad}V${by + bh - rad}Q${bw} ${by + bh} ${bw - rad} ${by + bh}H0Z` : '';
+    return `<g data-tip="${esc(r.label)} — ${esc(opt.fmt(r.v))}${r.tip ? ' · ' + esc(r.tip) : ''}">
+      <rect x="0" y="${y}" width="${w}" height="${rowH}" fill="transparent"/>
+      <text x="0" y="${y + 14}" font-family="Plus Jakarta Sans, Noto Sans, sans-serif" font-size="13" font-weight="600" fill="#0F172A">${esc(r.label)}</text>
+      <text x="${w}" y="${y + 14}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#334155">${esc(opt.fmt(r.v))}</text>
+      <rect x="0" y="${by}" width="${w}" height="${bh}" rx="${bh/2}" fill="#EEF2F7"/>
+      ${path ? `<path d="${path}" fill="#4F46E5"/>` : ''}
+    </g>`;
+  }).join('');
+  el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(opt.title)}">${bars}</svg><div class="note">${esc(opt.note)}</div>`;
+}
+function renderAudit(){
+  const ws = wardStats();
+  const all = S.complaints;
+  const claims = ws.reduce((s, w) => s + w.claims, 0), disputes = ws.reduce((s, w) => s + w.disputes, 0);
+  const hrs = ws.flatMap(w => w.hrs);
+  const sos = all.filter(c => c.base === 'SOS');
+  const sosMet = sos.filter(c => {
+    const first = c.history.find(h => ['Acknowledged','In Progress','Resolved'].includes(h.status));
+    return first && (new Date(first.at) - new Date(c.slaStart || c.createdAt)) <= SLA_MIN.SOS * MIN;
+  }).length;
+  const kpis = [
+    ['Citizens heard', all.reduce((s, c) => s + (c.citizens || 1), 0), '', `${all.length} tickets across ${ws.length} wards`],
+    ['Avg resolution', hrs.length ? (hrs.reduce((a, b) => a + b, 0) / hrs.length).toFixed(1) : '—', 'h', 'Filing to first closure'],
+    ['Fake-closure rate', claims ? Math.round(disputes / claims * 100) : 0, '%', `${disputes} disputed of ${claims} closures`],
+    ['Citizen-verified', all.filter(c => c.status === 'Verified').length, '', 'Fixes confirmed on the ground'],
+    ['SOS within 15 min', sos.length ? `${sosMet}/${sos.length}` : '—', '', 'Life-safety response'],
+  ];
+  $('#aKpis').innerHTML = kpis.map(([k, v, u, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${esc(d)}</div></div>`).join('');
+
+  const lbl = w => WARDS[w.ward].name;
+  const speed = ws.filter(w => w.avgH != null).sort((a, b) => a.avgH - b.avgH).map(w => ({ label:lbl(w), v:w.avgH, tip:`${w.hrs.length} closures` }));
+  barChart($('#chSpeed'), speed, { title:'Average hours to resolution by ward', fmt:v => v.toFixed(1) + ' h', note:'Shorter is better. Wards with no closures yet are omitted.' });
+  const fake = ws.filter(w => w.claims).sort((a, b) => b.fake - a.fake).map(w => ({ label:lbl(w), v:w.fake * 100, tip:`${w.disputes} of ${w.claims} closures disputed` }));
+  barChart($('#chFake'), fake, { title:'Fake-closure rate by ward', fmt:v => Math.round(v) + '%', max:100, note:'Share of officer closures that citizens disputed as not fixed.' });
+  const integ = [...ws].sort((a, b) => a.integrity - b.integrity).map(w => ({ label:lbl(w), v:w.integrity, tip:`−15/dispute, −5/overdue, +2/verified` }));
+  barChart($('#chInt'), integ, { title:'Ward integrity score', fmt:v => String(Math.round(v)), max:100, note:'Starts at 100: −15 per disputed closure, −5 per overdue ticket, +2 per citizen-verified fix.' });
+
+  $('#aTable').innerHTML = `<table class="tbl"><thead><tr><th>Ward</th><th>Civic body</th><th class="num">Tickets</th><th class="num">Open</th><th class="num">Citizens</th><th class="num">Avg resolution</th><th class="num">Disputed</th><th class="num">Verified</th><th>Integrity</th></tr></thead><tbody>
+    ${[...ws].sort((a, b) => b.integrity - a.integrity).map(w => `<tr>
+      <td><b>${esc(WARDS[w.ward].name)}</b></td><td style="color:var(--muted)">${esc(WARDS[w.ward].body)}</td>
+      <td class="num">${w.tickets}</td><td class="num">${w.open}</td><td class="num">${w.citizens}</td>
+      <td class="num">${w.avgH != null ? w.avgH.toFixed(1) + ' h' : '—'}</td>
+      <td class="num">${w.disputes}${w.claims ? ` <span style="color:var(--muted)">(${Math.round(w.fake * 100)}%)</span>` : ''}</td>
+      <td class="num">${w.verified}</td>
+      <td><span class="score"><span class="bar"><i style="width:${w.integrity}%"></i></span>${w.integrity}</span></td>
+    </tr>`).join('')}</tbody></table>`;
+
+  const events = all.flatMap(c => c.history.filter(h => h.by === 'citizen' && (h.status === 'Verified' || h.status === 'Reopened')).map(h => ({ c, h })))
+    .sort((a, b) => new Date(b.h.at) - new Date(a.h.at)).slice(0, 10);
+  $('#aLedger').innerHTML = events.length ? `<ul class="ledger">${events.map(({ c, h }) => `<li>
+      ${h.status === 'Verified' ? `<span class="b s-Verified">${ic('check')}Verified</span>` : `<span class="b b-disputed">${ic('flag')}Disputed</span>`}
+      <div><span class="mono" style="font-size:12px;font-weight:700;color:var(--navy)">${esc(c.id)}</span> · ${esc(CATS[c.category].en)} · ${esc(WARDS[c.ward].name)}<div style="color:var(--muted);font-size:13px">${esc(h.note)}</div></div>
+      <time>${fmtTime(h.at)}</time></li>`).join('')}</ul>` : '<div class="empty">No citizen audit events yet.</div>';
+}
+
+/* =====================================================================
+   14. TICKER, TOOLTIP, TABS, SEED, INIT
+===================================================================== */
+function tick(){
+  const now = Date.now();
+  $$('[data-deadline]').forEach(el => {
+    const ms = +el.dataset.deadline - now;
+    el.textContent = fmtCountdown(ms);
+    el.classList.toggle('over', ms < 0);
+    el.classList.toggle('crit', ms >= 0 && el.dataset.crit === '1' && ms < 5 * MIN);
+  });
+}
+setInterval(tick, 1000);
+setInterval(() => { if (!$('#v-officer').hidden) renderOfficer(); else if (!$('#v-audit').hidden) renderAudit(); }, 60000);
+
+const tip = $('#tip');
+document.addEventListener('pointermove', e => {
+  const g = e.target.closest && e.target.closest('[data-tip]');
+  if (!g){ tip.classList.remove('on'); return; }
+  tip.textContent = g.getAttribute('data-tip'); tip.classList.add('on');
+  const x = Math.min(window.innerWidth - tip.offsetWidth - 8, e.clientX + 12), y = e.clientY - tip.offsetHeight - 10;
+  tip.style.left = x + 'px'; tip.style.top = (y < 8 ? e.clientY + 16 : y) + 'px';
+});
+
+function showView(v){
+  if (!['citizen','officer','audit'].includes(v)) v = 'citizen';
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === v)));
+  $('#v-citizen').hidden = v !== 'citizen'; $('#v-officer').hidden = v !== 'officer'; $('#v-audit').hidden = v !== 'audit';
+  if (v !== 'citizen' && S.listening) stopListening();
+  if (v === 'officer') renderOfficer();
+  if (v === 'audit') renderAudit();
+  if (v === 'citizen') requestAnimationFrame(sizeCanvas);
+  history.replaceState(null, '', '#' + v);
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); window.scrollTo({ top:0 }); }));
+window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { sizeCanvas(); if (!$('#v-audit').hidden) renderAudit(); }, 150); });
+
+function renderAll(){
+  renderNearby(); renderAuditList(); renderVault();
+  if (!$('#v-officer').hidden) renderOfficer();
+  if (!$('#v-audit').hidden) renderAudit();
+  tick();
+}
+
+function seed(){
+  const now = Date.now(), at = h => new Date(now - h * HOUR).toISOString();
+  const mk = o => ({ citizens:1, linked:[], disputed:false, disputes:0, name:'', phone:'', channel:'voice', risks:[], sosType:'', places:[], ...o, slaStart:o.slaStart || o.createdAt });
+  const clusterVoices = Array.from({ length:12 }, (_, i) => i % 3 === 0
+    ? { id:`VOX-2026-${['P4ADMW','R8KMZE','T2WXGB','H6CNLU'][i / 3]}`, at:at(38 - i * 2.5), lang:['kn','en','hi','kn'][i / 3], kind:'voice',
+        transcript:['ಮಠದ ಹತ್ತಿರ ಕಸದ ರಾಶಿ ದೊಡ್ಡದಾಗುತ್ತಿದೆ.','Garbage pile near Krishna Matha is getting bigger every day.','कृष्ण मठ के पास कचरे का ढेर बढ़ता जा रहा है।','ರಥಬೀದಿಯಲ್ಲಿ ಕಸ ತೆಗೆದಿಲ್ಲ, ನಾಯಿಗಳು ಹರಡುತ್ತಿವೆ.'][i / 3],
+        official:'Additional citizen report of uncollected waste near Sri Krishna Matha, Car Street.' }
+    : { id:null, at:at(38 - i * 2.5), lang:['kn','en','kn'][i % 3], kind:'confirm' });
+  S.complaints = [
+    mk({ id:'VOX-2026-K7QXTA', createdAt:at(40), lang:'kn', transcript:'ರಥಬೀದಿಯಲ್ಲಿ ಕೃಷ್ಣ ಮಠದ ಹತ್ತಿರ ಕಸದ ರಾಶಿ ಬಿದ್ದಿದೆ, ಯಾರೂ ತೆಗೆಯುತ್ತಿಲ್ಲ.',
+      official:'Garbage heap accumulating near Sri Krishna Matha, Car Street, Udupi; not cleared by the collection crew. Requested action: Clear the waste point and restore daily door-to-door collection. Source: voice grievance in Kannada; original transcript attached.',
+      category:'garbage', ward:'UDP07', landmark:'ಕೃಷ್ಣ ಮಠದ, ರಥಬೀದಿ', places:['Sri Krishna Matha','Car Street'], base:'Medium', citizens:13, linked:clusterVoices, status:'Acknowledged',
+      history:[{ status:'Submitted', at:at(40), by:'system', note:'Grievance registered via voice channel' },
+               { status:'Submitted', at:at(36), by:'system', note:'Priority escalated Medium → High by community volume' },
+               { status:'Acknowledged', at:at(30), by:'officer', note:'Assigned to Pourakarmika supervisor, Ward 07' }] }),
+    mk({ id:'VOX-2026-M3TRHC', createdAt:at(70), lang:'en', transcript:'The streetlight in front of the MIT main gate in Manipal has been off for one week.',
+      official:'Non-functional streetlight in front of the MIT main gate, Manipal, for 7 days. Requested action: Repair or replace the luminaire and check the feeder.',
+      category:'light', ward:'UDP21', landmark:'MIT main gate, Manipal', places:['Manipal'], base:'Medium', status:'Resolved',
+      history:[{ status:'Submitted', at:at(70), by:'system', note:'Grievance registered via voice channel' },
+               { status:'In Progress', at:at(50), by:'officer', note:'Lineman assigned' },
+               { status:'Resolved', at:at(6), by:'officer', note:'Lamp replaced with 40 W LED luminaire' }] }),
+    mk({ id:'VOX-2026-A8WPYD', createdAt:at(120), lang:'mr', transcript:'अंधेरी सबवे जवळ पाणी साचले आहे, गाड्या अडकल्या आहेत.',
+      official:'LIFE-SAFETY SOS. Waterlogging at Andheri Subway, Andheri East; vehicles stranded. Requested action: Deploy dewatering pumps and traffic diversion; check for stranded persons.',
+      category:'drain', ward:'MUMKE', landmark:'अंधेरी सबवे', places:['Andheri Subway'], base:'SOS', sosType:'Flooding / waterlogging', status:'Verified', citizens:9,
+      history:[{ status:'Submitted', at:at(120), by:'system', note:'Life-safety SOS auto-dispatched to ward rapid response' },
+               { status:'Acknowledged', at:at(119.85), by:'officer', note:'Dewatering pump unit and traffic police dispatched' },
+               { status:'Resolved', at:at(117), by:'officer', note:'Subway drained; traffic restored' },
+               { status:'Verified', at:at(116), by:'citizen', note:'Citizen field audit: fix verified on the ground' }] }),
+    mk({ id:'VOX-2026-P2LNSF', createdAt:at(60), lang:'hi', transcript:'लाजपत नगर मेट्रो स्टेशन के पास कूड़े का ढेर लगा है।',
+      official:'Uncollected solid waste reported at Lajpat Nagar Metro Station. Requested action: Clear the waste point and restore daily door-to-door collection. Source: voice grievance in Hindi; original transcript attached.',
+      category:'garbage', ward:'DELCZ', landmark:'लाजपत नगर मेट्रो स्टेशन', places:['Lajpat Nagar Metro Station'], base:'Low', status:'Resolved',
+      history:[{ status:'Submitted', at:at(60), by:'system', note:'Grievance registered via voice channel' },
+               { status:'Resolved', at:at(8), by:'officer', note:'Site cleared by sanitation team' }] }),
+    mk({ id:'VOX-2026-T5HDRQ', createdAt:at(110), lang:'ta', transcript:'பாண்டி பஜார் அருகே மூன்று நாட்களாக குடிநீர் வரவில்லை.',
+      official:'Disruption in drinking-water supply reported at Pondy Bazaar, T. Nagar, persisting for 3 days. Requested action: Restore supply, inspect valves and arrange tanker relief meanwhile. Source: voice grievance in Tamil; original transcript attached.',
+      category:'water', ward:'CHN10', landmark:'பாண்டி பஜார்', places:['Pondy Bazaar','T. Nagar'], base:'Medium', citizens:4, status:'Reopened', disputed:true, disputes:1, slaStart:at(20),
+      history:[{ status:'Submitted', at:at(110), by:'system', note:'Grievance registered via voice channel' },
+               { status:'In Progress', at:at(90), by:'officer', note:'Valve inspection scheduled' },
+               { status:'Resolved', at:at(40), by:'officer', note:'Valve repaired; supply restored' },
+               { status:'Reopened', at:at(20), by:'citizen', note:'DISPUTED CLOSURE — citizen reports the issue is not fixed; ticket re-opened and ward integrity penalised' }] }),
+    mk({ id:'VOX-2026-B9QEKV', createdAt:at(30), lang:'te', transcript:'చార్మినార్ దగ్గర రోడ్డు మీద పెద్ద గుంత ఉంది, బైకులు పడిపోతున్నాయి.',
+      official:'Damaged carriageway / pothole reported at Charminar. Risk factors: injury risk. Requested action: Inspect, barricade and patch the carriageway. Source: voice grievance in Telugu; original transcript attached.',
+      category:'roads', ward:'HYDCH', landmark:'చార్మినార్', places:['Charminar'], base:'High', citizens:6, status:'In Progress',
+      history:[{ status:'Submitted', at:at(30), by:'system', note:'Grievance registered via voice channel' },
+               { status:'In Progress', at:at(12), by:'officer', note:'Patch crew scheduled for night shift' }] }),
+    mk({ id:'VOX-2026-H4ZCJN', createdAt:at(200), lang:'bn', transcript:'গড়িয়াহাট মোড়ের কাছে নর্দমা উপচে পড়ছে।',
+      official:'Drain overflow / sewage discharge reported at Gariahat Crossing. Requested action: De-silt and clear the drain; disinfect the affected stretch. Source: voice grievance in Bengali; original transcript attached.',
+      category:'drain', ward:'KOL85', landmark:'গড়িয়াহাট মোড়ের', places:['Gariahat Crossing'], base:'Medium', status:'Verified',
+      history:[{ status:'Submitted', at:at(200), by:'system', note:'Grievance registered via voice channel' },
+               { status:'In Progress', at:at(180), by:'officer', note:'De-silting crew deployed' },
+               { status:'Resolved', at:at(150), by:'officer', note:'Drain cleared and disinfected' },
+               { status:'Verified', at:at(140), by:'citizen', note:'Citizen field audit: fix verified on the ground' }] }),
+    mk({ id:'VOX-2026-R6YKXP', createdAt:at(48), lang:'bn', transcript:'হাওড়া স্টেশনের কাছে রাস্তার আলো জ্বলছে না।',
+      official:'Non-functional streetlight reported at Howrah Station. Requested action: Repair or replace the luminaire and check the feeder. Source: voice grievance in Bengali; original transcript attached.',
+      category:'light', ward:'HWH16', landmark:'হাওড়া স্টেশনের', places:['Howrah Station'], base:'Medium', status:'Resolved',
+      history:[{ status:'Submitted', at:at(48), by:'system', note:'Grievance registered via voice channel' },
+               { status:'Resolved', at:at(3), by:'officer', note:'Luminaire replaced' }] }),
+    mk({ id:'VOX-2026-L2NAWG', createdAt:at(5), lang:'ta', transcript:'மெரினா கடற்கரை சாலையில் குப்பை தொட்டி நிரம்பி வழிகிறது.',
+      official:'Uncollected solid waste reported at Marina Beach Road. Requested action: Clear the waste point and restore daily door-to-door collection. Source: voice grievance in Tamil; original transcript attached.',
+      category:'garbage', ward:'CHN09', landmark:'மெரினா கடற்கரை சாலை', places:['Marina Beach Road'], base:'Low', status:'Submitted',
+      history:[{ status:'Submitted', at:at(5), by:'system', note:'Grievance registered via voice channel' }] }),
+    mk({ id:'VOX-2026-W7FSMB', createdAt:at(150), lang:'mr', transcript:'दादर स्टेशनजवळ रस्त्यावर मोठे खड्डे पडले आहेत.',
+      official:'Damaged carriageway / pothole reported at Dadar Station. Requested action: Inspect, barricade and patch the carriageway. Source: voice grievance in Marathi; original transcript attached.',
+      category:'roads', ward:'MUMGN', landmark:'दादर स्टेशन', places:['Dadar Station'], base:'Medium', status:'Verified', disputes:1,
+      history:[{ status:'Submitted', at:at(150), by:'system', note:'Grievance registered via voice channel' },
+               { status:'Resolved', at:at(100), by:'officer', note:'Potholes patched' },
+               { status:'Reopened', at:at(90), by:'citizen', note:'DISPUTED CLOSURE — citizen reports the issue is not fixed; ticket re-opened and ward integrity penalised' },
+               { status:'Resolved', at:at(40), by:'officer', note:'Full stretch resurfaced with hot-mix asphalt' },
+               { status:'Verified', at:at(30), by:'citizen', note:'Citizen field audit: fix verified on the ground' }] }),
+  ];
+  save();
+}
+
+/* ---------- init ---------- */
+$$('i[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic, el.dataset.cls || ''); });
+if (!Array.isArray(S.complaints)) seed();
+renderLangBar(); renderWardOptions(); renderSimOptions(); renderNet();
+$$('#oView button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.defaultView)));
+applyLang();
+renderAll();
+/* ---------- governance bridge toggle (Official English / Original Vernacular) ---------- */
+$('#bridge').addEventListener('click', e => {
+  const b = e.target.closest('[data-pane]'); if (!b) return;
+  $('#bridge').dataset.show = b.dataset.pane;
+  $$('#bridge [data-pane]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+});
+
+/* ---------- accessibility: text size & high contrast ---------- */
+const A11Y = { scale: store.get('voxora.scale', 1), hc: store.get('voxora.hc', false) };
+function applyA11y(){
+  document.documentElement.style.fontSize = (A11Y.scale * 100) + '%';
+  if (A11Y.hc) document.documentElement.dataset.contrast = 'high'; else delete document.documentElement.dataset.contrast;
+  $('#hcBtn').setAttribute('aria-pressed', String(A11Y.hc));
+  $('#fsDown').disabled = A11Y.scale <= 0.875; $('#fsUp').disabled = A11Y.scale >= 1.375;
+  store.set('voxora.scale', A11Y.scale); store.set('voxora.hc', A11Y.hc);
+  requestAnimationFrame(() => { sizeCanvas(); if (!$('#v-audit').hidden) renderAudit(); });
+}
+$('#fsDown').addEventListener('click', () => { A11Y.scale = Math.max(0.875, +(A11Y.scale - 0.125).toFixed(3)); applyA11y(); toast(`Text size ${Math.round(A11Y.scale * 100)}%`); });
+$('#fsUp').addEventListener('click', () => { A11Y.scale = Math.min(1.375, +(A11Y.scale + 0.125).toFixed(3)); applyA11y(); toast(`Text size ${Math.round(A11Y.scale * 100)}%`); });
+$('#hcBtn').addEventListener('click', () => { A11Y.hc = !A11Y.hc; applyA11y(); toast(A11Y.hc ? 'High contrast on' : 'High contrast off'); });
+applyA11y();
+syncCaption();
+
+sizeCanvas(); requestAnimationFrame(drawWave);
+showView(location.hash.slice(1) || 'citizen');
+if (S.net && S.vault.length) flushVault();
+})();
+</script>
+</body>
+</html>

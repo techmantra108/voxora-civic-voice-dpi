@@ -1,0 +1,15 @@
+# VOXORA 2.0 — zero-key static demo server
+# Serves this folder at http://localhost:3000 (index.html is served at "/").
+# No API keys, no build step, no database.
+
+services:
+  voxora:
+    image: python:3.12-alpine
+    container_name: voxora-civic
+    working_dir: /app
+    volumes:
+      - .:/app:ro
+    command: python -m http.server 3000 --bind 0.0.0.0
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

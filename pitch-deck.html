@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOXORA 2.0 — National Civic Voice DPI · Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600&family=Noto+Sans+Kannada:wght@500;600&family=Noto+Sans+Tamil:wght@500;600&family=Noto+Sans+Telugu:wght@500;600&family=Noto+Sans+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#09152B; --saffron:#FF5A1F; --alabaster:#FAFBFD; --emerald:#0D7A5F;
+  --navy-2:#13223F; --navy-3:#1D2E50;
+  --ink:#09152B; --ink-2:#3A4660; --ink-3:#6B7690;
+  --line:#E3E7EF; --card:#FFFFFF;
+  --saffron-t:rgba(255,90,31,.10); --emerald-t:rgba(13,122,95,.10); --navy-t:rgba(9,21,43,.06);
+  --sans:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Bengali',system-ui,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--sans);background:#0E1526;color:var(--ink);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:36px;padding:28px 0 56px}
+.hint{font-family:var(--mono);font-size:12px;color:#9AA6BF;letter-spacing:.04em}
+.hint b{color:#fff;font-weight:600}
+
+/* ---------- slide shell ---------- */
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--alabaster);
+  page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);border-radius:6px}
+.topbar{position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--navy) 0 72%,var(--saffron) 72% 90%,var(--emerald) 90% 100%)}
+.frame{position:absolute;inset:0;padding:42px 64px 0;display:flex;flex-direction:column}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron);font-weight:600;display:flex;align-items:center;gap:12px}
+.eyebrow .idx{color:var(--navy);background:var(--navy-t);padding:3px 8px;border-radius:4px;letter-spacing:.06em}
+h2{font-size:34px;line-height:1.14;font-weight:800;letter-spacing:-.022em;margin-top:12px;max-width:1060px}
+h2 em{font-style:normal;color:var(--saffron)}
+.lede{font-size:15.5px;color:var(--ink-2);margin-top:8px;max-width:980px;line-height:1.5}
+.body{flex:1;min-height:0;margin-top:22px;display:flex;flex-direction:column}
+.foot{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:18px;letter-spacing:.08em;text-transform:uppercase}
+.foot .brand{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-weight:600}
+.foot .brand i{width:8px;height:8px;border-radius:2px;background:var(--saffron);display:inline-block}
+
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:var(--mono)}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:10px;flex:none}
+
+/* ---------- 1 · title ---------- */
+.s-title{background:var(--navy);color:#fff}
+.s-title .grid-bg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:40px 40px}
+.s-title .glow{position:absolute;right:-180px;top:-140px;width:760px;height:760px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,31,.20),rgba(255,90,31,0) 62%)}
+.s-title .frame{padding:44px 64px 40px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .word{font-weight:800;font-size:20px;letter-spacing:.18em}
+.logo .tag{font-family:var(--mono);font-size:11px;color:#9AA6BF;letter-spacing:.14em;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.18);padding-left:12px;margin-left:4px}
+.t-main{margin-top:66px;max-width:720px;position:relative;z-index:2}
+.t-kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--saffron);text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:10px}
+.t-kicker::before{content:"";width:28px;height:2px;background:var(--saffron)}
+.t-h1{font-size:92px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:18px}
+.t-h1 span{color:var(--saffron)}
+.t-sub{font-size:29px;font-weight:600;line-height:1.24;letter-spacing:-.012em;margin-top:18px;color:#E8ECF4}
+.t-tag{margin-top:24px;font-size:20px;font-weight:500;font-style:italic;color:#C9D1E0;display:flex;align-items:center;gap:12px}
+.t-tag b{color:#fff;font-style:normal;font-weight:700}
+.t-tag .bar{width:4px;height:28px;background:var(--emerald);border-radius:2px}
+.t-hl{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:2}
+.hl{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.hl .tile{width:42px;height:42px;background:rgba(255,90,31,.14);color:var(--saffron)}
+.hl:nth-child(even) .tile{background:rgba(13,122,95,.22);color:#3FD0A6}
+.hl .k{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap}
+.hl .v{font-family:var(--mono);font-size:10.5px;color:#9AA6BF;letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.t-visual{position:absolute;right:20px;top:70px;width:520px;height:520px;z-index:1}
+
+/* ---------- 2 · problem ---------- */
+.p-grid{flex:1;display:grid;grid-template-columns:372px 1fr;gap:22px;min-height:0}
+.p-stat{background:var(--navy);color:#fff;border-radius:16px;padding:28px 28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.p-stat .n{font-size:80px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--saffron)}
+.p-stat .l{font-size:17px;font-weight:700;margin-top:10px;line-height:1.3}
+.p-stat .d{font-size:13px;color:#B7C0D3;margin-top:10px;line-height:1.55}
+.chain{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.chain .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9AA6BF;text-transform:uppercase;margin-bottom:2px}
+.chain .row{display:flex;align-items:center;gap:10px;font-size:12.5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 10px}
+.chain .row .ic{width:16px;height:16px;color:#3FD0A6}
+.chain .row.bad .ic{color:var(--saffron)}
+.p-cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;position:relative}
+.pc .top{display:flex;align-items:center;justify-content:space-between}
+.pc .num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.1em}
+.pc .tile{width:40px;height:40px;background:var(--saffron-t);color:var(--saffron)}
+.pc h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-top:12px;line-height:1.25}
+.pc p{font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:6px}
+.pc .imp{margin-top:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--saffron);font-weight:600;display:flex;align-items:center;gap:8px;padding-top:10px}
+.pc .imp::before{content:"";width:14px;height:2px;background:var(--saffron)}
+
+/* ---------- 3 · users ---------- */
+.langs{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.langs .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-right:6px;display:flex;align-items:center;gap:8px}
+.langs .lab .ic{width:16px;height:16px;color:var(--emerald)}
+.lang{display:flex;align-items:baseline;gap:7px;padding:6px 12px;border-radius:999px;background:var(--navy-t);font-size:15px;font-weight:600}
+.lang small{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);font-weight:600;letter-spacing:.08em}
+.u-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px;min-height:0}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.uc::after{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--saffron)}
+.uc .tile{width:46px;height:46px;background:var(--saffron-t);color:var(--saffron);border-radius:12px}
+.uc .tile .ic{width:24px;height:24px}
+.uc h3{font-size:16.5px;font-weight:700;margin-top:14px;line-height:1.25;letter-spacing:-.01em}
+.uc .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:14px;font-weight:600}
+.uc p{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin-top:4px}
+.uc .say{margin-top:12px;font-size:12.5px;font-style:italic;font-weight:500;line-height:1.45;color:var(--ink);border-left:2px solid var(--saffron);padding:2px 0 2px 10px}
+.uc .say small{display:block;font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:3px;font-weight:600}
+.uc.officer .say{color:#fff;border-color:#3FD0A6}.uc.officer .say small{color:#9AA6BF}
+.uc .gives{margin-top:auto;background:var(--emerald-t);border-radius:10px;padding:10px 11px}
+.uc .gives .k{margin-top:0;color:var(--emerald)}
+.uc .gives p{color:var(--ink);font-weight:500}
+.uc.officer{background:var(--navy);border-color:var(--navy);color:#fff}
+.uc.officer::after{background:var(--emerald)}
+.uc.officer .tile{background:rgba(13,122,95,.25);color:#3FD0A6}
+.uc.officer .k{color:#9AA6BF}
+.uc.officer p{color:#C9D1E0}
+.uc.officer .gives{background:rgba(255,255,255,.07)}
+.uc.officer .gives .k{color:#3FD0A6}
+.uc.officer .gives p{color:#fff}
+.uc .role{position:absolute;right:14px;top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:3px 7px;border-radius:4px;background:var(--navy-t);color:var(--ink-3);font-weight:600}
+.uc.officer .role{background:rgba(13,122,95,.3);color:#7BE3C3}
+.principles{display:flex;gap:10px;margin-top:14px;align-items:center}
+.principles .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.pr{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.pr .ic{width:15px;height:15px;color:var(--emerald)}
+.pr + .pr::before{content:"";width:4px;height:4px;border-radius:50%;background:#C5CCDA;margin-right:6px}
+
+/* ---------- 4 · flow ---------- */
+.flow{flex:1;display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:stretch;min-height:0}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--saffron)}
+.arrow svg{width:26px;height:26px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;min-height:0}
+.st .hd{display:flex;align-items:center;gap:10px}
+.st .no{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.st.sos .no{background:var(--saffron)}
+.st.ok .no{background:var(--emerald)}
+.st .ph{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.st .ph b{display:block;color:var(--ink);font-size:11px;letter-spacing:.12em}
+.st h3{font-size:16px;font-weight:700;line-height:1.28;margin-top:14px;letter-spacing:-.01em;min-height:42px}
+.st ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.st li{font-size:12.3px;line-height:1.45;color:var(--ink-2);display:flex;gap:8px}
+.st li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--saffron);margin-top:7px;flex:none}
+.st.ok li::before{background:var(--emerald)}
+.art{margin-top:auto;border-radius:10px;background:var(--navy);color:#fff;padding:12px;font-size:11.5px;min-height:128px;display:flex;flex-direction:column}
+.art .cap{gap:8px;white-space:nowrap;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#9AA6BF;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:4px 8px;border-radius:999px;font-weight:600;text-transform:uppercase;white-space:nowrap}
+.pill .ic{width:12px;height:12px}
+.pill.em{background:rgba(13,122,95,.28);color:#7BE3C3}
+.pill.sf{background:rgba(255,90,31,.2);color:#FF9A73}
+.bubble{border-radius:8px;padding:7px 9px;margin-top:8px;line-height:1.4}
+.bubble.kn{background:rgba(255,255,255,.08);font-weight:500}
+.bubble.en{background:rgba(13,122,95,.25);color:#E6FFF6}
+.bubble .tagx{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#9AA6BF;display:block;margin-bottom:2px}
+.flow-note{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.flow-note span{display:flex;align-items:center;gap:8px}
+.flow-note .dot{width:8px;height:8px;border-radius:50%}
+
+/* ---------- 5 · stack ---------- */
+.stack{flex:1;display:grid;grid-template-columns:1fr 64px 1fr;min-height:0}
+.col{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;min-height:0}
+.col.now{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--emerald)}
+.col.next{background:var(--navy);color:#fff;border-top:4px solid var(--saffron)}
+.col .ch{display:flex;align-items:center;justify-content:space-between}
+.col .ch h3{font-size:19px;font-weight:800;letter-spacing:-.015em}
+.badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;font-weight:700;padding:4px 9px;border-radius:4px;text-transform:uppercase}
+.col.now .badge{background:var(--emerald-t);color:var(--emerald)}
+.col.next .badge{background:rgba(255,90,31,.18);color:#FF9A73}
+.col .cs{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.col.next .cs{color:#9AA6BF}
+.rows{display:flex;flex-direction:column;gap:10px;margin-top:14px;flex:1}
+.r{display:flex;gap:14px;align-items:flex-start;padding:11px 12px;border-radius:10px;background:var(--alabaster);border:1px solid var(--line);flex:1}
+.col.next .r{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09)}
+.r .tile{width:38px;height:38px;background:var(--emerald-t);color:var(--emerald)}
+.col.next .r .tile{background:rgba(255,90,31,.16);color:var(--saffron)}
+.r .nm{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.r .nm code{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--ink-3);background:var(--navy-t);padding:2px 6px;border-radius:4px;letter-spacing:.04em}
+.col.next .r .nm code{color:#9AA6BF;background:rgba(255,255,255,.08)}
+.r .ds{font-size:12.3px;line-height:1.45;color:var(--ink-2);margin-top:3px}
+.col.next .r .ds{color:#C9D1E0}
+.bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.bridge .c{width:44px;height:44px;border-radius:50%;background:var(--saffron);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,90,31,.12)}
+.bridge .v{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase}
+.bridge .line{width:2px;flex:1;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px);max-height:90px}
+.banner{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2);background:var(--saffron-t);border-radius:10px;padding:10px 14px}
+.banner b{color:var(--ink)}
+.banner .ic{color:var(--saffron)}
+
+/* ---------- 6 · timeline ---------- */
+.gantt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px}
+.g-axis,.g-lane{display:grid;grid-template-columns:120px repeat(12,1fr);align-items:center}
+.g-axis div{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.08em;text-align:center;border-left:1px dashed var(--line);padding:2px 0}
+.g-axis div:first-child{border:0;text-align:left}
+.g-lane{margin-top:6px;height:24px}
+.g-lane .nm{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--ink-2)}
+.g-bar{height:20px;border-radius:5px;display:flex;align-items:center;padding:0 10px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;color:#fff;text-transform:uppercase;white-space:nowrap}
+.phases{flex:1;display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;margin-top:16px;min-height:0}
+.phc{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.phc .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.phc .ph{display:flex;align-items:center;justify-content:space-between}
+.phc .ph span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.phc .ph .when{color:var(--ink-3);font-weight:600}
+.phc h3{font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.015em;margin-top:10px}
+.phc ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.phc li{font-size:12.5px;color:var(--ink-2);line-height:1.45;display:flex;gap:8px}
+.phc li .ic{width:15px;height:15px;margin-top:2px}
+.mets{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}
+.met{border-radius:9px;padding:9px 10px;background:var(--alabaster);border:1px solid var(--line)}
+.met b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.met small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin-top:3px;line-height:1.3}
+.phc.p1 .bar,.p1 .g-bar{background:var(--saffron)} .phc.p1 .ph span:first-child{color:var(--saffron)} .phc.p1 li .ic{color:var(--saffron)}
+.phc.p2 .bar{background:var(--emerald)} .phc.p2 .ph span:first-child{color:var(--emerald)} .phc.p2 li .ic{color:var(--emerald)}
+.phc.p3{background:var(--navy);color:#fff;border-color:var(--navy)} .phc.p3 .bar{background:#3FD0A6}
+.phc.p3 .ph span:first-child{color:#3FD0A6} .phc.p3 .ph .when{color:#9AA6BF} .phc.p3 li{color:#C9D1E0} .phc.p3 li .ic{color:#3FD0A6}
+.phc.p3 .met{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)} .phc.p3 .met small{color:#9AA6BF}
+.phc.p1 .met b{color:var(--saffron)}
+.chev{display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.chev svg{width:22px;height:22px}
+
+/* ---------- 7 · impact ---------- */
+.s-impact .frame{padding-bottom:0}
+.im-grid{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;min-height:0}
+.im-grid > div{display:flex;flex-direction:column;min-height:0}
+.im-grid .kpis,.im-grid .safes{flex:1}
+.kpi,.sf-card{flex:1}
+.sec-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-l .badge{background:var(--saffron-t);color:var(--saffron)}
+.kpis{display:flex;flex-direction:column;gap:8px}
+.kpi{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 16px}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1}
+.kpi .v.sf{color:var(--saffron)} .kpi .v.em{color:var(--emerald)}
+.kpi .t{font-size:15px;font-weight:700;line-height:1.25}
+.kpi .d{font-size:12.5px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+.safes{display:flex;flex-direction:column;gap:10px}
+.sf-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.sf-card .tile{width:38px;height:38px;background:var(--emerald-t);color:var(--emerald)}
+.sf-card .rk{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);font-weight:700}
+.sf-card h4{font-size:15.5px;font-weight:700;margin-top:2px}
+.sf-card p{font-size:12.5px;line-height:1.45;color:var(--ink-2);margin-top:3px}
+.chips{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--alabaster);color:var(--ink-2)}
+.chip.y{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.close{margin:16px -64px 0;height:66px;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+.close .q{font-size:22px;font-weight:800;letter-spacing:-.015em;display:flex;align-items:center;gap:14px}
+.close .q span{color:var(--saffron)}
+.close .q .ic{color:var(--saffron);width:26px;height:26px}
+.close .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#9AA6BF;text-transform:uppercase;text-align:right;line-height:1.6}
+
+@media print{
+  html,body{background:none;width:1280px}
+  .deck{display:block;padding:0;gap:0;zoom:1 !important}
+  .hint{display:none}
+  .slide{box-shadow:none;border-radius:0;margin:0}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M4 21h16M5 18h14M12 2.5v2M4.2 5.7l1.4 1.4M19.8 5.7l-1.4 1.4M12 10v4"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.3 9 4.5 4.5 0 0 0 7 18z"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5.5 5c.4 3.6 2.6 6.4 6 7.5M9.5 5c-.6 3.4-2.6 6.1-6 7.6"/><path d="M13 21l4-9 4 9M14.4 18h5.2"/></symbol>
+    <symbol id="i-fake" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9.5 11l5 5M14.5 11l-5 5"/></symbol>
+    <symbol id="i-worker" viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 17v-2a7 7 0 0 1 14 0v2"/><path d="M10 9V6.5h4V9M12 6.5V11"/><path d="M7 20.5h10"/></symbol>
+    <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="10" cy="4.5" r="2"/><path d="M10 7.5l-1 6.5 3 3v4.5M9 14l-3 7M10.5 9.5l4 3M16.5 12.5V21"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11l8.5-7 8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-village" viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M4.5 21v-6.5L9 11l4.5 3.5V21"/><path d="M8 21v-3.5h2V21"/><path d="M17.5 21v-5.5"/><circle cx="17.5" cy="11.5" r="3.5"/></symbol>
+    <symbol id="i-officer" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-cluster" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.5"/><circle cx="5.5" cy="16.5" r="2.5"/><circle cx="18.5" cy="16.5" r="2.5"/><path d="M10.6 8.7l-3.6 5.6M13.4 8.7l3.6 5.6M8 16.5h8"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20.5 14v.5M17 20.5h3.5M20.5 17v3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M7 8.5v7M11 5v14M15 8v8M19 10.5v3M21 12h0"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.3 19z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6M4 18h16"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M7.5 12l1.8 1.8 3.2-3.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 16v-4M12 16V8M16.5 16v-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-vault" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M12 17v-1.5M15.5 12H17M7 12h1.5M6 20v1.5M18 20v1.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3.5M5 4h12.5l-2.5 4 2.5 4H5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5 5.8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-3 0-4.5-1.5-6-4l-1.8-3a1.5 1.5 0 0 1 2.4-1.8L8 14"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+  <div class="hint">Export: <b>Ctrl+P</b> → Save as PDF · Layout <b>Landscape</b> · Margins <b>None</b> · <b>Background graphics</b> on</div>
+
+  <!-- ================= 01 · TITLE ================= -->
+  <section class="slide s-title">
+    <div class="grid-bg"></div>
+    <div class="glow"></div>
+
+    <!-- ward radar visual -->
+    <svg class="t-visual" viewBox="0 0 520 520" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.10)">
+        <circle cx="260" cy="260" r="80"/><circle cx="260" cy="260" r="140"/>
+        <circle cx="260" cy="260" r="200"/><circle cx="260" cy="260" r="252" stroke-dasharray="3 7"/>
+      </g>
+      <g stroke="rgba(255,255,255,.14)" stroke-width="1.2">
+        <path d="M260 260L118 156M260 260L402 132M260 260L432 318M260 260L176 420M260 260L330 452M260 260L82 300"/>
+      </g>
+      <!-- nodes -->
+      <g>
+        <circle cx="118" cy="156" r="7" fill="#0D7A5F"/><circle cx="118" cy="156" r="14" fill="none" stroke="#0D7A5F" stroke-opacity=".5"/>
+        <circle cx="402" cy="132" r="7" fill="#0D7A5F"/>
+        <circle cx="176" cy="420" r="7" fill="#0D7A5F"/>
+        <circle cx="330" cy="452" r="5" fill="#3FD0A6"/>
+        <circle cx="82" cy="300" r="5" fill="#3FD0A6"/>
+        <circle cx="432" cy="318" r="9" fill="#FF5A1F"/>
+        <circle cx="432" cy="318" r="18" fill="none" stroke="#FF5A1F" stroke-opacity=".6"/>
+        <circle cx="432" cy="318" r="28" fill="none" stroke="#FF5A1F" stroke-opacity=".28"/>
+      </g>
+      <!-- center voice core -->
+      <circle cx="260" cy="260" r="58" fill="#13223F" stroke="rgba(255,255,255,.18)"/>
+      <g stroke="#FF5A1F" stroke-width="6" stroke-linecap="round">
+        <path d="M226 260v0M240 248v24M254 232v56M268 240v40M282 228v64M296 252v16"/>
+      </g>
+      <!-- labels -->
+      <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">
+        <rect x="340" y="352" width="150" height="46" rx="8" fill="#13223F" stroke="rgba(255,90,31,.55)"/>
+        <text x="354" y="371" fill="#FF9A73" font-weight="700">SOS · LIFE-SAFETY</text>
+        <text x="354" y="388" fill="#C9D1E0">Ward 12 · 15-min SLA</text>
+        <rect x="24" y="96" width="150" height="46" rx="8" fill="#13223F" stroke="rgba(13,122,95,.7)"/>
+        <text x="38" y="115" fill="#7BE3C3" font-weight="700">CLUSTER · DRAIN</text>
+        <text x="38" y="132" fill="#C9D1E0">14 citizens affected</text>
+        <rect x="300" y="64" width="196" height="46" rx="8" fill="#13223F" stroke="rgba(255,255,255,.2)"/>
+        <text x="314" y="83" fill="#FFFFFF" font-weight="700">VOX-2026-004817</text>
+        <text x="314" y="100" fill="#C9D1E0">Citizen-verified closure</text>
+      </g>
+    </svg>
+
+    <div class="frame">
+      <div class="logo">
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <rect width="38" height="38" rx="10" fill="#FF5A1F"/>
+          <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M10 19v0M14.5 14v10M19 9v20M23.5 13v12M28 17v4"/></g>
+        </svg>
+        <div class="word">VOXORA</div>
+        <div class="tag">National Civic Voice DPI</div>
+      </div>
+
+      <div class="t-main">
+        <div class="t-kicker">Digital Public Infrastructure · GovTech</div>
+        <div class="t-h1">VOXORA <span>2.0</span></div>
+        <div class="t-sub">Voice-First Public Grievance &amp; Civic Accountability DPI for Bharat</div>
+        <div class="t-tag"><i class="bar"></i><b>Your Voice Can Fix Your City.</b></div>
+      </div>
+
+      <div class="t-hl">
+        <div class="hl"><div class="tile"><svg class="ic"><use href="#i-globe"/></svg></div><div><div class="k">7 Indian Languages</div><div class="v">Speak, don't type</div></div></div>
+        <div class="hl"><div class="tile"><svg class="ic"><use href="#i-siren"/></svg></div><div><div class="k">15-Min Life-Safety SOS</div><div class="v">Ward-level triage</div></div></div>
+        <div class="hl"><div class="tile"><svg class="ic"><use href="#i-offline"/></svg></div><div><div class="k">Offline-First</div><div class="v">Dead-zone vault</div></div></div>
+        <div class="hl"><div class="tile"><svg class="ic"><use href="#i-shield"/></svg></div><div><div class="k">Anti-Corruption Audit</div><div class="v">Citizen-verified closures</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 · PROBLEM ================= -->
+  <section class="slide">
+    <div class="topbar"></div>
+    <div class="frame">
+      <div class="eyebrow"><span class="idx">02</span>The Problem</div>
+      <h2>Legacy civic portals were built for English typists — <em>not for Bharat.</em></h2>
+      <p class="lede">Grievance systems assume literacy, bandwidth and patience. The citizens who face the most hazards are the ones the system cannot hear.</p>
+
+      <div class="body">
+        <div class="p-grid">
+          <div class="p-stat">
+            <div class="n">800M+</div>
+            <div class="l">non-English citizens underserved by English-first, form-first civic portals</div>
+            <div class="d">They can describe a broken drain perfectly — in Kannada, Tamil or Bangla. They cannot type it into a dropdown taxonomy.</div>
+            <div class="chain">
+              <div class="lbl">Where the journey breaks</div>
+              <div class="row"><svg class="ic"><use href="#i-mic"/></svg>Citizen sees a hazard, wants to report it</div>
+              <div class="row bad"><svg class="ic"><use href="#i-x"/></svg>Portal demands login, OTP &amp; typed English</div>
+              <div class="row bad"><svg class="ic"><use href="#i-x"/></svg>Complaint abandoned — or closed unrepaired</div>
+            </div>
+          </div>
+
+          <div class="p-cards">
+            <div class="pc">
+              <div class="top"><span class="num">01</span><div class="tile"><svg class="ic"><use href="#i-form"/></svg></div></div>
+              <h3>English &amp; form barriers</h3>
+              <p>Logins, OTPs, category dropdowns and typed English descriptions exclude citizens who can speak a problem but cannot write it.</p>
+              <div class="imp">Complaints never filed</div>
+            </div>
+            <div class="pc">
+              <div class="top"><span class="num">02</span><div class="tile"><svg class="ic"><use href="#i-clock"/></svg></div></div>
+              <h3>14-day delays on life-safety hazards</h3>
+              <p>Open manholes, live wires and collapsing walls wait in the same first-in-first-out queue as a flickering streetlight.</p>
+              <div class="imp">SLA blind to risk</div>
+            </div>
+            <div class="pc">
+              <div class="top"><span class="num">03</span><div class="tile"><svg class="ic"><use href="#i-translate"/></svg></div></div>
+              <h3>Vernacular citizen vs. English engineer</h3>
+              <p>Context in the citizen's own words is lost in translation before it reaches the English-reading engineer who must act on it.</p>
+              <div class="imp">Intent lost in transit</div>
+            </div>
+            <div class="pc">
+              <div class="top"><span class="num">04</span><div class="tile"><svg class="ic"><use href="#i-fake"/></svg></div></div>
+              <h3>Contractor &ldquo;Fake Closures&rdquo;</h3>
+              <p>Tickets marked &ldquo;Resolved&rdquo; from a desk — no ground repair, no photo proof, no sign-off from the citizen who reported it.</p>
+              <div class="imp">Public trust collapses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot"><div class="brand"><i></i>VOXORA 2.0 · National Civic Voice DPI</div><div>02 / 07</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 03 · USERS ================= -->
+  <section class="slide">
+    <div class="topbar"></div>
+    <div class="frame">
+      <div class="eyebrow"><span class="idx">03</span>Target Users &amp; Accessibility</div>
+      <h2>Designed for the citizens portals leave behind — <em>and the officers who serve them.</em></h2>
+
+      <div class="body">
+        <div class="langs">
+          <div class="lab"><svg class="ic"><use href="#i-globe"/></svg>Speak in</div>
+          <div class="lang">English <small>EN</small></div>
+          <div class="lang">हिन्दी <small>HI</small></div>
+          <div class="lang">ಕನ್ನಡ <small>KN</small></div>
+          <div class="lang">தமிழ் <small>TA</small></div>
+          <div class="lang">తెలుగు <small>TE</small></div>
+          <div class="lang">मराठी <small>MR</small></div>
+          <div class="lang">বাংলা <small>BN</small></div>
+        </div>
+
+        <div class="u-grid">
+          <div class="uc">
+            <span class="role">CITIZEN</span>
+            <div class="tile"><svg class="ic"><use href="#i-worker"/></svg></div>
+            <h3>Daily-Wage Workers</h3>
+            <div class="k">Barrier</div>
+            <p>No time for office visits or long forms; limited digital literacy.</p>
+            <div class="say"><small>TYPICAL REPORT</small>&ldquo;Bus-stand streetlight has been dead for a week.&rdquo;</div>
+            <div class="gives"><div class="k">VOXORA gives</div><p>Voice filing in under a minute between shifts — no login wall.</p></div>
+          </div>
+          <div class="uc">
+            <span class="role">CITIZEN</span>
+            <div class="tile"><svg class="ic"><use href="#i-elder"/></svg></div>
+            <h3>Elderly Citizens</h3>
+            <div class="k">Barrier</div>
+            <p>Small text, OTP flows and typing on phones are hard.</p>
+            <div class="say"><small>TYPICAL REPORT</small>&ldquo;The footpath slab near the temple is broken.&rdquo;</div>
+            <div class="gives"><div class="k">VOXORA gives</div><p>Spoken read-back of every complaint and large, simple tap targets.</p></div>
+          </div>
+          <div class="uc">
+            <span class="role">CITIZEN</span>
+            <div class="tile"><svg class="ic"><use href="#i-home"/></svg></div>
+            <h3>Homemakers</h3>
+            <div class="k">Barrier</div>
+            <p>First to see water, waste and drainage failures — rarely heard.</p>
+            <div class="say"><small>TYPICAL REPORT</small>&ldquo;Tap water has been muddy since Monday.&rdquo;</div>
+            <div class="gives"><div class="k">VOXORA gives</div><p>Mother-tongue filing; join neighbours on one clustered complaint.</p></div>
+          </div>
+          <div class="uc">
+            <span class="role">CITIZEN</span>
+            <div class="tile"><svg class="ic"><use href="#i-village"/></svg></div>
+            <h3>Rural &amp; Semi-Urban Residents</h3>
+            <div class="k">Barrier</div>
+            <p>Patchy 2G and no-signal zones; offices far away.</p>
+            <div class="say"><small>TYPICAL REPORT</small>&ldquo;A live wire is hanging over the field road.&rdquo;</div>
+            <div class="gives"><div class="k">VOXORA gives</div><p>Offline Dead-Zone Vault queues reports and syncs on signal.</p></div>
+          </div>
+          <div class="uc officer">
+            <span class="role">RESPONDER</span>
+            <div class="tile"><svg class="ic"><use href="#i-officer"/></svg></div>
+            <h3>Municipal Ward Officers</h3>
+            <div class="k">Barrier</div>
+            <p>Duplicate, untranslated complaints with no severity.</p>
+            <div class="gives"><div class="k">VOXORA gives</div><p>Official English summaries, severity triage and clustered tickets.</p></div>
+          </div>
+        </div>
+
+        <div class="principles">
+          <span class="lab">Built-in access</span>
+          <span class="pr"><svg class="ic"><use href="#i-mic"/></svg>Voice-first input</span>
+          <span class="pr"><svg class="ic"><use href="#i-speaker"/></svg>Spoken read-back</span>
+          <span class="pr"><svg class="ic"><use href="#i-signal"/></svg>Low-bandwidth</span>
+          <span class="pr"><svg class="ic"><use href="#i-hand"/></svg>No-login filing</span>
+          <span class="pr"><svg class="ic"><use href="#i-eye"/></svg>High-contrast UI</span>
+        </div>
+      </div>
+
+      <div class="foot"><div class="brand"><i></i>VOXORA 2.0 · National Civic Voice DPI</div><div>03 / 07</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 04 · HOW IT WORKS ================= -->
+  <section class="slide">
+    <div class="topbar"></div>
+    <div class="frame">
+      <div class="eyebrow"><span class="idx">04</span>How VOXORA Works</div>
+      <h2>From a spoken sentence to a <em>verified repair</em> — in four steps.</h2>
+
+      <div class="body">
+        <div class="flow">
+          <!-- 1 -->
+          <div class="st">
+            <div class="hd"><div class="no">1</div><div class="ph">Step 01<b>Capture</b></div></div>
+            <h3>Speak in Mother Tongue + Offline Dead-Zone Vault</h3>
+            <ul>
+              <li>Tap once and speak in any of 7 languages — no forms, no typing.</li>
+              <li>No signal? Reports are saved on-device and auto-sync later.</li>
+              <li>A live waveform shows the citizen they are being heard.</li>
+            </ul>
+            <div class="art">
+              <div class="cap"><span>Live voice</span><span class="pill em"><svg class="ic"><use href="#i-vault"/></svg>Vaulted</span></div>
+              <svg viewBox="0 0 200 40" width="100%" height="52" preserveAspectRatio="none" aria-hidden="true" style="margin-top:auto">
+                <g stroke="#FF5A1F" stroke-width="3.2" stroke-linecap="round">
+                  <path d="M6 20v0M16 16v8M26 10v20M36 6v28M46 13v14M56 4v32M66 11v18M76 15v10M86 8v24M96 2v36M106 10v20M116 14v12M126 7v26M136 12v16M146 16v8M156 9v22M166 13v14M176 17v6M186 19v2M196 20v0"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+          <!-- 2 -->
+          <div class="st">
+            <div class="hd"><div class="no">2</div><div class="ph">Step 02<b>Comprehend</b></div></div>
+            <h3>AI Comprehension, Follow-Ups &amp; Official English Bridge</h3>
+            <ul>
+              <li>AI extracts issue, location and severity from speech.</li>
+              <li>Asks short spoken follow-ups when details are missing.</li>
+              <li>Writes an official English summary for the engineer.</li>
+            </ul>
+            <div class="art">
+              <div class="cap"><span>Citizen → Officer</span><span class="pill sf"><svg class="ic"><use href="#i-ai"/></svg>Bridge</span></div>
+              <div class="bubble kn"><span class="tagx">KN · SPOKEN</span>ಶಾಲೆಯ ಹತ್ತಿರ ಚರಂಡಿ ತುಂಬಿ ಹರಿಯುತ್ತಿದೆ</div>
+              <div class="bubble en"><span class="tagx">EN · OFFICIAL</span>Drain overflow near Govt. School, Ward 12 · High</div>
+            </div>
+          </div>
+          <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+          <!-- 3 -->
+          <div class="st sos">
+            <div class="hd"><div class="no">3</div><div class="ph">Step 03<b>Triage</b></div></div>
+            <h3>15-Min Ward Life-Safety SOS &amp; Community Clustering</h3>
+            <ul>
+              <li>Life-safety hazards jump the queue to the ward officer.</li>
+              <li>Matching voices merge into one high-priority ticket.</li>
+              <li>Officers see severity, location and headcount at a glance.</li>
+            </ul>
+            <div class="art">
+              <div class="cap"><span>Ward 12 · Open manhole</span><span class="pill sf"><svg class="ic"><use href="#i-siren"/></svg>15-min SOS</span></div>
+              <div style="font-weight:800;font-size:19px;line-height:1.1;margin-top:auto">14 Citizens Affected</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+                <svg width="86" height="22" viewBox="0 0 86 22" aria-hidden="true">
+                  <g stroke="#09152B" stroke-width="2">
+                    <circle cx="11" cy="11" r="9.5" fill="#FF5A1F"/><circle cx="25" cy="11" r="9.5" fill="#3FD0A6"/>
+                    <circle cx="39" cy="11" r="9.5" fill="#FF9A73"/><circle cx="53" cy="11" r="9.5" fill="#7BE3C3"/>
+                    <circle cx="71" cy="11" r="10" fill="#1D2E50" stroke="rgba(255,255,255,.25)"/>
+                  </g>
+                  <text x="71" y="14.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#fff">+10</text>
+                </svg>
+                <div class="mono" style="font-size:9px;color:#9AA6BF;letter-spacing:.1em;white-space:nowrap">VOICE CLUSTER · MERGED</div>
+              </div>
+            </div>
+          </div>
+          <div class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+          <!-- 4 -->
+          <div class="st ok">
+            <div class="hd"><div class="no">4</div><div class="ph">Step 04<b>Verify</b></div></div>
+            <h3>QR Civic Receipt &amp; Citizen Closure Verification</h3>
+            <ul>
+              <li>Every report gets a trackable QR receipt ID.</li>
+              <li>Tickets close only when the citizen confirms the repair.</li>
+              <li>Disputed closures reopen and surface on the ward scoreboard.</li>
+            </ul>
+            <div class="art" style="flex-direction:row;gap:14px;align-items:center">
+              <svg width="54" height="54" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true" style="background:#fff;border-radius:5px;padding:4px;flex:none">
+                <g fill="#09152B">
+                  <path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0z"/>
+                </g>
+                <g fill="#fff"><path d="M.5 .5h2v2h-2zM6.5 .5h2v2h-2zM.5 6.5h2v2h-2z"/></g>
+                <g fill="#09152B"><path d="M1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1zM4 0h1v1H4zM3 2h2v1H3zM4 4h1v1H4zM3 4h-0zM5 3h1v2H5zM0 4h2v1H0zM7 4h2v1H7zM3 6h1v2H3zM5 6h2v1H5zM6 7h1v2H6zM8 6h1v1H8zM4 8h1v1H4zM3 5h1v1H3z"/></g>
+              </svg>
+              <div>
+                <div class="mono" style="font-weight:700;font-size:12.5px;letter-spacing:.04em">VOX-2026-XXXXXX</div>
+                <div class="pill em" style="margin-top:7px"><svg class="ic"><use href="#i-check"/></svg>Citizen verified</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-note">
+          <span><i class="dot" style="background:var(--navy)"></i>Citizen-side · voice in</span>
+          <span><i class="dot" style="background:var(--saffron)"></i>Risk-ranked · officer-side</span>
+          <span><i class="dot" style="background:var(--emerald)"></i>Accountability loop · citizen closes</span>
+        </div>
+      </div>
+
+      <div class="foot"><div class="brand"><i></i>VOXORA 2.0 · National Civic Voice DPI</div><div>04 / 07</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 05 · STACK ================= -->
+  <section class="slide">
+    <div class="topbar"></div>
+    <div class="frame">
+      <div class="eyebrow"><span class="idx">05</span>What It Depends On — Tech &amp; Ecosystem</div>
+      <h2>A working zero-key prototype today. <em>National rails for scale tomorrow.</em></h2>
+
+      <div class="body">
+        <div class="stack">
+          <div class="col now">
+            <div class="ch"><h3>Working Zero-Key Prototype Stack</h3><span class="badge">Live today</span></div>
+            <div class="cs">Runs entirely in the browser — no API keys, no server cost, no vendor lock-in.</div>
+            <div class="rows">
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-mic"/></svg></div><div><div class="nm">Web Speech API <code>SpeechRecognition</code></div><div class="ds">Browser-native speech-to-text for live, multilingual capture.</div></div></div>
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-speaker"/></svg></div><div><div class="nm">SpeechSynthesis <code>TTS</code></div><div class="ds">Reads each complaint back in the citizen's language to confirm.</div></div></div>
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-wave"/></svg></div><div><div class="nm">HTML5 Canvas Waveform <code>Web Audio</code></div><div class="ds">Real-time visual feedback — the citizen sees they are being heard.</div></div></div>
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-db"/></svg></div><div><div class="nm">IndexedDB / LocalStorage <code>Offline</code></div><div class="ds">Powers the Dead-Zone Vault: reports survive no-signal zones.</div></div></div>
+            </div>
+          </div>
+
+          <div class="bridge">
+            <div class="line"></div>
+            <div class="c"><svg class="ic"><use href="#i-arrow"/></svg></div>
+            <div class="v">Same interfaces · swap adapters</div>
+            <div class="line"></div>
+          </div>
+
+          <div class="col next">
+            <div class="ch"><h3>Production Scale Dependencies</h3><span class="badge">To integrate</span></div>
+            <div class="cs">Public rails and partners needed to serve millions of citizens reliably.</div>
+            <div class="rows">
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-translate"/></svg></div><div><div class="nm">BHASHINI ASR / NMT APIs <code>Govt. of India</code></div><div class="ds">Accent-robust speech recognition and translation for Indian languages.</div></div></div>
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-msg"/></svg></div><div><div class="nm">WhatsApp Business API <code>Alerts</code></div><div class="ds">Status updates, QR receipt links and closure prompts to citizens.</div></div></div>
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-map"/></svg></div><div><div class="nm">Municipal GIS / CPGRAMS <code>Integration</code></div><div class="ds">Ward geofencing and two-way sync with existing grievance systems.</div></div></div>
+              <div class="r"><div class="tile"><svg class="ic"><use href="#i-cap"/></svg></div><div><div class="nm">Ward Officer Onboarding <code>People</code></div><div class="ds">Training, SOPs and dashboard rollout with clear SLA ownership.</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="banner"><svg class="ic"><use href="#i-layers"/></svg><span><b>Modular by design:</b> every prototype module has a production counterpart behind the same interface — pilots start on day one and upgrade without a rewrite.</span></div>
+      </div>
+
+      <div class="foot"><div class="brand"><i></i>VOXORA 2.0 · National Civic Voice DPI</div><div>05 / 07</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 06 · LAUNCH PLAN ================= -->
+  <section class="slide">
+    <div class="topbar"></div>
+    <div class="frame">
+      <div class="eyebrow"><span class="idx">06</span>3-Phase Launch Plan</div>
+      <h2>Pilot in coastal Karnataka. <em>Scale as open DPI in 12 months.</em></h2>
+
+      <div class="body">
+        <div class="gantt">
+          <div class="g-axis">
+            <div>MONTH</div><div>M1</div><div>M2</div><div>M3</div><div>M4</div><div>M5</div><div>M6</div><div>M7</div><div>M8</div><div>M9</div><div>M10</div><div>M11</div><div>M12</div>
+          </div>
+          <div class="g-lane"><div class="nm" style="color:var(--saffron)">PHASE 1</div><div class="g-bar" style="grid-column:2 / span 2;background:var(--saffron)">Pilot</div></div>
+          <div class="g-lane"><div class="nm" style="color:var(--emerald)">PHASE 2</div><div class="g-bar" style="grid-column:4 / span 4;background:var(--emerald)">Integrate · Tier-2 Karnataka</div></div>
+          <div class="g-lane"><div class="nm">PHASE 3</div><div class="g-bar" style="grid-column:7 / span 7;background:var(--navy)">Open-source DPI rollout via BHASHINI</div></div>
+        </div>
+
+        <div class="phases">
+          <div class="phc p1">
+            <i class="bar"></i>
+            <div class="ph"><span>Phase 1 · Pilot</span><span class="when">Months 1–2</span></div>
+            <h3>5-ward pilot in Udupi &amp; Dakshina Kannada</h3>
+            <ul>
+              <li><svg class="ic"><use href="#i-users"/></svg>Co-run with local SHGs &amp; senior citizen groups</li>
+              <li><svg class="ic"><use href="#i-flag"/></svg>Baseline vs. legacy portal filing time</li>
+              <li><svg class="ic"><use href="#i-siren"/></svg>Live-test the 15-min life-safety SOS path</li>
+              <li><svg class="ic"><use href="#i-check"/></svg>Citizen closure verification from day one</li>
+            </ul>
+            <div class="mets">
+              <div class="met"><b>5</b><small>Pilot wards</small></div>
+              <div class="met"><b>10,000+</b><small>Residents</small></div>
+              <div class="met"><b>&ge;75%</b><small>Voice completion</small></div>
+            </div>
+          </div>
+          <div class="chev"><svg class="ic"><use href="#i-arrow"/></svg></div>
+          <div class="phc p2">
+            <i class="bar"></i>
+            <div class="ph"><span>Phase 2 · Integrate</span><span class="when">Months 3–6</span></div>
+            <h3>Tier-2 Karnataka municipal integration</h3>
+            <ul>
+              <li><svg class="ic"><use href="#i-link"/></svg>Ward dashboards wired to municipal systems</li>
+              <li><svg class="ic"><use href="#i-qr"/></svg>WhatsApp QR tracking on every receipt</li>
+              <li><svg class="ic"><use href="#i-map"/></svg>GIS ward geofencing &amp; CPGRAMS sync</li>
+              <li><svg class="ic"><use href="#i-board"/></svg>Public Ward Transparency Scoreboard live</li>
+            </ul>
+            <div class="mets">
+              <div class="met"><b>Tier-2</b><small>Karnataka ULBs</small></div>
+              <div class="met"><b>QR</b><small>WhatsApp tracking</small></div>
+              <div class="met"><b>GIS</b><small>Ward geofence</small></div>
+            </div>
+          </div>
+          <div class="chev"><svg class="ic"><use href="#i-arrow"/></svg></div>
+          <div class="phc p3">
+            <i class="bar"></i>
+            <div class="ph"><span>Phase 3 · Scale</span><span class="when">Months 6–12</span></div>
+            <h3>Open-source DPI rollout via BHASHINI</h3>
+            <ul>
+              <li><svg class="ic"><use href="#i-village"/></svg>Deployment kits for Gram Panchayats</li>
+              <li><svg class="ic"><use href="#i-globe"/></svg>Replicable for Global South cities</li>
+              <li><svg class="ic"><use href="#i-translate"/></svg>Language coverage via BHASHINI models</li>
+              <li><svg class="ic"><use href="#i-api"/></svg>Open APIs &amp; docs for any ULB to adopt</li>
+            </ul>
+            <div class="mets">
+              <div class="met"><b>OSS</b><small>Open-source core</small></div>
+              <div class="met"><b>GP</b><small>Gram Panchayats</small></div>
+              <div class="met"><b>Global</b><small>South cities</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot"><div class="brand"><i></i>VOXORA 2.0 · National Civic Voice DPI</div><div>06 / 07</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 07 · IMPACT ================= -->
+  <section class="slide s-impact">
+    <div class="topbar"></div>
+    <div class="frame">
+      <div class="eyebrow"><span class="idx">07</span>Expected Impact &amp; Safeguards</div>
+      <h2>Measurable from the first pilot ward — <em>with safeguards built in.</em></h2>
+
+      <div class="body">
+        <div class="im-grid">
+          <div>
+            <div class="sec-l"><span>5 Pilot KPIs</span><span class="badge">Pilot targets</span></div>
+            <div class="kpis">
+              <div class="kpi"><div class="v sf">70%+</div><div><div class="t">Faster complaint filing</div><div class="d">Median time to file by voice vs. the legacy portal form.</div></div></div>
+              <div class="kpi"><div class="v">&ge;75%</div><div><div class="t">Voice completion rate</div><div class="d">Voice sessions that end in a submitted, confirmed complaint.</div></div></div>
+              <div class="kpi"><div class="v sf">15 min</div><div><div class="t">Rapid SOS triage</div><div class="d">Life-safety reports acknowledged by the ward officer.</div></div></div>
+              <div class="kpi"><div class="v em">&darr; Fake</div><div><div class="t">Fewer fake closures</div><div class="d">Citizen-verified closures, published on the Public Ward Transparency Scoreboard.</div></div></div>
+              <div class="kpi"><div class="v">10,000+</div><div><div class="t">Residents reached</div><div class="d">Across 5 pilot wards through SHGs and senior citizen groups.</div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="sec-l"><span>Risk Mitigations</span></div>
+            <div class="safes">
+              <div class="sf-card">
+                <div class="tile"><svg class="ic"><use href="#i-chip"/></svg></div>
+                <div>
+                  <div class="rk">Risk · Accent &amp; street noise</div>
+                  <h4>Confirmation chips</h4>
+                  <p>AI reads back what it understood; citizens confirm or fix with one tap.</p>
+                  <div class="chips"><span class="chip y">Drain overflow</span><span class="chip y">Ward 12</span><span class="chip">Edit</span></div>
+                </div>
+              </div>
+              <div class="sf-card">
+                <div class="tile"><svg class="ic"><use href="#i-lock"/></svg></div>
+                <div>
+                  <div class="rk">Risk · Citizen data exposure</div>
+                  <h4>Privacy controls</h4>
+                  <p>Consent-first capture, masked phone numbers for officers and opt-in audio retention.</p>
+                  <div class="chips"><span class="chip">Consent</span><span class="chip">Masked contact</span><span class="chip">Opt-in audio</span></div>
+                </div>
+              </div>
+              <div class="sf-card">
+                <div class="tile"><svg class="ic"><use href="#i-gauge"/></svg></div>
+                <div>
+                  <div class="rk">Risk · Over-promising timelines</div>
+                  <h4>Realistic SLA guardrails</h4>
+                  <p>The 15-minute SLA covers life-safety only; routine issues follow ward-calibrated SLAs.</p>
+                  <div class="chips"><span class="chip">Life-safety: 15 min</span><span class="chip">Routine: ward SLA</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="close">
+        <div class="q"><svg class="ic"><use href="#i-mic"/></svg><div>Your Voice Can <span>Fix Your City.</span></div></div>
+        <div class="m">VOXORA 2.0 · Open Civic Voice DPI for Bharat<br>07 / 07</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function(){
+    var deck=document.getElementById('deck');
+    function fit(){ deck.style.zoom = Math.min(1,(window.innerWidth-40)/1280); }
+    window.addEventListener('resize',fit); fit();
+    window.addEventListener('beforeprint',function(){deck.style.zoom=1;});
+    window.addEventListener('afterprint',fit);
+  })();
+</script>
+</body>
+</html>

@@ -1,39 +1,49 @@
 # VOXORA 2.0 — National Civic Voice DPI
 
-Voice-first multilingual public grievance redressal and anti-corruption platform built for Bharat.
+Voice-first public grievance and civic accountability for Bharat. **Your Voice Can Fix Your City.**
 
-VOXORA empowers elderly citizens, daily-wage workers, homemakers, and regional-language speakers across India to report civic and life-safety issues simply by speaking in their mother tongue—with zero typing, zero English barriers, and built-in citizen verification to prevent "fake closures."
+## Quick start (one command)
 
----
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
-# Key Features
-- 7 Indian Languages (Speech + UI + Audio Read-Back):** Supports English, हिन्दी (Hindi), ಕನ್ನಡ (Kannada), தமிழ் (Tamil), తెలుగు (Telugu), मराठी (Marathi), and বাংলা (Bengali).
-- Cross-Language Governance Bridge: Preserves the citizen's original vernacular transcript while generating a normalized **Official Administrative English Summary** for municipal engineers.
-- **15-Minute Ward Life-Safety SOS Triage:** Automatically detects urgent hazards (fallen live wires, open manholes, flash flooding, gas leaks) and triggers a high-priority SOS countdown.
-- Community Voice Clustering: Groups duplicate nearby reports at the same landmark into a **Verified Community Cluster** (e.g., *"14 Citizens Affected"*) to escalate ward priority.
-- Offline Dead-Zone Vault: Saves voice complaints locally during rural or monsoon network blackouts and auto-syncs when connectivity returns.
-- Tamper-Proof QR Receipt & Anti-Corruption Audit: Issues a `VOX-2026-XXXXXX` QR receipt with spoken confirmation and lets citizens verify or dispute resolved work (`Verify Fixed` vs. `Dispute: Fake Closure`), updating a live **Public Ward Transparency Scoreboard**.
-
----
-
- How to Run (Zero Secret Keys Required)
-This prototype runs 100% client-side using standard browser APIs (Web Speech API, SpeechSynthesis, HTML5 Canvas, and `localStorage`)—**no `.env` file, API keys, or backend server installation required.**
-
-Option 1: Open Directly
-1. Clone or download this repository.
-2. Open `index.html` in **Google Chrome** or **Microsoft Edge**.
-3. Allow microphone access when prompted (or use the built-in **"Simulate Field Voice"** and **"Trigger 15-Min SOS"** buttons for instant testing).
-
- Option 2: Run via Local Server (Recommended for Persistent Mic Permissions)
 ```bash
-python -m http.server 8000
+docker compose up -d
+```
 
-Then open `http://localhost:8000` in Chrome or Edge.
+Then open **http://localhost:3000**. The folder is served as-is, so `index.html` loads at `/`.
 
+Stop it with:
 
+```bash
+docker compose down
+```
 
- #Tech Stack
-- Frontend: Vanilla HTML5, CSS3 (Responsive Bento & Luminous Voice Orb UI), JavaScript (ES6+)
-- Voice & Audio: Web Speech API (`SpeechRecognition`), Web Speech Synthesis (`TTS`), Web Audio API, HTML5 Canvas Waveform Visualizer
-- Persistence: Client-side `localStorage` Offline Queue & Audit Ledger
+## No secret keys required
 
+The demo runs entirely in the browser with built-in APIs (Web Speech API, SpeechSynthesis, HTML5 Canvas, IndexedDB/LocalStorage). You don't need any API keys.
+
+`.env.example` lists optional variables. Copying it to `.env` is optional:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `3000` | Port the demo is served on |
+| `BHASHINI_API_KEY` | `optional_not_required_for_demo` | Reserved for a future production BHASHINI ASR/NMT integration |
+
+## Without Docker
+
+Any static server works, for example:
+
+```bash
+python -m http.server 3000
+```
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The VOXORA app (served at `/`) |
+| `pitch-deck.html` | 7-slide pitch deck. Open it, then Ctrl+P → Save as PDF (Landscape, Margins: None, Background graphics on) |
+| `docker-compose.yml` | One-command local server on port 3000 |
+| `.env.example` | Optional variables; no secrets required |
+
+> Speech recognition works best in Chrome or Edge. Browsers allow microphone access on `http://localhost`, so the Docker setup works for voice capture.
